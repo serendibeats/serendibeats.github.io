@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Astra 6.3 Bench — 슬롯바운드에 봉신연의를 녹여 봤다</title>
+<title>Astra 6.3 Bench — 슬롯바운드에 봉신연의를 녹여 봤다 — serendibeats</title>
 <meta name="description" content="Astra 6.3의 게임 제작 능력을 직접 시험했다. 플레이 비교 영상과 캐릭터 148종, 보패 100종을 담았다. 휴대폰에서도 바로 플레이할 수 있다.">
 <link rel="canonical" href="https://serendibeats.github.io/log/fengshen/">
-<link rel="icon" href="https://serendibeats.github.io/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+<meta name="theme-color" content="#0f0d0b">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Serendibeats">
@@ -18,26 +20,34 @@
 <meta property="og:image:height" content="860">
 <meta property="og:image:alt" content="봉신연의 천명수성에서 슬롯을 돌려 장수 세 명을 뽑은 화면">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="journal.css">
-<script defer src="journal.js"></script>
+<link rel="stylesheet" href="../../css/tokens.css?v=20260819">
+<link rel="stylesheet" href="../../css/corner.css?v=20260819">
+<link rel="stylesheet" href="../../css/log.css?v=20260819">
+<link rel="stylesheet" href="journal.css?v=20261213">
 </head>
 <body>
-<main>
+<div class="corner" id="corner"></div>
+
+<div class="wrap fengshen-copy">
+<nav class="top"><a href="../../">← serendibeats</a></nav>
+
+<header class="head">
+  <p class="kicker">Log · Dev</p>
+  <h1>슬롯바운드에 봉신연의를 녹여 봤다</h1>
+  <p class="standfirst">Astra 6.3 Bench · 주간 한도 <span>2%로</span> 게임을 어디까지 만들 수 있을까?</p>
+  <p class="meta">log / 004 · <time datetime="2026-12-13">2026.12.13</time> · seoul<span class="entry-actions"><em>experiment</em> · <a class="jump" href="#play">게임하기 ↓</a></span></p>
+</header>
+
+<figure class="lead-pair">
+  <button class="pair" data-name="태공망" aria-label="태공망 원작과 게임 도트 확대">
+    <img class="print" width="581" height="581" src="media/compare/0-print.png" alt="만화 속 태공망">
+    <span class="arrow" aria-hidden="true">→</span>
+    <img class="dot" width="26" height="26" src="media/compare/0-dot.png" alt="게임 속 태공망 도트">
+  </button>
+  <figcaption>주인공 태공망 · <a href="https://www.houshin-engi-ten.com/encyclopedia/seiryoku/#modal_974" target="_blank" rel="noopener">만화 원작</a>과 Astra 6.3이 그린 게임 도트</figcaption>
+</figure>
+
 <article>
-  <header>
-    <div class="mast"><span>Astra 6.3 Bench</span><time datetime="2026-12-13">2026. 12. 13.</time><a class="jump" href="#play">게임하기</a></div>
-    <div class="opener">
-      <h1><span>슬롯바운드</span>에<br> 봉신연의를<br> 녹여 봤다</h1>
-      <figure class="lead-pair">
-        <button class="pair" data-name="태공망" aria-label="태공망 원작과 게임 도트 확대">
-          <img class="print" width="581" height="581" src="media/compare/0-print.png" alt="만화 속 태공망">
-          <span class="arrow" aria-hidden="true">→</span>
-          <img class="dot" width="26" height="26" src="media/compare/0-dot.png" alt="게임 속 태공망 도트">
-        </button>
-        <figcaption>주인공 태공망 · <a href="https://www.houshin-engi-ten.com/encyclopedia/seiryoku/#modal_974" target="_blank" rel="noopener">만화 원작</a>과 Astra 6.3이 그린 게임 도트</figcaption>
-      </figure>
-    </div>
-  </header>
   <div class="copy intro">
     <p>Astra 6.3으로 게임을 어디까지 만들 수 있을지 직접 시험해 보고 싶었다. 마침 바이브 코딩으로 혼자 만든 《슬롯바운드》가 출시 사흘 만에 <a href="https://www.youtube.com/watch?v=6_cqj13abyI" target="_blank" rel="noopener">매출 8억 원을 넘겼다는 개발자 인터뷰</a>가 화제였다.</p>
     <p>슬롯이 돌아가는 걸 보니 어릴 때 푹 빠져 읽던 《봉신연의》가 생각났다. 주인공 태공망이 동료를 모아 은나라를 뒤에서 조종하는 달기에 맞서는 만화다. 그 동료들을 내가 직접 슬롯으로 뽑아 보면 어떨까?</p>
@@ -57,7 +67,8 @@
       <a class="trailer" href="https://www.youtube.com/watch?v=6j0w7Q2Q_LM" target="_blank" rel="noopener" aria-label="슬롯바운드 공식 소개 영상, Optima Arch 유튜브"><span aria-hidden="true"></span>공식 소개 영상 ↗</a></figcaption>
     </figure>
   </div>
-  <section>
+  <section id="slotbound">
+    <p class="when">플레이 비교</p>
     <div class="copy">
       <h2>슬롯을 돌린 다음엔 뭘 고를까?</h2>
       <p>두 게임 모두 슬롯으로 동료를 뽑는다. 《슬롯바운드》에선 한 유닛이 동료를 흡수한 뒤 직업을 고른다. 내 게임에선 서로 다른 장수 둘을 합쳐 만화 속 다른 인물로 진화시킨다.</p>
@@ -71,6 +82,7 @@
     </figure>
   </section>
   <section id="original">
+    <p class="when">캐릭터</p>
     <div class="copy">
       <h2>26×26픽셀로 옮긴 등장인물들</h2>
       <p>Astra는 만화에 등장하는 인물과 신비한 동물들을 <strong>148종</strong>의 게임 캐릭터로 만들었다.</p>
@@ -161,6 +173,7 @@
     </figure>
   </section>
   <section id="equipment">
+    <p class="when">보패</p>
     <div class="copy">
       <h2>두 가지 장비를 함께 쓰면?</h2>
       <p>《봉신연의》에선 하늘을 날게 해 주는 바퀴처럼 특별한 힘을 지닌 도구를 ‘보패’라고 부른다. Astra가 <a href="https://www.houshin-engi-ten.com/encyclopedia/paopei/" target="_blank" rel="noopener">보패 도감</a>과 <a href="https://ja.wikipedia.org/wiki/封神演義_(漫画)" target="_blank" rel="noopener">외전 자료</a> 등을 참고해 <strong>100종</strong>을 게임 장비로 옮겼다.</p>
@@ -193,6 +206,7 @@
     </div>
   </section>
   <section id="roster">
+    <p class="when">도감</p>
     <div class="copy">
       <h2>만화 속 캐릭터 148종과 보패 100종</h2>
     </div>
@@ -205,13 +219,14 @@
       </button>
     </figure>
   </section>
-  <section>
+  <section id="fusion">
+    <p class="when">합성</p>
     <div class="copy">
       <h2>내가 정한 합성 규칙은 한 줄이었다</h2>
       <blockquote>서로 다른 캐릭터를 합치면 새 캐릭터로 진화하고, 같은 종류끼리는 승급</blockquote>
       <p>어떤 장수를 합치면 누가 나올지는 Astra에 맡겼다. 첫 두 번의 소환으로 두 규칙을 모두 시험해 볼 수 있었다.</p>
     </div>
-    <div class="runs">
+    <div class="vid-grid runs">
       <figure>
         <h3>슬롯으로 동료 뽑기</h3>
         <video controls playsinline preload="none" src="media/spin.mp4" poster="media/spin.jpg" aria-label="첫 소환에서 세 장수가 합류하는 실제 녹화"></video>
@@ -239,6 +254,7 @@
     </div>
   </section>
   <section class="copy ending" id="ambition" aria-labelledby="ambition-title">
+    <p class="when">실험을 마치며</p>
     <h2 id="ambition-title" lang="en">Ambition Is the New Bottleneck</h2>
     <p>요즘 화제인 <a href="https://www.youtube.com/shorts/ifAMQNcOnZI" target="_blank" rel="noopener">Lenny’s Podcast 인터뷰 영상</a>에서 OpenAI의 타라 세샨은 AI로 할 수 있는 일이 늘어난 만큼 우리도 더 큰 목표를 잡아야 한다고 말한다.</p>
     <p>그 얘기를 듣다가 캐릭터와 보패 조합표를 보고 내가 Astra에 보낸 메시지가 떠올랐다.</p>
@@ -260,11 +276,21 @@
     <p class="save-note">진행 상황은 이 브라우저에 저장됩니다. 저장이 제한되면 현재 창에서만 이어 할 수 있습니다.</p>
   </section>
 </article>
-</main>
+
+<footer>
+  <span>© 2026 serendibeats</span>
+  <span><a href="https://music.apple.com" target="_blank" rel="noopener">radio previews courtesy of Apple Music</a></span>
+  <a href="../../">← back to the film</a>
+</footer>
+</div>
+
 <dialog id="viewer" aria-label="이미지 크게 보기">
   <div class="tools"><b id="caption"></b><button id="close" aria-label="확대 화면 닫기">닫기 ×</button></div>
   <div id="large"></div>
   <div id="paging" hidden><button id="prev" aria-label="이전 비교">← 이전</button><span id="counter"></span><button id="next" aria-label="다음 비교">다음 →</button></div>
 </dialog>
+
+<script src="../../js/radio.js?v=20260819"></script>
+<script src="journal.js?v=20261213"></script>
 </body>
 </html>
