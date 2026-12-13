@@ -1,6 +1,29 @@
 {
   "projects": [
     {
+      "id": "fengshen",
+      "category": "dev",
+      "status": "EXPERIMENT · 2026",
+      "title": {
+        "en": "Astra 6.3 Bench",
+        "ko": "슬롯바운드 × 봉신연의"
+      },
+      "desc": {
+        "en": "I asked Astra 6.3 to turn a favorite childhood manga into a roguelite inspired by Slotbound. The write-up and playable game are in Korean.",
+        "ko": "어릴 때 읽던 《봉신연의》를 슬롯 게임으로 만들어 달라고 했다. Astra 6.3 주간 한도 2%로 어디까지 됐을까? 글 끝에 직접 해 볼 수 있는 게임을 넣었다."
+      },
+      "tags": [
+        "Astra 6.3",
+        "Vibe Coding",
+        "Roguelite"
+      ],
+      "links": {
+        "site": "log/fengshen/"
+      },
+      "date": "2026-12",
+      "image": "log/fengshen/media/spin.jpg"
+    },
+    {
       "id": "hummingseed",
       "category": "content",
       "status": "ONGOING",

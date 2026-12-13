@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra 6.3 Bench — 슬롯바운드에 봉신연의를 녹여 봤다</title>
+<meta name="description" content="Astra 6.3의 게임 제작 능력을 직접 시험했다. 플레이 비교 영상과 캐릭터 148종, 보패 100종을 담았다. 휴대폰에서도 바로 플레이할 수 있다.">
+<link rel="canonical" href="https://serendibeats.github.io/log/fengshen/">
+<link rel="icon" href="https://serendibeats.github.io/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Serendibeats">
+<meta property="og:title" content="Astra 6.3 Bench — 슬롯바운드에 봉신연의를 녹여 봤다">
+<meta property="og:description" content="어릴 때 읽던 《봉신연의》를 슬롯 게임으로 만들어 달라고 했다. 주간 한도 2%로 어디까지 됐을까? 글 끝에 직접 플레이할 수 있는 게임을 넣었다.">
+<meta property="og:url" content="https://serendibeats.github.io/log/fengshen/">
+<meta property="og:image" content="https://serendibeats.github.io/log/fengshen/media/spin.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="860">
+<meta property="og:image:alt" content="봉신연의 천명수성에서 슬롯을 돌려 장수 세 명을 뽑은 화면">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="journal.css">
+<script defer src="journal.js"></script>
+</head>
+<body>
+<main>
+<article>
+  <header>
+    <div class="mast"><span>Astra 6.3 Bench</span><time datetime="2026-12-13">2026. 12. 13.</time><a class="jump" href="#play">게임하기</a></div>
+    <div class="opener">
+      <h1><span>슬롯바운드</span>에<br> 봉신연의를<br> 녹여 봤다</h1>
+      <figure class="lead-pair">
+        <button class="pair" data-name="태공망" aria-label="태공망 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" src="media/compare/0-print.png" alt="만화 속 태공망">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" src="media/compare/0-dot.png" alt="게임 속 태공망 도트">
+        </button>
+        <figcaption>주인공 태공망 · <a href="https://www.houshin-engi-ten.com/encyclopedia/seiryoku/#modal_974" target="_blank" rel="noopener">만화 원작</a>과 Astra 6.3이 그린 게임 도트</figcaption>
+      </figure>
+    </div>
+  </header>
+  <div class="copy intro">
+    <p>Astra 6.3으로 게임을 어디까지 만들 수 있을지 직접 시험해 보고 싶었다. 마침 바이브 코딩으로 혼자 만든 《슬롯바운드》가 출시 사흘 만에 <a href="https://www.youtube.com/watch?v=6_cqj13abyI" target="_blank" rel="noopener">매출 8억 원을 넘겼다는 개발자 인터뷰</a>가 화제였다.</p>
+    <p>슬롯이 돌아가는 걸 보니 어릴 때 푹 빠져 읽던 《봉신연의》가 생각났다. 주인공 태공망이 동료를 모아 은나라를 뒤에서 조종하는 달기에 맞서는 만화다. 그 동료들을 내가 직접 슬롯으로 뽑아 보면 어떨까?</p>
+    <blockquote>봉신연의 만화책 내용 기반으로 로그라이트 슬롯바운드 게임을 제작해보려고함</blockquote>
+    <p>처음엔 이렇게 콘셉트만 던졌다. 그랬더니 Astra가 직접 《슬롯바운드》 플레이 영상을 찾아보고, 인터넷을 뒤져 만화 《봉신연의》의 줄거리부터 누가 어떤 보패를 쓰는지까지 정리했다. 그걸 바탕으로 캐릭터를 도트로 그리고 게임 규칙도 짰다.</p>
+    <p>그런데 슬롯을 돌려 보니 ‘띠리리릭’ 소리까지 났다. 같은 장수 셋이 한 줄에 뜨면 멜로디도 달라졌다. 소리 얘기는 한마디도 안 했는데 Astra가 효과음까지 알아서 코드로 만들어 놨다.</p>
+    <p>그렇게 브라우저에서 열두 번의 전투를 치르는 게임이 완성됐다. 여기까지 내 계정의 <strong>주간 한도 2%</strong>를 썼다.</p>
+  </div>
+  <div class="references">
+    <figure>
+      <button class="zoom" aria-label="봉신연의 단행본 사진 확대"><img src="media/manga-set.jpg" width="656" height="433" alt="후지사키 류 봉신연의 일본판 단행본 23권의 실제 책등"></button>
+      <figcaption><a href="https://item.rakuten.co.jp/comicset/10000309/" target="_blank" rel="noopener">《봉신연의》 1~23권 · 라쿠텐</a></figcaption>
+    </figure>
+    <figure>
+      <button class="zoom" aria-label="슬롯바운드 스크린샷 확대"><img src="media/slotbound.jpg" width="1920" height="1080" alt="슬롯바운드의 3×3 슬롯과 전투 화면"></button>
+      <figcaption><a href="https://store.steampowered.com/app/4459590/Slotbound/?l=koreana" target="_blank" rel="noopener">《슬롯바운드》 · Steam</a>
+      <a class="trailer" href="https://www.youtube.com/watch?v=6j0w7Q2Q_LM" target="_blank" rel="noopener" aria-label="슬롯바운드 공식 소개 영상, Optima Arch 유튜브"><span aria-hidden="true"></span>공식 소개 영상 ↗</a></figcaption>
+    </figure>
+  </div>
+  <section>
+    <div class="copy">
+      <h2>슬롯을 돌린 다음엔 뭘 고를까?</h2>
+      <p>두 게임 모두 슬롯으로 동료를 뽑는다. 《슬롯바운드》에선 한 유닛이 동료를 흡수한 뒤 직업을 고른다. 내 게임에선 서로 다른 장수 둘을 합쳐 만화 속 다른 인물로 진화시킨다.</p>
+    </div>
+    <figure class="matchup">
+      <video controls playsinline preload="none" id="comparison" poster="media/comparison.jpg" aria-label="슬롯바운드와 봉신연의 천명수성의 슬롯 소환, 성장 방식, 자동 전투를 동시에 보여 주는 20초 영상">
+        <source media="(max-width:720px)" src="media/comparison-phone.mp4" type="video/mp4">
+        <source src="media/comparison.mp4" type="video/mp4">
+      </video>
+      <figcaption><a href="https://store.steampowered.com/app/4459590/Slotbound/?l=koreana" target="_blank" rel="noopener">《슬롯바운드》 공식 영상 · Optima Arch</a>와 《봉신연의 · 천명수성》 녹화본. 효과음은 천명수성에서 가져왔다.</figcaption>
+    </figure>
+  </section>
+  <section id="original">
+    <div class="copy">
+      <h2>26×26픽셀로 옮긴 등장인물들</h2>
+      <p>Astra는 만화에 등장하는 인물과 신비한 동물들을 <strong>148종</strong>의 게임 캐릭터로 만들었다.</p>
+    </div>
+    <figure class="comparison">
+      <div class="key">만화 원작 <span>→</span> 게임 도트</div>
+      <div class="grid" id="portraits">
+        <button type="button" class="pair" data-name="나타" aria-label="나타 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/1-print.png" alt="만화 속 나타">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/1-dot.png" alt="게임 속 나타">
+          <span class="name">나타</span>
+        </button>
+        <button type="button" class="pair" data-name="양전" aria-label="양전 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/2-print.png" alt="만화 속 양전">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/2-dot.png" alt="게임 속 양전">
+          <span class="name">양전</span>
+        </button>
+        <button type="button" class="pair" data-name="신공표" aria-label="신공표 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/4-print.png" alt="만화 속 신공표">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/4-dot.png" alt="게임 속 신공표">
+          <span class="name">신공표</span>
+        </button>
+        <button type="button" class="pair" data-name="달기" aria-label="달기 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/137-print.png" alt="만화 속 달기">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/137-dot.png" alt="게임 속 달기">
+          <span class="name">달기</span>
+        </button>
+        <button type="button" class="pair" data-name="사불상" aria-label="사불상 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/10-print.png" alt="만화 속 사불상">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/10-dot.png" alt="게임 속 사불상">
+          <span class="name">사불상</span>
+        </button>
+        <button type="button" class="pair" data-name="뇌진자" aria-label="뇌진자 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/16-print.png" alt="만화 속 뇌진자">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/16-dot.png" alt="게임 속 뇌진자">
+          <span class="name">뇌진자</span>
+        </button>
+        <button type="button" class="pair" data-name="황천화" aria-label="황천화 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/3-print.png" alt="만화 속 황천화">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/3-dot.png" alt="게임 속 황천화">
+          <span class="name">황천화</span>
+        </button>
+        <button type="button" class="pair" data-name="용길공주" aria-label="용길공주 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/5-print.png" alt="만화 속 용길공주">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/5-dot.png" alt="게임 속 용길공주">
+          <span class="name">용길공주</span>
+        </button>
+        <button type="button" class="pair" data-name="태을진인" aria-label="태을진인 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/6-print.png" alt="만화 속 태을진인">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/6-dot.png" alt="게임 속 태을진인">
+          <span class="name">태을진인</span>
+        </button>
+        <button type="button" class="pair" data-name="문중" aria-label="문중 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/136-print.png" alt="만화 속 문중">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/136-dot.png" alt="게임 속 문중">
+          <span class="name">문중</span>
+        </button>
+        <button type="button" class="pair" data-name="흑기린" aria-label="흑기린 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/60-print.png" alt="만화 속 흑기린">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/60-dot.png" alt="게임 속 흑기린">
+          <span class="name">흑기린</span>
+        </button>
+        <button type="button" class="pair" data-name="흑점호" aria-label="흑점호 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/17-print.png" alt="만화 속 흑점호">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/17-dot.png" alt="게임 속 흑점호">
+          <span class="name">흑점호</span>
+        </button>
+        <button type="button" class="pair" data-name="왕천군" aria-label="왕천군 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/143-print.png" alt="만화 속 왕천군">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/143-dot.png" alt="게임 속 왕천군">
+          <span class="name">왕천군</span>
+        </button>
+      </div>
+      <figcaption>원화 출처는 <a href="https://www.houshin-engi-ten.com/encyclopedia/seiryoku/" target="_blank" rel="noopener">《봉신연의전》 인물 도감</a>이다. <span>©安能務・藤崎竜／集英社</span></figcaption>
+    </figure>
+  </section>
+  <section id="equipment">
+    <div class="copy">
+      <h2>두 가지 장비를 함께 쓰면?</h2>
+      <p>《봉신연의》에선 하늘을 날게 해 주는 바퀴처럼 특별한 힘을 지닌 도구를 ‘보패’라고 부른다. Astra가 <a href="https://www.houshin-engi-ten.com/encyclopedia/paopei/" target="_blank" rel="noopener">보패 도감</a>과 <a href="https://ja.wikipedia.org/wiki/封神演義_(漫画)" target="_blank" rel="noopener">외전 자료</a> 등을 참고해 <strong>100종</strong>을 게임 장비로 옮겼다.</p>
+    </div>
+    <figure class="comparison">
+      <div class="grid" id="treasures">
+        <button type="button" class="pair" data-name="양전의 삼첨도" aria-label="양전의 삼첨도 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/item-47-print.png" alt="만화 속 삼첨도">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/item-47-dot.png" alt="게임 속 삼첨도">
+          <span class="name"><small>양전</small>삼첨도</span>
+        </button>
+        <button type="button" class="pair" data-name="황천화의 막야의보검" aria-label="황천화의 막야의보검 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/item-65-print.png" alt="만화 속 막야의보검">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/item-65-dot.png" alt="게임 속 막야의보검">
+          <span class="name"><small>황천화</small>막야의보검</span>
+        </button>
+        <button type="button" class="pair" data-name="나타의 풍화륜" aria-label="나타의 풍화륜 원작과 게임 도트 확대">
+          <img class="print" width="581" height="581" loading="lazy" src="media/compare/item-76-print.png" alt="만화 속 풍화륜">
+          <span class="arrow" aria-hidden="true">→</span>
+          <img class="dot" width="26" height="26" loading="lazy" src="media/compare/item-76-dot.png" alt="게임 속 풍화륜">
+          <span class="name"><small>나타</small>풍화륜</span>
+        </button>
+      </div>
+      <figcaption><a href="https://www.houshin-engi-ten.com/encyclopedia/paopei/" target="_blank" rel="noopener">《봉신연의전》 보패 대백과</a>와 게임 속 아이콘. <span>©安能務・藤崎竜／集英社</span></figcaption>
+    </figure>
+    <div class="copy">
+      <p>만화에서 양전과 황천화가 따로 쓰는 두 보패를 게임에선 한 장수에게 줄 수 있다. 삼첨도와 막야의보검을 함께 장착하면 Astra가 만든 연계 기술 ‘쌍검난무’가 발동한다.</p>
+    </div>
+  </section>
+  <section id="roster">
+    <div class="copy">
+      <h2>만화 속 캐릭터 148종과 보패 100종</h2>
+    </div>
+    <figure class="roster-shot">
+      <button class="zoom" type="button" aria-label="캐릭터와 보패 모아보기 확대">
+        <picture>
+          <source media="(max-width:600px)" srcset="media/roster-phone.png" width="744" height="1676">
+          <img src="media/roster.png" loading="lazy" width="1452" height="908" alt="《봉신연의》 캐릭터 148종과 보패 100종을 게임 도트로 만든 모습">
+        </picture>
+      </button>
+    </figure>
+  </section>
+  <section>
+    <div class="copy">
+      <h2>내가 정한 합성 규칙은 한 줄이었다</h2>
+      <blockquote>서로 다른 캐릭터를 합치면 새 캐릭터로 진화하고, 같은 종류끼리는 승급</blockquote>
+      <p>어떤 장수를 합치면 누가 나올지는 Astra에 맡겼다. 첫 두 번의 소환으로 두 규칙을 모두 시험해 볼 수 있었다.</p>
+    </div>
+    <div class="runs">
+      <figure>
+        <h3>슬롯으로 동료 뽑기</h3>
+        <video controls playsinline preload="none" src="media/spin.mp4" poster="media/spin.jpg" aria-label="첫 소환에서 세 장수가 합류하는 실제 녹화"></video>
+        <figcaption>금색 테두리가 있는 가운데 줄의 장수 세 명이 부대에 합류했다.</figcaption>
+      </figure>
+      <figure>
+        <h3>서로 다른 장수로 새 캐릭터 만들기</h3>
+        <video controls playsinline preload="none" src="media/fusion.mp4" poster="media/fusion.jpg" aria-label="서로 다른 장수를 합치고 장비를 고른 뒤 시작한 첫 전투"></video>
+        <figcaption>두 장수를 합치자 진화 후보가 셋 나왔다. 그중 한 명을 골라 첫 전투에 내보냈다.</figcaption>
+      </figure>
+      <figure>
+        <h3>같은 장수로 레벨 올리기</h3>
+        <video controls playsinline preload="none" src="media/promotion.mp4" poster="media/promotion.jpg" aria-label="한 줄에 나온 같은 장수 세 명을 기존 동료와 합쳐 레벨 7로 승급하는 장면"></video>
+        <figcaption>같은 장수가 한 줄에 셋 나오면 각각 레벨 2가 된다. 기존 레벨 1과 합치니 2 + 2 + 2 + 1, 레벨 7이 됐다.</figcaption>
+      </figure>
+      <figure>
+        <h3>마지막 보스와의 전투</h3>
+        <video controls playsinline preload="none" src="media/last-run.mp4" poster="media/final-poster.png" aria-label="장수 다섯 명이 마지막 보스와 맞붙는 열두 번째 전투"></video>
+        <figcaption>열두 번째 전투에선 그동안 키운 장수 다섯 명이 마지막 보스 달기와 맞붙었다.</figcaption>
+      </figure>
+    </div>
+    <p class="record">첫 두 전투와 마지막 전투는 브라우저에서 자동 조작으로 녹화했다. 중간 아홉 전투는 게임 엔진으로 진행했다.</p>
+    <div class="copy">
+      <p>조합표도 자동 테스트로 검증했다. 기본 장수 여섯 명으로 <strong>148종 모두</strong>를 만들 수 있었고, 장비 조합 <strong>114쌍</strong>도 전투에서 각각 연계 기술을 발동했다.</p>
+    </div>
+  </section>
+  <section class="copy ending" id="ambition" aria-labelledby="ambition-title">
+    <h2 id="ambition-title" lang="en">Ambition Is the New Bottleneck</h2>
+    <p>요즘 화제인 <a href="https://www.youtube.com/shorts/ifAMQNcOnZI" target="_blank" rel="noopener">Lenny’s Podcast 인터뷰 영상</a>에서 OpenAI의 타라 세샨은 AI로 할 수 있는 일이 늘어난 만큼 우리도 더 큰 목표를 잡아야 한다고 말한다.</p>
+    <p>그 얘기를 듣다가 캐릭터와 보패 조합표를 보고 내가 Astra에 보낸 메시지가 떠올랐다.</p>
+    <blockquote>잘만들었다. 그럼 이제 슬롯바운드처럼 게임 할수있게 만들어볼래?</blockquote>
+    <p>이 한마디를 안 했으면 이 글 맨 아래엔 조합표가 있었을 거다. 지금 그 자리엔 직접 한 판 해 볼 수 있는 게임이 있다.</p>
+    <p>처음엔 Astra 6.3이 어디까지 해낼지가 궁금했다. 그런데 주간 한도를 2% 썼다는 걸 보고 나니 ‘내가 너무 작게 생각했나?’ 싶었다. <strong>‘이제는 야망이 병목이다’라는 말이 처음으로 와닿았다.</strong></p>
+    <p>이 정도로 임팩트 있는 모델이 나온 건 정말 오랜만이다.</p>
+  </section>
+  <section id="play" aria-labelledby="playHeading">
+    <div class="playbar">
+      <h2 id="playHeading">직접 플레이</h2>
+      <div class="playlinks">
+        <button type="button" id="expand" hidden>전체 화면</button>
+        <a href="game.html" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
+      </div>
+    </div>
+    <p class="howto">먼저 <b>슬롯 돌리기</b>를 누르세요. 장수 두 명을 차례로 눌러 합치고 <b>전투 시작</b>을 누르면 됩니다.</p>
+    <iframe id="playable" title="봉신연의 천명수성 게임" src="game.html" loading="lazy" allowfullscreen></iframe>
+    <p class="save-note">진행 상황은 이 브라우저에 저장됩니다. 저장이 제한되면 현재 창에서만 이어 할 수 있습니다.</p>
+  </section>
+</article>
+</main>
+<dialog id="viewer" aria-label="이미지 크게 보기">
+  <div class="tools"><b id="caption"></b><button id="close" aria-label="확대 화면 닫기">닫기 ×</button></div>
+  <div id="large"></div>
+  <div id="paging" hidden><button id="prev" aria-label="이전 비교">← 이전</button><span id="counter"></span><button id="next" aria-label="다음 비교">다음 →</button></div>
+</dialog>
+</body>
+</html>
