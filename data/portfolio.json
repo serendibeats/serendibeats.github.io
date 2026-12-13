@@ -32,8 +32,8 @@
         "ko": "Hummingseed"
       },
       "desc": {
-        "en": "Short Bible story songs for kids, made by two friends with AI and posted to the YouTube channel Hummingseed. A first release on streaming so far. Mid-project log, written up in Korean.",
-        "ko": "친구와 둘이 AI로 영어권 아이들을 위한 성경 동요를 만들어 유튜브 채널 Hummingseed에 올리고 있다. 첫 음반과 유튜브 채널까지의 중간 기록."
+        "en": "A friend and I use AI to turn Bible stories into songs and videos. We’ve released 22 tracks and posted 51 videos on YouTube, including Shorts. Written in Korean.",
+        "ko": "친구와 둘이 AI로 성경 이야기를 노래와 영상으로 만든다. 음반 세 장에 22곡을 담았고, 유튜브에는 쇼츠를 포함해 51편을 올렸다."
       },
       "tags": [
         "YouTube",
@@ -44,7 +44,7 @@
         "site": "log/hummingseed/",
         "youtube": "https://www.youtube.com/@hummingseed"
       },
-      "date": "2026-10",
+      "date": "2026-12",
       "image": "log/hummingseed/img/cover.jpg"
     },
     {
