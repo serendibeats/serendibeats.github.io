@@ -126,6 +126,7 @@ section h2::after { content: ""; display: block; width: 44px; border-top: 1px so
 .proj { border: 1px solid var(--line); border-radius: 3px; background: var(--bg-raise); display: flex; flex-direction: column; }
 .proj .thumb { aspect-ratio: 16/9; background: #131610; border-bottom: 1px solid var(--line); overflow: hidden; }
 .proj .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proj .thumb img[src="log/hummingseed/img/ensemble.jpg"] { transform: scale(1.45); }
 .proj .thumb.ph { background: repeating-linear-gradient(45deg, #14110d 0 10px, #110f09 10px 20px); }
 .proj .body { padding: 16px 18px 18px; }
 .proj h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
