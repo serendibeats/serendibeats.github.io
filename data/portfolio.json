@@ -1,6 +1,29 @@
 {
   "projects": [
     {
+      "id": "ai-company-system",
+      "category": "dev",
+      "status": "EXPERIMENT · ONGOING",
+      "title": {
+        "en": "AI Company",
+        "ko": "AI 직원 셋 이어 붙이기"
+      },
+      "desc": {
+        "en": "How I wired Claude, ChatGPT and Meta AI into one small team, with a diagram and steps to build something similar. Written in Korean.",
+        "ko": "Claude, ChatGPT, Meta AI 셋이 한 팀처럼 일하게 만든 구조. 구조도와 비슷하게 만드는 순서를 정리했다."
+      },
+      "tags": [
+        "AI Agents",
+        "Automation",
+        "Slack"
+      ],
+      "links": {
+        "site": "log/ai-company-system/"
+      },
+      "date": "2026-12",
+      "image": "log/ai-company-system/img/card.jpg"
+    },
+    {
       "id": "fengshen",
       "category": "dev",
       "status": "EXPERIMENT · 2026",
