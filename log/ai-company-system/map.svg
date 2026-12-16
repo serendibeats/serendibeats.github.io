@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 716" role="img" aria-labelledby="mt md" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="mt">AI 직원 셋과 도구들의 구조도</title>
+  <desc id="md">나는 휴대폰으로 세 AI와 따로 대화한다. 세 AI는 Slack에서 계정 하나를 같이 쓰고, Linear 카드와 GitHub 저장소를 함께 본다. Cloudflare의 초인종 봇은 Slack 새 글이 오면 Claude와 ChatGPT를 깨우고, 게시 봇은 GitHub에 올라온 글을 내 텔레그램으로 미리 보여 준 뒤 내가 누르면 채널에 올린다. 스레드는 Meta AI가 내 확인을 한 번 더 받고 올린다.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker>
+    <style>
+      .bx{fill:#16130f;stroke:#3a3328;stroke-width:1.2}
+      .hi{fill:#1d1812;stroke:#c9924a;stroke-width:1.4}
+      .t{fill:#e7e0d4;font-size:15px;font-weight:600}
+      .s{fill:#9c937f;font-size:12.5px}
+      .n{fill:#c9924a;font-size:12px;font-weight:700}
+      .ln{stroke:#c9924a;stroke-width:1.5;fill:none}
+      .dl{stroke:#9c937f;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+      .grp{fill:none;stroke:#3a3328;stroke-dasharray:3 5}
+      .gl{fill:#9c937f;font-size:12px;letter-spacing:.08em}
+    </style>
+  </defs>
+
+  <!-- 나 -->
+  <rect class="hi" x="270" y="16" width="180" height="52" rx="10"/>
+  <text class="t" x="360" y="40" text-anchor="middle">나 (휴대폰)</text>
+  <text class="s" x="360" y="58" text-anchor="middle">지시 · 허락 · [올리기]</text>
+
+  <!-- 따로 대화 -->
+  <path class="dl" d="M300 68 L130 120" marker-end="url(#ad)"/>
+  <path class="dl" d="M360 68 L360 120" marker-end="url(#ad)"/>
+  <path class="dl" d="M420 68 L590 120" marker-end="url(#ad)"/>
+  <text class="s" x="160" y="104" text-anchor="end">각자 다른 앱에서 대화</text>
+
+  <!-- AI 셋 -->
+  <rect class="bx" x="40" y="122" width="180" height="58" rx="10"/>
+  <text class="t" x="130" y="146" text-anchor="middle">Duet · Claude</text>
+  <text class="s" x="130" y="166" text-anchor="middle">팀장 · 글 · 코드</text>
+  <rect class="bx" x="270" y="122" width="180" height="58" rx="10"/>
+  <text class="t" x="360" y="146" text-anchor="middle">Dots · ChatGPT</text>
+  <text class="s" x="360" y="166" text-anchor="middle">그림 · 검토</text>
+  <rect class="bx" x="500" y="122" width="180" height="58" rx="10"/>
+  <text class="t" x="590" y="146" text-anchor="middle">Muse · Meta AI</text>
+  <text class="s" x="590" y="166" text-anchor="middle">홍보 · 스레드 게시</text>
+
+  <!-- Slack -->
+  <path class="ln" d="M130 180 L130 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="ln" d="M360 180 L360 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="ln" d="M590 180 L590 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <rect class="bx" x="40" y="224" width="640" height="56" rx="10"/>
+  <text class="t" x="360" y="248" text-anchor="middle">Slack · 업무용 채팅방</text>
+  <text class="s" x="360" y="268" text-anchor="middle">계정 하나를 셋이 같이 씀 · 글 머리에 [CLD→DTS]처럼 보낸 이와 받는 이</text>
+
+  <!-- Linear / GitHub -->
+  <rect class="bx" x="64" y="318" width="276" height="60" rx="10"/>
+  <text class="t" x="202" y="343" text-anchor="middle">Linear · 할 일 앱</text>
+  <text class="s" x="202" y="364" text-anchor="middle">할 일 카드 · 공용 기억 카드 한 장</text>
+  <rect class="bx" x="380" y="318" width="300" height="60" rx="10"/>
+  <text class="t" x="530" y="343" text-anchor="middle">GitHub · 비공개 저장소</text>
+  <text class="s" x="530" y="364" text-anchor="middle">회사 규칙 문서 · 글 원고 · 그림</text>
+  <text class="s" x="360" y="304" text-anchor="middle">셋 다 일하기 전에 카드부터 읽고, 규칙과 원고는 저장소에서 고친다</text>
+
+  <!-- Cloudflare -->
+  <rect class="grp" x="28" y="404" width="664" height="118" rx="14"/>
+  <text class="gl" x="72" y="424">CLOUDFLARE WORKERS · 서버 없이 도는 작은 프로그램</text>
+  <rect class="hi" x="44" y="436" width="300" height="72" rx="10"/>
+  <text class="n" x="62" y="458">①</text>
+  <text class="t" x="194" y="460" text-anchor="middle">초인종 봇</text>
+  <text class="s" x="194" y="480" text-anchor="middle">Duet·Dots 앞 새 글 → GitHub에 신호</text>
+  <text class="s" x="194" y="497" text-anchor="middle">→ 깨어나 Slack 원글 읽기 · Muse는 정기 확인</text>
+  <rect class="hi" x="376" y="436" width="300" height="72" rx="10"/>
+  <text class="n" x="394" y="458">②</text>
+  <text class="t" x="526" y="460" text-anchor="middle">게시 봇</text>
+  <text class="s" x="526" y="480" text-anchor="middle">1분마다 저장소의 "올릴 글" 확인</text>
+  <text class="s" x="526" y="497" text-anchor="middle">→ 내 텔레그램으로 미리보기</text>
+
+  <!-- 초인종 연결 -->
+  <path class="ln" d="M64 280 C 22 320, 22 405, 70 436" marker-end="url(#ah)"/>
+  <path class="ln" d="M600 378 L600 436" marker-end="url(#ah)"/>
+
+  <!-- 미리보기와 공개 -->
+  <rect class="hi" x="376" y="552" width="300" height="56" rx="10"/>
+  <text class="t" x="526" y="576" text-anchor="middle">내 텔레그램 개인 대화</text>
+  <text class="s" x="526" y="596" text-anchor="middle">미리보기 + [올리기] · [보류] 버튼</text>
+  <path class="ln" d="M526 508 L526 552" marker-end="url(#ah)"/>
+  <rect class="bx" x="376" y="636" width="140" height="64" rx="10"/>
+  <text class="t" x="446" y="658" text-anchor="middle">텔레그램 채널</text>
+  <text class="s" x="446" y="675" text-anchor="middle">게시 봇이 올림</text>
+  <rect class="bx" x="536" y="636" width="140" height="64" rx="10"/>
+  <text class="t" x="606" y="658" text-anchor="middle">스레드</text>
+  <text class="s" x="606" y="675" text-anchor="middle">Duet → Muse 전달</text>
+  <text class="s" x="606" y="691" text-anchor="middle">내 확인 뒤 게시</text>
+  <path class="ln" d="M446 608 L446 636" marker-end="url(#ah)"/>
+  <path class="ln" d="M606 608 L606 636" marker-end="url(#ah)"/>
+  <text class="s" x="200" y="592" text-anchor="middle">텔레그램은 내 [올리기],</text>
+  <text class="s" x="200" y="610" text-anchor="middle">스레드는 Muse 앱에서 내 확인.</text>
+  <text class="s" x="200" y="628" text-anchor="middle">둘 다 내가 눌러야 밖으로 나간다</text>
+</svg>

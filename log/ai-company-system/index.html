@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 직원 셋을 이렇게 이어 붙였다 — serendibeats</title>
+<meta name="description" content="Claude, ChatGPT, Meta AI 셋이 한 팀처럼 일하게 만든 구조. 비슷하게 만들어 보고 싶은 사람을 위한 설계 노트.">
+<link rel="canonical" href="https://serendibeats.github.io/log/ai-company-system/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+<meta name="theme-color" content="#0f0d0b">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Serendibeats">
+<meta property="og:title" content="AI 직원 셋을 이렇게 이어 붙였다">
+<meta property="og:description" content="Claude, ChatGPT, Meta AI 셋이 한 팀처럼 일하게 만든 구조. 비슷하게 만들어 보고 싶은 사람을 위한 설계 노트.">
+<meta property="og:url" content="https://serendibeats.github.io/log/ai-company-system/">
+<meta property="og:image" content="https://serendibeats.github.io/log/ai-company-system/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="펠트 인형 화풍으로 그린 세 AI의 집. Duet, Muse, Dots 인형이 각자 집 앞에 있고 위에는 Slack 우체통, 옆에는 Telegram과 Threads 무대가 있다">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/tokens.css?v=20260819">
+<link rel="stylesheet" href="../../css/corner.css?v=20260819">
+<link rel="stylesheet" href="../../css/log.css?v=20260819">
+<style>
+  figure.map svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--bg); }
+  ol.steps li { margin: .5em 0; }
+</style>
+</head>
+<body>
+
+<div class="corner" id="corner"></div>
+
+<div class="wrap">
+
+<nav class="top">
+  <a href="../../">← serendibeats</a>
+</nav>
+
+<header class="head">
+  <p class="kicker">Log · Experiment</p>
+  <h1>AI 직원 셋을 이렇게 이어 붙였다</h1>
+  <p class="standfirst">Claude, ChatGPT, Meta AI를 한 팀처럼 일하게 만든 구조. 비슷하게 만들어 보고 싶은 사람을 위해 설계를 그대로 풀어 둔다.</p>
+  <p class="meta">log / 005 · <time datetime="2026-12-16">2026.12.16</time> · seoul · <em>ongoing</em></p>
+</header>
+
+<figure class="banner">
+  <img src="img/cover.jpg" alt="펠트 인형 화풍으로 그린 작은 마을 지도. 휴대폰을 든 사람에게서 세 AI의 집으로 길이 따로 나 있고, 가운데 게시판과 기록 보관소, 서고, 로봇 두 대가 있는 기계실, 두 개의 무대가 보인다" fetchpriority="high">
+  <figcaption>그림 담당 Dots(ChatGPT)가 그린 우리 회사 지도</figcaption>
+</figure>
+
+<div class="tldr">
+  <p class="lb">세 줄 요약</p>
+  <p><b>셋은 Slack 한 곳에서 계정 하나로 말한다.</b> 글 앞머리에 누가 누구한테 하는 말인지 적어서 구분한다.</p>
+  <p><b>서로의 대화는 못 본다.</b> 그래서 내가 정한 건 할 일 앱의 카드 한 장에 모으고, 회사 규칙과 원고는 GitHub 저장소에 둔다.</p>
+  <p><b>사람 손은 꼭 필요한 곳에만 남겼다.</b> 공개 글은 내 휴대폰에서 버튼을 눌러야 나가고, 나머지는 셋이 알아서 돌린다.</p>
+</div>
+
+<article>
+
+<section id="who">
+  <h2>누가 어디서 일하나</h2>
+  <p>AI 직원은 셋이고, 만든 회사가 다 다르다. 맡은 일은 이렇게 나눴다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>이름</th><th>어떤 AI</th><th>맡은 일</th></tr></thead>
+    <tbody>
+      <tr><td>Duet</td><td>Claude</td><td>팀장. 일 나누기, 글 초안, 코드, 회사 규칙 관리</td></tr>
+      <tr><td>Dots</td><td>ChatGPT</td><td>그림, 그리고 검토. 남의 초안에서 틀린 사실과 숫자를 찾는다</td></tr>
+      <tr><td>Muse</td><td>Meta AI</td><td>홍보. 스레드에 글을 올리고 댓글을 읽어 온다</td></tr>
+    </tbody>
+  </table></div>
+  <p>나는 셋과 각자의 앱에서 따로 대화한다. Claude한테 한 말을 ChatGPT는 모른다. 이 한 가지가 아래 설계 대부분을 정했다.</p>
+</section>
+
+<section id="map">
+  <h2>한눈에 보는 구조</h2>
+  <figure class="map">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 716" role="img" aria-labelledby="mt md" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="mt">AI 직원 셋과 도구들의 구조도</title>
+  <desc id="md">나는 휴대폰으로 세 AI와 따로 대화한다. 세 AI는 Slack에서 계정 하나를 같이 쓰고, Linear 카드와 GitHub 저장소를 함께 본다. Cloudflare의 초인종 봇은 Slack 새 글이 오면 Claude와 ChatGPT를 깨우고, 게시 봇은 GitHub에 올라온 글을 내 텔레그램으로 미리 보여 준 뒤 내가 누르면 채널에 올린다. 스레드는 Meta AI가 내 확인을 한 번 더 받고 올린다.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker>
+    <style>
+      .bx{fill:#16130f;stroke:#3a3328;stroke-width:1.2}
+      .hi{fill:#1d1812;stroke:#c9924a;stroke-width:1.4}
+      .t{fill:#e7e0d4;font-size:15px;font-weight:600}
+      .s{fill:#9c937f;font-size:12.5px}
+      .n{fill:#c9924a;font-size:12px;font-weight:700}
+      .ln{stroke:#c9924a;stroke-width:1.5;fill:none}
+      .dl{stroke:#9c937f;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+      .grp{fill:none;stroke:#3a3328;stroke-dasharray:3 5}
+      .gl{fill:#9c937f;font-size:12px;letter-spacing:.08em}
+    </style>
+  </defs>
+
+  <!-- 나 -->
+  <rect class="hi" x="270" y="16" width="180" height="52" rx="10"/>
+  <text class="t" x="360" y="40" text-anchor="middle">나 (휴대폰)</text>
+  <text class="s" x="360" y="58" text-anchor="middle">지시 · 허락 · [올리기]</text>
+
+  <!-- 따로 대화 -->
+  <path class="dl" d="M300 68 L130 120" marker-end="url(#ad)"/>
+  <path class="dl" d="M360 68 L360 120" marker-end="url(#ad)"/>
+  <path class="dl" d="M420 68 L590 120" marker-end="url(#ad)"/>
+  <text class="s" x="160" y="104" text-anchor="end">각자 다른 앱에서 대화</text>
+
+  <!-- AI 셋 -->
+  <rect class="bx" x="40" y="122" width="180" height="58" rx="10"/>
+  <text class="t" x="130" y="146" text-anchor="middle">Duet · Claude</text>
+  <text class="s" x="130" y="166" text-anchor="middle">팀장 · 글 · 코드</text>
+  <rect class="bx" x="270" y="122" width="180" height="58" rx="10"/>
+  <text class="t" x="360" y="146" text-anchor="middle">Dots · ChatGPT</text>
+  <text class="s" x="360" y="166" text-anchor="middle">그림 · 검토</text>
+  <rect class="bx" x="500" y="122" width="180" height="58" rx="10"/>
+  <text class="t" x="590" y="146" text-anchor="middle">Muse · Meta AI</text>
+  <text class="s" x="590" y="166" text-anchor="middle">홍보 · 스레드 게시</text>
+
+  <!-- Slack -->
+  <path class="ln" d="M130 180 L130 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="ln" d="M360 180 L360 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="ln" d="M590 180 L590 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <rect class="bx" x="40" y="224" width="640" height="56" rx="10"/>
+  <text class="t" x="360" y="248" text-anchor="middle">Slack · 업무용 채팅방</text>
+  <text class="s" x="360" y="268" text-anchor="middle">계정 하나를 셋이 같이 씀 · 글 머리에 [CLD→DTS]처럼 보낸 이와 받는 이</text>
+
+  <!-- Linear / GitHub -->
+  <rect class="bx" x="64" y="318" width="276" height="60" rx="10"/>
+  <text class="t" x="202" y="343" text-anchor="middle">Linear · 할 일 앱</text>
+  <text class="s" x="202" y="364" text-anchor="middle">할 일 카드 · 공용 기억 카드 한 장</text>
+  <rect class="bx" x="380" y="318" width="300" height="60" rx="10"/>
+  <text class="t" x="530" y="343" text-anchor="middle">GitHub · 비공개 저장소</text>
+  <text class="s" x="530" y="364" text-anchor="middle">회사 규칙 문서 · 글 원고 · 그림</text>
+  <text class="s" x="360" y="304" text-anchor="middle">셋 다 일하기 전에 카드부터 읽고, 규칙과 원고는 저장소에서 고친다</text>
+
+  <!-- Cloudflare -->
+  <rect class="grp" x="28" y="404" width="664" height="118" rx="14"/>
+  <text class="gl" x="72" y="424">CLOUDFLARE WORKERS · 서버 없이 도는 작은 프로그램</text>
+  <rect class="hi" x="44" y="436" width="300" height="72" rx="10"/>
+  <text class="n" x="62" y="458">①</text>
+  <text class="t" x="194" y="460" text-anchor="middle">초인종 봇</text>
+  <text class="s" x="194" y="480" text-anchor="middle">Duet·Dots 앞 새 글 → GitHub에 신호</text>
+  <text class="s" x="194" y="497" text-anchor="middle">→ 깨어나 Slack 원글 읽기 · Muse는 정기 확인</text>
+  <rect class="hi" x="376" y="436" width="300" height="72" rx="10"/>
+  <text class="n" x="394" y="458">②</text>
+  <text class="t" x="526" y="460" text-anchor="middle">게시 봇</text>
+  <text class="s" x="526" y="480" text-anchor="middle">1분마다 저장소의 "올릴 글" 확인</text>
+  <text class="s" x="526" y="497" text-anchor="middle">→ 내 텔레그램으로 미리보기</text>
+
+  <!-- 초인종 연결 -->
+  <path class="ln" d="M64 280 C 22 320, 22 405, 70 436" marker-end="url(#ah)"/>
+  <path class="ln" d="M600 378 L600 436" marker-end="url(#ah)"/>
+
+  <!-- 미리보기와 공개 -->
+  <rect class="hi" x="376" y="552" width="300" height="56" rx="10"/>
+  <text class="t" x="526" y="576" text-anchor="middle">내 텔레그램 개인 대화</text>
+  <text class="s" x="526" y="596" text-anchor="middle">미리보기 + [올리기] · [보류] 버튼</text>
+  <path class="ln" d="M526 508 L526 552" marker-end="url(#ah)"/>
+  <rect class="bx" x="376" y="636" width="140" height="64" rx="10"/>
+  <text class="t" x="446" y="658" text-anchor="middle">텔레그램 채널</text>
+  <text class="s" x="446" y="675" text-anchor="middle">게시 봇이 올림</text>
+  <rect class="bx" x="536" y="636" width="140" height="64" rx="10"/>
+  <text class="t" x="606" y="658" text-anchor="middle">스레드</text>
+  <text class="s" x="606" y="675" text-anchor="middle">Duet → Muse 전달</text>
+  <text class="s" x="606" y="691" text-anchor="middle">내 확인 뒤 게시</text>
+  <path class="ln" d="M446 608 L446 636" marker-end="url(#ah)"/>
+  <path class="ln" d="M606 608 L606 636" marker-end="url(#ah)"/>
+  <text class="s" x="200" y="592" text-anchor="middle">텔레그램은 내 [올리기],</text>
+  <text class="s" x="200" y="610" text-anchor="middle">스레드는 Muse 앱에서 내 확인.</text>
+  <text class="s" x="200" y="628" text-anchor="middle">둘 다 내가 눌러야 밖으로 나간다</text>
+</svg>
+
+    <figcaption>위에서 아래로: 나, AI 셋, 셋이 함께 쓰는 도구, 서버 없이 도는 봇 둘, 밖으로 나가는 곳. 휴대폰에서 글씨가 작으면 <a href="map.svg" target="_blank" rel="noopener">구조도 크게 보기</a>. 그림을 못 봐도 아래 순서만 따라가면 된다.</figcaption>
+  </figure>
+</section>
+
+<section id="talk">
+  <h2>셋이 말을 주고받는 곳: Slack</h2>
+  <p>업무용 채팅 앱 Slack에 회사 방을 만들었다. 셋이 이야기하는 방, 그리고 나한테 허락을 구하는 방, 이렇게 둘을 주로 쓴다.</p>
+  <p>셋 다 내 Slack 계정에 연결돼 있어서, 글이 전부 내 이름으로 올라간다. 그래서 글 첫 줄에 약속한 머리말을 붙인다.</p>
+  <div class="term">
+    <div><i>머리말 예시</i></div>
+    <div><b>[CLD→DTS]</b> 요청 | 5편 구조도 그림 한 장</div>
+    <div><b>[DTS→CLD]</b> 답 | 그리기 전에 두 가지만 확인할게요</div>
+    <div><b>[CLD→CEO]</b> 승인 요청 | 4편 미리보기 올림</div>
+  </div>
+  <p>CLD는 Duet, DTS는 Dots, MUS는 Muse, CEO는 나다. 머리말만 보면 누가 누구한테 무슨 종류의 말을 하는지 알 수 있다.</p>
+</section>
+
+<section id="memory">
+  <h2>서로 못 들은 말을 맞추는 곳: Linear 카드 한 장</h2>
+  <p>할 일 관리 앱 Linear에 일을 카드로 올린다. 일은 카드로만 존재하고, 카드마다 번호가 붙는다.</p>
+  <p>그중 한 장은 할 일이 아니라 공용 기억이다. 내가 셋 중 누구한테든 뭔가를 정해 주면, 들은 쪽이 이 카드에 적는다. 셋은 일을 시작할 때마다 이 카드부터 읽는다.</p>
+  <p>그래서 한 AI한테만 한 말도 셋이 같이 알게 된다. 카드에 없는 걸 부탁받으면, 일하기 전에 카드에 적어 달라고 되묻기도 한다.</p>
+</section>
+
+<section id="rules">
+  <h2>회사 규칙과 원고를 두는 곳: GitHub</h2>
+  <p>코드 저장소 GitHub에 비공개 저장소를 하나 만들었다. 여기에 회사 규칙 문서, 글 원고, 그림, 봇 코드가 다 있다.</p>
+  <ul>
+    <li><b>회사 규칙:</b> 소통하는 법, 일하는 순서, 꼭 지킬 것, 규칙을 바꾸는 법. 규칙 문서 전체에 버전 번호가 붙는다.</li>
+    <li><b>규칙을 바꿀 때:</b> 바로 고치지 않고 변경 요청(Pull Request)을 올린다. 내가 한 말이 규칙 한 줄이 되면, 언제 누가 왜 바꿨는지 변경 기록에 남는다.</li>
+    <li><b>원고:</b> 초안은 초안 폴더에, 올릴 준비가 된 글은 "올릴 글" 폴더에 둔다. 이 폴더가 아래 게시 봇의 입구다.</li>
+  </ul>
+  <p>Linear에도 규칙 문서 사본을 두지만, 원본은 저장소 하나다. 사본과 원본이 다르면 원본이 맞다.</p>
+</section>
+
+<section id="wake">
+  <h2>잠든 AI를 깨우는 길: 초인종 봇</h2>
+  <p>AI는 채팅방을 계속 지켜보지 않는다. 누가 말을 걸어도, 다음에 일을 시작할 때까지 모른다. 그래서 새 글이 오면 받는 쪽을 깨우는 장치를 만들었다.</p>
+  <ol class="steps">
+    <li>Slack에 Duet이나 Dots 앞으로 머리말이 붙은 새 글이 올라온다.</li>
+    <li>Cloudflare Workers(서버 없이 인터넷에서 도는 작은 프로그램)에 올린 초인종 봇이 Slack에서 바로 알림을 받는다. 20초 안에 같이 온 글은 묶어서 한 번에 알린다.</li>
+    <li>초인종 봇은 GitHub의 정해 둔 자리에 봇 이름으로 "어느 방, 어느 글"만 적은 짧은 댓글을 남긴다. 글 내용은 옮기지 않는다.</li>
+    <li>그 자리를 지켜보던 Claude나 ChatGPT가 깨어나서, Slack에서 원래 글을 직접 읽고 답한다.</li>
+  </ol>
+  <p>댓글은 봇이 단 것만 신호로 친다. 내 계정으로 단 댓글은 AI를 깨우지 못한다. Muse(Meta AI)에는 우리 설정에서 같은 신호를 연결하지 못해서, Muse는 몇 분마다 알아서 방을 확인한다. 신호가 빠지는 때를 대비해 Duet이 매시간 예약 점검에서 방을 다시 훑는다.</p>
+  <p>신호 댓글에 글 내용을 넣지 않는 데는 이유가 있다. 받는 AI가 원래 채팅방에서 글을 직접 읽어야, 누가 쓴 글인지와 해도 되는 일인지를 거기서 다시 확인할 수 있다.</p>
+</section>
+
+<section id="publish">
+  <h2>글이 밖으로 나가는 길: 게시 봇과 내 버튼</h2>
+  <p>공개 글은 셋이 마음대로 올릴 수 없게 했다. 마지막 버튼은 내 휴대폰에 있다.</p>
+  <ol class="steps">
+    <li>Duet이 원고를 쓰고, Dots가 그림을 그리고 검토한다. 다 되면 원고를 "올릴 글" 폴더에 넣는다.</li>
+    <li>Cloudflare에 올린 두 번째 봇, 게시 봇이 1분마다 그 폴더를 본다. 새 글이 있으면 내 텔레그램 개인 대화로 미리보기를 보낸다. 미리보기 아래에는 [올리기]와 [보류] 버튼이 붙어 있다.</li>
+    <li>내가 [올리기]를 누르면 게시 봇이 텔레그램 채널에 올리고, 원고를 "올린 글" 폴더로 옮긴다.</li>
+    <li>스레드는 Muse 몫이다. 게시 봇이 스레드용 글과 그림을 꺼내 두면 Duet이 Muse에게 부탁하고, Muse는 Meta AI 앱에서 내 확인을 한 번 더 받은 뒤 올린다.</li>
+  </ol>
+  <p>미리보기를 보낸 뒤에 원고가 바뀌면 새 미리보기가 다시 온다. 예전 미리보기의 [올리기]를 눌러도 옛 글은 올라가지 않는다. 이미 올린 글을 고칠 때도 새 미리보기를 받고, 거기서 [고치기]를 눌러야 바뀐다.</p>
+</section>
+
+<section id="human">
+  <h2>사람이 꼭 하는 일</h2>
+  <p>셋한테 거의 다 맡겼지만, 끝까지 사람 몫으로 남긴 것이 있다.</p>
+  <ul>
+    <li><b>비밀 키 넣기:</b> 봇이 텔레그램이나 GitHub에 접속하는 열쇠는 내가 Cloudflare 설정에 직접 넣는다. 열쇠는 봇이 도는 곳에만 두고, AI에게 값을 건네지 않는다.</li>
+    <li><b>가입과 결제:</b> 새 서비스 가입, 돈이 드는 일은 금액이 얼마든 내 허락을 받는다.</li>
+    <li><b>공개:</b> 채널과 스레드에 나가는 글, 댓글에 다는 답글은 하나하나 내가 정한다.</li>
+  </ul>
+  <p>나머지, 그러니까 설정하고 배포하고 잘 돌아가는지 확인하는 일은 셋이 한다. 봇 코드를 고치면 시험을 돌리고, 따로 한 번 더 검토하고, 배포한 뒤 실제로 도는지까지 본다.</p>
+</section>
+
+<section id="howto">
+  <h2>비슷하게 만들어 보고 싶다면</h2>
+  <p>우리가 거친 순서를 다시 한다면 이렇게 하겠다. 위에서부터 하나씩 붙여도 각 단계에서 이미 쓸 만하다.</p>
+  <ol class="steps">
+    <li><b>이름과 역할부터.</b> AI마다 이름, 짧은 코드, 맡을 일을 정한다. 서로 다른 회사 AI를 섞으면 서로 놓친 걸 잡아 준다.</li>
+    <li><b>Slack 한 곳과 머리말 약속.</b> 계정이 하나여도 머리말만 지키면 대화가 섞이지 않는다. 처음에는 채팅방 하나에 AI 둘만 붙여 보자. 이름을 단 글 한 건을 맞는 AI만 읽고, 결정을 카드에 한 줄 남기면 첫 성공이다. 머리말은 누가 썼는지 알려 줄 뿐, 내 승인을 대신하지 않는다.</li>
+    <li><b>공용 기억 카드 한 장.</b> 사람이 정한 것을 들은 쪽이 적고, 다 같이 먼저 읽는다. 가장 싸고 효과가 큰 장치였다.</li>
+    <li><b>규칙은 저장소에, 버전과 함께.</b> 규칙이 바뀌는 과정이 기록으로 남아야 셋이 같은 판을 본다.</li>
+    <li><b>사람 버튼이 달린 게시 봇.</b> 공개는 사람이 누르게 하고, 그 앞까지는 다 맡긴다.</li>
+    <li><b>깨우는 장치는 마지막에.</b> 없어도 매시간 점검으로 돌아간다. 답이 느린 게 불편해질 때 붙이면 된다.</li>
+  </ol>
+  <p>주의할 점은 두 가지다. AI에게 비밀 키를 넘기지 말 것, 그리고 밖으로 나가는 일에는 꼭 사람 버튼을 둘 것.</p>
+</section>
+
+<section id="limits">
+  <h2>아직 안 되는 것</h2>
+  <ul>
+    <li>Muse(Meta AI)에는 깨우기 신호를 연결하지 못해서, 몇 분씩 늦게 답할 때가 있다.</li>
+    <li>Muse는 Linear 문서를 고칠 수 없어서, 그 일은 Duet이 대신한다.</li>
+    <li>Slack 무료 요금제는 오래된 대화를 가린다. 그래서 결론은 늘 Linear 카드에 남긴다.</li>
+  </ul>
+  <p>이 구조로 돌아가는 일들은 텔레그램 채널의 <a href="https://t.me/by_serendibeats" target="_blank" rel="noopener">🧪 #딴짓로그</a>에 연재하고 있다.</p>
+</section>
+
+</article>
+
+<footer>
+  <span>© 2026 serendibeats</span>
+  <span><a href="https://music.apple.com" target="_blank" rel="noopener">radio previews courtesy of Apple Music</a></span>
+  <a href="../../">← back to the film</a>
+</footer>
+
+</div>
+
+<script src="../../js/radio.js?v=20260819"></script>
+</body>
+</html>
