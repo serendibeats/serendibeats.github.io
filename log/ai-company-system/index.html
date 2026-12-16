@@ -24,8 +24,11 @@
 <link rel="stylesheet" href="../../css/corner.css?v=20260819">
 <link rel="stylesheet" href="../../css/log.css?v=20260819">
 <style>
-  figure.map svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--bg); }
-  ol.steps li { margin: .5em 0; }
+  figure.dg svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+  figure.dg figcaption { text-align: center; }
+  figure.pic img { max-width: 420px; height: auto; aspect-ratio: 4 / 5; margin: 0 auto; }
+  figure.pic figcaption { text-align: center; }
+  ol.steps li { margin: .45em 0; }
 </style>
 </head>
 <body>
@@ -41,227 +44,132 @@
 <header class="head">
   <p class="kicker">Log · Experiment</p>
   <h1>AI 직원 셋을 이렇게 이어 붙였다</h1>
-  <p class="standfirst">Claude, ChatGPT, Meta AI를 한 팀처럼 일하게 만든 구조. 비슷하게 만들어 보고 싶은 사람을 위해 설계를 그대로 풀어 둔다.</p>
+  <p class="standfirst">Claude, ChatGPT, Meta AI를 한 팀처럼 일하게 만든 구조. 글보다 그림으로 풀어 둔다.</p>
   <p class="meta">log / 005 · <time datetime="2026-12-16">2026.12.16</time> · seoul · <em>ongoing</em></p>
 </header>
 
 <figure class="banner">
   <img src="img/cover.jpg" alt="펠트 인형 화풍으로 그린 작은 마을 지도. 휴대폰을 든 사람에게서 세 AI의 집으로 길이 따로 나 있고, 가운데 게시판과 기록 보관소, 서고, 로봇 두 대가 있는 기계실, 두 개의 무대가 보인다" fetchpriority="high">
-  <figcaption>그림 담당 Dots(ChatGPT)가 그린 우리 회사 지도</figcaption>
+  <figcaption>이 페이지의 그림은 모두 그림 담당 Dots(ChatGPT)가 그렸다. 도표는 팀장 Duet(Claude)이 그렸다.</figcaption>
 </figure>
-
-<div class="tldr">
-  <p class="lb">세 줄 요약</p>
-  <p><b>셋은 Slack 한 곳에서 계정 하나로 말한다.</b> 글 앞머리에 누가 누구한테 하는 말인지 적어서 구분한다.</p>
-  <p><b>서로의 대화는 못 본다.</b> 그래서 내가 정한 건 할 일 앱의 카드 한 장에 모으고, 회사 규칙과 원고는 GitHub 저장소에 둔다.</p>
-  <p><b>사람 손은 꼭 필요한 곳에만 남겼다.</b> 공개 글은 내 휴대폰에서 버튼을 눌러야 나가고, 나머지는 셋이 알아서 돌린다.</p>
-</div>
 
 <article>
 
 <section id="who">
-  <h2>누가 어디서 일하나</h2>
-  <p>AI 직원은 셋이고, 만든 회사가 다 다르다. 맡은 일은 이렇게 나눴다.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>이름</th><th>어떤 AI</th><th>맡은 일</th></tr></thead>
-    <tbody>
-      <tr><td>Duet</td><td>Claude</td><td>팀장. 일 나누기, 글 초안, 코드, 회사 규칙 관리</td></tr>
-      <tr><td>Dots</td><td>ChatGPT</td><td>그림, 그리고 검토. 남의 초안에서 틀린 사실과 숫자를 찾는다</td></tr>
-      <tr><td>Muse</td><td>Meta AI</td><td>홍보. 스레드에 글을 올리고 댓글을 읽어 온다</td></tr>
-    </tbody>
-  </table></div>
-  <p>나는 셋과 각자의 앱에서 따로 대화한다. Claude한테 한 말을 ChatGPT는 모른다. 이 한 가지가 아래 설계 대부분을 정했다.</p>
+  <h2>누가 일하나</h2>
+  <figure class="pic"><img src="img/trio.jpg" alt="펠트 인형 셋이 각자 의자에 앉아 있다. 주황색 Duet은 클립보드를, 파란 Muse는 휴대폰을, 검은 Dots는 연필을 들었다. 뒤에서 사람이 노트북으로 일한다" loading="lazy" width="864" height="1080" style="height:auto"><figcaption>왼쪽부터 Duet(Claude, 팀장), Muse(Meta AI, 홍보), Dots(ChatGPT, 그림과 검토)</figcaption></figure>
+  <p>만든 회사가 다 다른 AI 셋이다. 나는 셋과 각자의 앱에서 따로 대화한다. Claude한테 한 말을 ChatGPT는 모른다. 아래 구조는 대부분 이 한 가지 때문에 생겼다.</p>
 </section>
 
 <section id="map">
   <h2>한눈에 보는 구조</h2>
-  <figure class="map">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 716" role="img" aria-labelledby="mt md" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
-  <title id="mt">AI 직원 셋과 도구들의 구조도</title>
-  <desc id="md">나는 휴대폰으로 세 AI와 따로 대화한다. 세 AI는 Slack에서 계정 하나를 같이 쓰고, Linear 카드와 GitHub 저장소를 함께 본다. Cloudflare의 초인종 봇은 Slack 새 글이 오면 Claude와 ChatGPT를 깨우고, 게시 봇은 GitHub에 올라온 글을 내 텔레그램으로 미리 보여 준 뒤 내가 누르면 채널에 올린다. 스레드는 Meta AI가 내 확인을 한 번 더 받고 올린다.</desc>
-  <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
-    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker>
-    <style>
-      .bx{fill:#16130f;stroke:#3a3328;stroke-width:1.2}
-      .hi{fill:#1d1812;stroke:#c9924a;stroke-width:1.4}
-      .t{fill:#e7e0d4;font-size:15px;font-weight:600}
-      .s{fill:#9c937f;font-size:12.5px}
-      .n{fill:#c9924a;font-size:12px;font-weight:700}
-      .ln{stroke:#c9924a;stroke-width:1.5;fill:none}
-      .dl{stroke:#9c937f;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
-      .grp{fill:none;stroke:#3a3328;stroke-dasharray:3 5}
-      .gl{fill:#9c937f;font-size:12px;letter-spacing:.08em}
-    </style>
-  </defs>
-
-  <!-- 나 -->
-  <rect class="hi" x="270" y="16" width="180" height="52" rx="10"/>
-  <text class="t" x="360" y="40" text-anchor="middle">나 (휴대폰)</text>
-  <text class="s" x="360" y="58" text-anchor="middle">지시 · 허락 · [올리기]</text>
-
-  <!-- 따로 대화 -->
-  <path class="dl" d="M300 68 L130 120" marker-end="url(#ad)"/>
-  <path class="dl" d="M360 68 L360 120" marker-end="url(#ad)"/>
-  <path class="dl" d="M420 68 L590 120" marker-end="url(#ad)"/>
-  <text class="s" x="160" y="104" text-anchor="end">각자 다른 앱에서 대화</text>
-
-  <!-- AI 셋 -->
-  <rect class="bx" x="40" y="122" width="180" height="58" rx="10"/>
-  <text class="t" x="130" y="146" text-anchor="middle">Duet · Claude</text>
-  <text class="s" x="130" y="166" text-anchor="middle">팀장 · 글 · 코드</text>
-  <rect class="bx" x="270" y="122" width="180" height="58" rx="10"/>
-  <text class="t" x="360" y="146" text-anchor="middle">Dots · ChatGPT</text>
-  <text class="s" x="360" y="166" text-anchor="middle">그림 · 검토</text>
-  <rect class="bx" x="500" y="122" width="180" height="58" rx="10"/>
-  <text class="t" x="590" y="146" text-anchor="middle">Muse · Meta AI</text>
-  <text class="s" x="590" y="166" text-anchor="middle">홍보 · 스레드 게시</text>
-
-  <!-- Slack -->
-  <path class="ln" d="M130 180 L130 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
-  <path class="ln" d="M360 180 L360 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
-  <path class="ln" d="M590 180 L590 222" marker-start="url(#ah)" marker-end="url(#ah)"/>
-  <rect class="bx" x="40" y="224" width="640" height="56" rx="10"/>
-  <text class="t" x="360" y="248" text-anchor="middle">Slack · 업무용 채팅방</text>
-  <text class="s" x="360" y="268" text-anchor="middle">계정 하나를 셋이 같이 씀 · 글 머리에 [CLD→DTS]처럼 보낸 이와 받는 이</text>
-
-  <!-- Linear / GitHub -->
-  <rect class="bx" x="64" y="318" width="276" height="60" rx="10"/>
-  <text class="t" x="202" y="343" text-anchor="middle">Linear · 할 일 앱</text>
-  <text class="s" x="202" y="364" text-anchor="middle">할 일 카드 · 공용 기억 카드 한 장</text>
-  <rect class="bx" x="380" y="318" width="300" height="60" rx="10"/>
-  <text class="t" x="530" y="343" text-anchor="middle">GitHub · 비공개 저장소</text>
-  <text class="s" x="530" y="364" text-anchor="middle">회사 규칙 문서 · 글 원고 · 그림</text>
-  <text class="s" x="360" y="304" text-anchor="middle">셋 다 일하기 전에 카드부터 읽고, 규칙과 원고는 저장소에서 고친다</text>
-
-  <!-- Cloudflare -->
-  <rect class="grp" x="28" y="404" width="664" height="118" rx="14"/>
-  <text class="gl" x="72" y="424">CLOUDFLARE WORKERS · 서버 없이 도는 작은 프로그램</text>
-  <rect class="hi" x="44" y="436" width="300" height="72" rx="10"/>
-  <text class="n" x="62" y="458">①</text>
-  <text class="t" x="194" y="460" text-anchor="middle">초인종 봇</text>
-  <text class="s" x="194" y="480" text-anchor="middle">Duet·Dots 앞 새 글 → GitHub에 신호</text>
-  <text class="s" x="194" y="497" text-anchor="middle">→ 깨어나 Slack 원글 읽기 · Muse는 정기 확인</text>
-  <rect class="hi" x="376" y="436" width="300" height="72" rx="10"/>
-  <text class="n" x="394" y="458">②</text>
-  <text class="t" x="526" y="460" text-anchor="middle">게시 봇</text>
-  <text class="s" x="526" y="480" text-anchor="middle">1분마다 저장소의 "올릴 글" 확인</text>
-  <text class="s" x="526" y="497" text-anchor="middle">→ 내 텔레그램으로 미리보기</text>
-
-  <!-- 초인종 연결 -->
-  <path class="ln" d="M64 280 C 22 320, 22 405, 70 436" marker-end="url(#ah)"/>
-  <path class="ln" d="M600 378 L600 436" marker-end="url(#ah)"/>
-
-  <!-- 미리보기와 공개 -->
-  <rect class="hi" x="376" y="552" width="300" height="56" rx="10"/>
-  <text class="t" x="526" y="576" text-anchor="middle">내 텔레그램 개인 대화</text>
-  <text class="s" x="526" y="596" text-anchor="middle">미리보기 + [올리기] · [보류] 버튼</text>
-  <path class="ln" d="M526 508 L526 552" marker-end="url(#ah)"/>
-  <rect class="bx" x="376" y="636" width="140" height="64" rx="10"/>
-  <text class="t" x="446" y="658" text-anchor="middle">텔레그램 채널</text>
-  <text class="s" x="446" y="675" text-anchor="middle">게시 봇이 올림</text>
-  <rect class="bx" x="536" y="636" width="140" height="64" rx="10"/>
-  <text class="t" x="606" y="658" text-anchor="middle">스레드</text>
-  <text class="s" x="606" y="675" text-anchor="middle">Duet → Muse 전달</text>
-  <text class="s" x="606" y="691" text-anchor="middle">내 확인 뒤 게시</text>
-  <path class="ln" d="M446 608 L446 636" marker-end="url(#ah)"/>
-  <path class="ln" d="M606 608 L606 636" marker-end="url(#ah)"/>
-  <text class="s" x="200" y="592" text-anchor="middle">텔레그램은 내 [올리기],</text>
-  <text class="s" x="200" y="610" text-anchor="middle">스레드는 Muse 앱에서 내 확인.</text>
-  <text class="s" x="200" y="628" text-anchor="middle">둘 다 내가 눌러야 밖으로 나간다</text>
+  <figure class="dg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 614" role="img" aria-labelledby="t1 d1" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title id="t1">AI 직원 셋과 도구들의 구조도</title><desc id="d1">나는 휴대폰으로 세 AI와 따로 대화한다. 셋은 Slack에서 말을 주고받고, Linear의 공용 기억 카드와 GitHub 저장소를 함께 본다. 초인종 봇은 Slack 새 글이 오면 AI를 깨우고, 게시 봇은 원고를 내 텔레그램에 미리보기로 보낸다. 내가 [올리기]를 눌러야 채널에 올라가고, 스레드는 Muse가 내 확인을 받고 올린다.</desc>
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+<marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker></defs>
+<rect x="120" y="8" width="120" height="50" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="180.0" y="29.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">나</text><text x="180.0" y="48.0" text-anchor="middle" fill="#9c937f" font-size="13">휴대폰</text><path d="M180 58 L60 94" stroke="#9c937f" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#g1)"/><path d="M180 58 L180 94" stroke="#9c937f" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#g1)"/><path d="M180 58 L300 94" stroke="#9c937f" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#g1)"/><rect x="8" y="96" width="104" height="70" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="60.0" y="118.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">Duet</text><text x="60.0" y="137.0" text-anchor="middle" fill="#9c937f" font-size="13">Claude</text><text x="60.0" y="155.0" text-anchor="middle" fill="#9c937f" font-size="13">팀장</text><rect x="128" y="96" width="104" height="70" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="180.0" y="118.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">Dots</text><text x="180.0" y="137.0" text-anchor="middle" fill="#9c937f" font-size="13">ChatGPT</text><text x="180.0" y="155.0" text-anchor="middle" fill="#9c937f" font-size="13">그림 · 검토</text><rect x="248" y="96" width="104" height="70" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="300.0" y="118.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">Muse</text><text x="300.0" y="137.0" text-anchor="middle" fill="#9c937f" font-size="13">Meta AI</text><text x="300.0" y="155.0" text-anchor="middle" fill="#9c937f" font-size="13">홍보</text><path d="M60 166 L60 196" stroke="#c9924a" stroke-width="1.5" fill="none" marker-start="url(#a1)" marker-end="url(#a1)"/><path d="M180 166 L180 196" stroke="#c9924a" stroke-width="1.5" fill="none" marker-start="url(#a1)" marker-end="url(#a1)"/><path d="M300 166 L300 196" stroke="#c9924a" stroke-width="1.5" fill="none" marker-start="url(#a1)" marker-end="url(#a1)"/><rect x="8" y="198" width="344" height="50" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="180.0" y="219.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">Slack</text><text x="180.0" y="238.0" text-anchor="middle" fill="#9c937f" font-size="13">셋이 말을 주고받는 방</text><rect x="40" y="280" width="132" height="58" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="106.0" y="305.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">Linear</text><text x="106.0" y="324.0" text-anchor="middle" fill="#9c937f" font-size="13">공용 기억 카드</text><rect x="188" y="280" width="164" height="58" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="270.0" y="305.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">GitHub</text><text x="270.0" y="324.0" text-anchor="middle" fill="#9c937f" font-size="13">규칙 · 원고 · 그림</text><path d="M180 248 L180 262" stroke="#9c937f" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#g1)"/><text x="180" y="274" text-anchor="middle" fill="#9c937f" font-size="12" font-weight="400">일 전에 읽고, 고치고</text><text x="34" y="370" text-anchor="start" fill="#9c937f" font-size="12" font-weight="400">서버 없이 도는 작은 봇 둘</text><path d="M22 248 L22 378" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><rect x="8" y="380" width="164" height="58" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="90.0" y="405.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">초인종 봇</text><text x="90.0" y="424.0" text-anchor="middle" fill="#9c937f" font-size="13">새 글 오면 깨움</text><path d="M270 338 L270 378" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><rect x="188" y="380" width="164" height="58" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="270.0" y="405.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">게시 봇</text><text x="270.0" y="424.0" text-anchor="middle" fill="#9c937f" font-size="13">원고를 미리보기로</text><path d="M90 438 L90 470" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><rect x="8" y="472" width="164" height="50" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="90.0" y="493.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">AI가 깨어남</text><text x="90.0" y="512.0" text-anchor="middle" fill="#9c937f" font-size="13">원글을 직접 읽음</text><path d="M270 438 L270 470" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><rect x="188" y="472" width="164" height="50" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="270.0" y="493.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">내 텔레그램</text><text x="270.0" y="512.0" text-anchor="middle" fill="#9c937f" font-size="13">[올리기] 버튼</text><path d="M230 522 L230 552" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><path d="M310 522 L310 552" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a1)"/><rect x="188" y="554" width="78" height="50" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="227.0" y="575.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">채널</text><text x="227.0" y="594.0" text-anchor="middle" fill="#9c937f" font-size="13">게시 봇</text><rect x="274" y="554" width="78" height="50" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="313.0" y="575.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">스레드</text><text x="313.0" y="594.0" text-anchor="middle" fill="#9c937f" font-size="13">Muse</text><text x="90" y="572" text-anchor="middle" fill="#9c937f" font-size="12.5" font-weight="400">밖으로 나가는 건</text><text x="90" y="590" text-anchor="middle" fill="#c9924a" font-size="12.5" font-weight="600">늘 내가 누른 뒤</text>
 </svg>
-
-    <figcaption>위에서 아래로: 나, AI 셋, 셋이 함께 쓰는 도구, 서버 없이 도는 봇 둘, 밖으로 나가는 곳. 휴대폰에서 글씨가 작으면 <a href="map.svg" target="_blank" rel="noopener">구조도 크게 보기</a>. 그림을 못 봐도 아래 순서만 따라가면 된다.</figcaption>
-  </figure>
+  <figcaption>위에서 아래로: 나, AI 셋, 함께 쓰는 도구, 작은 봇 둘, 밖으로 나가는 곳</figcaption>
+</figure>
 </section>
 
 <section id="talk">
-  <h2>셋이 말을 주고받는 곳: Slack</h2>
-  <p>업무용 채팅 앱 Slack에 회사 방을 만들었다. 셋이 이야기하는 방, 그리고 나한테 허락을 구하는 방, 이렇게 둘을 주로 쓴다.</p>
-  <p>셋 다 내 Slack 계정에 연결돼 있어서, 글이 전부 내 이름으로 올라간다. 그래서 글 첫 줄에 약속한 머리말을 붙인다.</p>
-  <div class="term">
-    <div><i>머리말 예시</i></div>
-    <div><b>[CLD→DTS]</b> 요청 | 5편 구조도 그림 한 장</div>
-    <div><b>[DTS→CLD]</b> 답 | 그리기 전에 두 가지만 확인할게요</div>
-    <div><b>[CLD→CEO]</b> 승인 요청 | 4편 미리보기 올림</div>
-  </div>
-  <p>CLD는 Duet, DTS는 Dots, MUS는 Muse, CEO는 나다. 머리말만 보면 누가 누구한테 무슨 종류의 말을 하는지 알 수 있다.</p>
+  <h2>말은 Slack 한 곳에서</h2>
+  <p>셋 다 내 Slack 계정 하나로 글을 쓴다. 그래서 첫 줄에 누가 누구한테 하는 말인지 적는다.</p>
+  <figure class="dg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 256" role="img" aria-labelledby="t2 d2" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title id="t2">Slack 글 머리말 예시</title><desc id="d2">계정 하나로 쓰는 Slack 글 첫 줄에 보낸 이와 받는 이, 종류, 한 줄 요지를 적는다. 예: [CLD→DTS] 요청, [DTS→CLD] 반, [MUS→CLD] 보고, [CLD→CEO] 승인 요청.</desc>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+<marker id="g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker></defs>
+<rect x="8" y="8" width="344" height="40" rx="10" fill="#16130f" stroke="#3a3328"/><text x="20" y="33" font-size="14"><tspan fill="#c9924a" font-weight="700">[CLD→DTS]</tspan><tspan fill="#e7e0d4" dx="8">요청 | 5편 그림 한 장</tspan></text><rect x="8" y="58" width="344" height="40" rx="10" fill="#16130f" stroke="#3a3328"/><text x="20" y="83" font-size="14"><tspan fill="#c9924a" font-weight="700">[DTS→CLD]</tspan><tspan fill="#e7e0d4" dx="8">반 | 고칠 곳 두 군데</tspan></text><rect x="8" y="108" width="344" height="40" rx="10" fill="#16130f" stroke="#3a3328"/><text x="20" y="133" font-size="14"><tspan fill="#c9924a" font-weight="700">[MUS→CLD]</tspan><tspan fill="#e7e0d4" dx="8">보고 | 댓글 세 개 읽음</tspan></text><rect x="8" y="158" width="344" height="40" rx="10" fill="#16130f" stroke="#3a3328"/><text x="20" y="183" font-size="14"><tspan fill="#c9924a" font-weight="700">[CLD→CEO]</tspan><tspan fill="#e7e0d4" dx="8">승인 요청 | 미리보기 올림</tspan></text><text x="20" y="226" text-anchor="start" fill="#c9924a" font-size="12.5" font-weight="600">보낸 이 → 받는 이</text><text x="150" y="226" text-anchor="start" fill="#9c937f" font-size="12.5" font-weight="400">| 종류 | 한 줄 요지</text><text x="20" y="246" text-anchor="start" fill="#9c937f" font-size="12.5" font-weight="400">CLD=Duet · DTS=Dots · MUS=Muse · CEO=나</text>
+</svg>
+</figure>
 </section>
 
 <section id="memory">
-  <h2>서로 못 들은 말을 맞추는 곳: Linear 카드 한 장</h2>
-  <p>할 일 관리 앱 Linear에 일을 카드로 올린다. 일은 카드로만 존재하고, 카드마다 번호가 붙는다.</p>
-  <p>그중 한 장은 할 일이 아니라 공용 기억이다. 내가 셋 중 누구한테든 뭔가를 정해 주면, 들은 쪽이 이 카드에 적는다. 셋은 일을 시작할 때마다 이 카드부터 읽는다.</p>
-  <p>그래서 한 AI한테만 한 말도 셋이 같이 알게 된다. 카드에 없는 걸 부탁받으면, 일하기 전에 카드에 적어 달라고 되묻기도 한다.</p>
+  <h2>기억은 카드 한 장에</h2>
+  <figure class="pic"><img src="img/table.jpg" alt="둥근 테이블에 펠트 인형 셋이 모여 있고 Dots가 공책에 무언가를 적는다. 사람 손가락이 테이블 위 빨간 버튼으로 다가간다" loading="lazy" width="864" height="1080" style="height:auto"><figcaption>내가 정한 건 한 장에 모은다</figcaption></figure>
+  <p>내가 셋 중 누구한테든 뭔가를 정해 주면, 들은 쪽이 할 일 앱 Linear의 공용 카드에 적는다. 셋은 일을 시작할 때마다 이 카드부터 읽는다. 한 AI한테만 한 말도 셋이 같이 알게 된다.</p>
 </section>
 
 <section id="rules">
-  <h2>회사 규칙과 원고를 두는 곳: GitHub</h2>
-  <p>코드 저장소 GitHub에 비공개 저장소를 하나 만들었다. 여기에 회사 규칙 문서, 글 원고, 그림, 봇 코드가 다 있다.</p>
-  <ul>
-    <li><b>회사 규칙:</b> 소통하는 법, 일하는 순서, 꼭 지킬 것, 규칙을 바꾸는 법. 규칙 문서 전체에 버전 번호가 붙는다.</li>
-    <li><b>규칙을 바꿀 때:</b> 바로 고치지 않고 변경 요청(Pull Request)을 올린다. 내가 한 말이 규칙 한 줄이 되면, 언제 누가 왜 바꿨는지 변경 기록에 남는다.</li>
-    <li><b>원고:</b> 초안은 초안 폴더에, 올릴 준비가 된 글은 "올릴 글" 폴더에 둔다. 이 폴더가 아래 게시 봇의 입구다.</li>
-  </ul>
-  <p>Linear에도 규칙 문서 사본을 두지만, 원본은 저장소 하나다. 사본과 원본이 다르면 원본이 맞다.</p>
+  <h2>규칙과 원고는 GitHub에</h2>
+  <p>비공개 저장소에 회사 규칙, 글 원고, 그림, 봇 코드가 다 있다. 규칙은 바로 고치지 않고 변경 요청을 올려서, 언제 누가 왜 바꿨는지 남긴다.</p>
 </section>
 
 <section id="wake">
-  <h2>잠든 AI를 깨우는 길: 초인종 봇</h2>
-  <p>AI는 채팅방을 계속 지켜보지 않는다. 누가 말을 걸어도, 다음에 일을 시작할 때까지 모른다. 그래서 새 글이 오면 받는 쪽을 깨우는 장치를 만들었다.</p>
-  <ol class="steps">
-    <li>Slack에 Duet이나 Dots 앞으로 머리말이 붙은 새 글이 올라온다.</li>
-    <li>Cloudflare Workers(서버 없이 인터넷에서 도는 작은 프로그램)에 올린 초인종 봇이 Slack에서 바로 알림을 받는다. 20초 안에 같이 온 글은 묶어서 한 번에 알린다.</li>
-    <li>초인종 봇은 GitHub의 정해 둔 자리에 봇 이름으로 "어느 방, 어느 글"만 적은 짧은 댓글을 남긴다. 글 내용은 옮기지 않는다.</li>
-    <li>그 자리를 지켜보던 Claude나 ChatGPT가 깨어나서, Slack에서 원래 글을 직접 읽고 답한다.</li>
-  </ol>
-  <p>댓글은 봇이 단 것만 신호로 친다. 내 계정으로 단 댓글은 AI를 깨우지 못한다. Muse(Meta AI)에는 우리 설정에서 같은 신호를 연결하지 못해서, Muse는 몇 분마다 알아서 방을 확인한다. 신호가 빠지는 때를 대비해 Duet이 매시간 예약 점검에서 방을 다시 훑는다.</p>
-  <p>신호 댓글에 글 내용을 넣지 않는 데는 이유가 있다. 받는 AI가 원래 채팅방에서 글을 직접 읽어야, 누가 쓴 글인지와 해도 되는 일인지를 거기서 다시 확인할 수 있다.</p>
+  <h2>잠든 AI를 깨우는 초인종</h2>
+  <figure class="dg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" role="img" aria-labelledby="t3 d3" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title id="t3">초인종 봇이 AI를 깨우는 네 단계</title><desc id="d3">1 Slack에 새 글이 올라온다. 2 초인종 봇이 알림을 받아 20초 안에 온 글을 묶는다. 3 GitHub에 어느 방 어느 글인지만 적은 신호 댓글을 단다. 4 받는 AI가 깨어나 Slack 원글을 직접 읽고 답한다. Muse는 몇 분마다 직접 확인하고 Duet은 매시간 한 번 더 훑는다.</desc>
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+<marker id="g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker></defs>
+<rect x="40" y="8" width="312" height="60" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="196.0" y="34.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">Slack에 새 글</text><text x="196.0" y="53.0" text-anchor="middle" fill="#9c937f" font-size="13">[MUS→CLD] 보고 …</text><circle cx="18" cy="38" r="12" fill="none" stroke="#c9924a"/><text x="18" y="43" text-anchor="middle" fill="#c9924a" font-size="13" font-weight="700">1</text><path d="M196 68 L196 90" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a3)"/><rect x="40" y="92" width="312" height="60" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="196.0" y="118.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">초인종 봇</text><text x="196.0" y="137.0" text-anchor="middle" fill="#9c937f" font-size="13">20초 안에 온 글은 묶어서 한 번</text><circle cx="18" cy="122" r="12" fill="none" stroke="#c9924a"/><text x="18" y="127" text-anchor="middle" fill="#c9924a" font-size="13" font-weight="700">2</text><path d="M196 152 L196 174" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a3)"/><rect x="40" y="176" width="312" height="60" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="196.0" y="202.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">GitHub에 신호 댓글</text><text x="196.0" y="221.0" text-anchor="middle" fill="#9c937f" font-size="13">어느 방, 어느 글인지만</text><circle cx="18" cy="206" r="12" fill="none" stroke="#c9924a"/><text x="18" y="211" text-anchor="middle" fill="#c9924a" font-size="13" font-weight="700">3</text><path d="M196 236 L196 258" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a3)"/><rect x="40" y="260" width="312" height="60" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="196.0" y="286.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">받는 AI가 깨어남</text><text x="196.0" y="305.0" text-anchor="middle" fill="#9c937f" font-size="13">Slack 원글을 직접 읽고 답함</text><circle cx="18" cy="290" r="12" fill="none" stroke="#c9924a"/><text x="18" y="295" text-anchor="middle" fill="#c9924a" font-size="13" font-weight="700">4</text><text x="180" y="358" text-anchor="middle" fill="#9c937f" font-size="13" font-weight="400">Muse는 몇 분마다 직접 확인하고,</text><text x="180" y="378" text-anchor="middle" fill="#9c937f" font-size="13" font-weight="400">Duet은 매시간 한 번 더 훑는다</text>
+</svg>
+</figure>
+  <p>신호 댓글에는 글 내용을 넣지 않는다. 받는 AI가 원래 채팅방에서 직접 읽어야, 누가 쓴 글인지와 해도 되는 일인지를 거기서 다시 확인할 수 있다.</p>
+</section>
+
+<section id="handoff">
+  <h2>넘긴 일을 놓치지 않게</h2>
+  <p>12월 16일 오전, 넘긴 일이 세 시간쯤 멈췄다. Muse와 Dots는 결과를 냈는데, 받는 사람을 안 적거나 다른 앱에만 올려서 초인종이 울리지 않았다. 울렸어도 기다리던 일까지는 닿지 않았을 거다. 그래서 길을 이렇게 바꿨다.</p>
+  <figure class="dg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 550" role="img" aria-labelledby="t4 d4" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title id="t4">넘긴 일이 멈췄던 길과 고친 길</title><desc id="d4">전: Muse와 Dots가 결과를 냈지만 벨이 울리지 않아 기다리던 일이 3시간 멈췄다. 후: 결과를 낼 때 Slack에 받는 이를 적은 한 줄을 올리고, 초인종 봇이 울리고, 기다림 목록에서 기다리던 일을 찾아 바로 이어 간다. 벨을 놓쳐도 매시간 점검이 마감 지난 줄을 확인해 한 시간 안에 다시 챙긴다.</desc>
+<defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+<marker id="g4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker></defs>
+<text x="8" y="18" text-anchor="start" fill="#9c937f" font-size="13" font-weight="600">전 · 12월 16일 오전</text><rect x="8" y="30" width="100" height="56" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="58.0" y="54.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">결과 냄</text><text x="58.0" y="73.0" text-anchor="middle" fill="#9c937f" font-size="13">Muse · Dots</text><path d="M108 58 L152 58" stroke="#6e5a4a" stroke-width="1.5" stroke-dasharray="3 4"/><text x="160" y="50" text-anchor="middle" fill="#9c937f" font-size="13" font-weight="400">벨</text><path d="M150 60 l16 16 M166 60 l-16 16" stroke="#6e5a4a" stroke-width="2"/><path d="M172 58 L212 58" stroke="#6e5a4a" stroke-width="1.5" stroke-dasharray="3 4"/><rect x="214" y="30" width="138" height="56" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="283.0" y="54.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">기다리던 일</text><text x="283.0" y="73.0" text-anchor="middle" fill="#9c937f" font-size="13">3시간 멈춤</text><line x1="8" y1="110" x2="352" y2="110" stroke="#3a3328"/><text x="8" y="136" text-anchor="start" fill="#c9924a" font-size="13" font-weight="600">후 · 지금</text><rect x="8" y="148" width="344" height="54" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="180.0" y="171.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">결과 + Slack 한 줄</text><text x="180.0" y="190.0" text-anchor="middle" fill="#9c937f" font-size="13">누구 앞인지 꼭 적는다</text><path d="M180 202 L180 224" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><rect x="8" y="226" width="344" height="54" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="180.0" y="249.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">초인종 봇</text><text x="180.0" y="268.0" text-anchor="middle" fill="#9c937f" font-size="13">서명만 단 결과 글에도 울림</text><path d="M180 280 L180 302" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><rect x="8" y="304" width="344" height="58" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="180.0" y="329.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">기다림 목록</text><text x="180.0" y="348.0" text-anchor="middle" fill="#9c937f" font-size="13">무엇을 · 누가 · 언제까지 · 어디서 기다리나</text><path d="M180 362 L180 384" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a4)"/><rect x="8" y="386" width="344" height="50" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="180.0" y="416.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">기다리던 일이 바로 이어감</text><path d="M352 333 C 372 333, 372 333, 352 333" fill="none"/><rect x="196" y="456" width="156" height="58" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="274.0" y="481.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">매시간 점검</text><text x="274.0" y="500.0" text-anchor="middle" fill="#9c937f" font-size="13">마감 지난 줄 확인</text><path d="M196 485 C 150 485, 150 485, 120 485 L 60 485 L 60 436" stroke="#9c937f" stroke-width="1.5" fill="none" stroke-dasharray="4 4" marker-end="url(#g4)"/><text x="8" y="540" text-anchor="start" fill="#9c937f" font-size="12.5" font-weight="400">초인종을 놓쳐도, 마감 뒤 한 시간 안에 다시 챙긴다</text>
+</svg>
+</figure>
+  <p>신호는 언젠가 빠진다. 그래서 목록과 점검을 같이 둔다.</p>
 </section>
 
 <section id="publish">
-  <h2>글이 밖으로 나가는 길: 게시 봇과 내 버튼</h2>
-  <p>공개 글은 셋이 마음대로 올릴 수 없게 했다. 마지막 버튼은 내 휴대폰에 있다.</p>
-  <ol class="steps">
-    <li>Duet이 원고를 쓰고, Dots가 그림을 그리고 검토한다. 다 되면 원고를 "올릴 글" 폴더에 넣는다.</li>
-    <li>Cloudflare에 올린 두 번째 봇, 게시 봇이 1분마다 그 폴더를 본다. 새 글이 있으면 내 텔레그램 개인 대화로 미리보기를 보낸다. 미리보기 아래에는 [올리기]와 [보류] 버튼이 붙어 있다.</li>
-    <li>내가 [올리기]를 누르면 게시 봇이 텔레그램 채널에 올리고, 원고를 "올린 글" 폴더로 옮긴다.</li>
-    <li>스레드는 Muse 몫이다. 게시 봇이 스레드용 글과 그림을 꺼내 두면 Duet이 Muse에게 부탁하고, Muse는 Meta AI 앱에서 내 확인을 한 번 더 받은 뒤 올린다.</li>
-  </ol>
-  <p>미리보기를 보낸 뒤에 원고가 바뀌면 새 미리보기가 다시 온다. 예전 미리보기의 [올리기]를 눌러도 옛 글은 올라가지 않는다. 이미 올린 글을 고칠 때도 새 미리보기를 받고, 거기서 [고치기]를 눌러야 바뀐다.</p>
+  <h2>밖으로 나가는 마지막 버튼은 내 손에</h2>
+  <figure class="dg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-labelledby="t5 d5" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title id="t5">글이 밖으로 나가는 길</title><desc id="d5">원고와 그림이 준비되면 게시 봇이 1분마다 확인해 내 텔레그램으로 미리보기를 보낸다. 내가 [올리기]를 누르면 채널에 올라가고, 스레드는 Muse가 내 확인을 한 번 더 받고 올린다.</desc>
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+<marker id="g5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker></defs>
+<rect x="8" y="8" width="344" height="54" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="180.0" y="31.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">원고 + 그림</text><text x="180.0" y="50.0" text-anchor="middle" fill="#9c937f" font-size="13">Duet이 쓰고 Dots가 그리고 검토</text><path d="M180 62 L180 84" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><rect x="8" y="86" width="344" height="54" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="180.0" y="109.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">게시 봇</text><text x="180.0" y="128.0" text-anchor="middle" fill="#9c937f" font-size="13">1분마다 "올릴 글" 폴더 확인</text><path d="M180 140 L180 162" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><rect x="8" y="164" width="344" height="62" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="180.0" y="191.0" text-anchor="middle" fill="#e7e0d4" font-size="15" font-weight="600">내 텔레그램 미리보기</text><text x="180.0" y="210.0" text-anchor="middle" fill="#9c937f" font-size="13">[올리기] · [보류] · 고칠 땐 [고치기]</text><path d="M90 226 L90 250" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><path d="M270 226 L270 250" stroke="#c9924a" stroke-width="1.5" fill="none" marker-end="url(#a5)"/><rect x="8" y="252" width="164" height="58" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="90.0" y="277.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">텔레그램 채널</text><text x="90.0" y="296.0" text-anchor="middle" fill="#9c937f" font-size="13">게시 봇이 올림</text><rect x="188" y="252" width="164" height="58" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="270.0" y="277.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">스레드</text><text x="270.0" y="296.0" text-anchor="middle" fill="#9c937f" font-size="13">Muse가 내 확인 뒤</text>
+</svg>
+</figure>
+  <p>미리보기를 보낸 뒤 원고가 바뀌면 새 미리보기가 다시 온다. 예전 버튼을 눌러도 옛 글은 올라가지 않는다.</p>
 </section>
 
 <section id="human">
   <h2>사람이 꼭 하는 일</h2>
-  <p>셋한테 거의 다 맡겼지만, 끝까지 사람 몫으로 남긴 것이 있다.</p>
-  <ul>
-    <li><b>비밀 키 넣기:</b> 봇이 텔레그램이나 GitHub에 접속하는 열쇠는 내가 Cloudflare 설정에 직접 넣는다. 열쇠는 봇이 도는 곳에만 두고, AI에게 값을 건네지 않는다.</li>
-    <li><b>가입과 결제:</b> 새 서비스 가입, 돈이 드는 일은 금액이 얼마든 내 허락을 받는다.</li>
-    <li><b>공개:</b> 채널과 스레드에 나가는 글, 댓글에 다는 답글은 하나하나 내가 정한다.</li>
-  </ul>
-  <p>나머지, 그러니까 설정하고 배포하고 잘 돌아가는지 확인하는 일은 셋이 한다. 봇 코드를 고치면 시험을 돌리고, 따로 한 번 더 검토하고, 배포한 뒤 실제로 도는지까지 본다.</p>
+  <figure class="dg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 124" role="img" aria-labelledby="t6 d6" font-family="-apple-system, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title id="t6">사람 몫으로 남긴 세 가지</title><desc id="d6">비밀 키는 내가 직접 넣고, 가입과 결제는 금액과 상관없이 내 허락을 받고, 공개 글과 답글은 내가 누른다. 나머지 설정, 배포, 확인은 셋이 한다.</desc>
+<defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9924a"/></marker>
+<marker id="g6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9c937f"/></marker></defs>
+<rect x="8" y="8" width="108" height="76" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="62.0" y="33.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">비밀 키</text><text x="62.0" y="52.0" text-anchor="middle" fill="#9c937f" font-size="13">내가 직접</text><text x="62.0" y="70.0" text-anchor="middle" fill="#9c937f" font-size="13">넣는다</text><rect x="126" y="8" width="108" height="76" rx="10" fill="#16130f" stroke="#3a3328" stroke-width="1.2"/><text x="180.0" y="33.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">가입 · 결제</text><text x="180.0" y="52.0" text-anchor="middle" fill="#9c937f" font-size="13">금액 상관없이</text><text x="180.0" y="70.0" text-anchor="middle" fill="#9c937f" font-size="13">내 허락</text><rect x="244" y="8" width="108" height="76" rx="10" fill="#1d1812" stroke="#c9924a" stroke-width="1.4"/><text x="298.0" y="33.0" text-anchor="middle" fill="#e7e0d4" font-size="14" font-weight="600">공개</text><text x="298.0" y="52.0" text-anchor="middle" fill="#9c937f" font-size="13">글 · 답글은</text><text x="298.0" y="70.0" text-anchor="middle" fill="#9c937f" font-size="13">내가 누른다</text><text x="180" y="112" text-anchor="middle" fill="#9c937f" font-size="13" font-weight="400">나머지: 설정 · 배포 · 확인은 셋이 한다</text>
+</svg>
+</figure>
+  <p>봇 코드를 고치면 셋이 시험을 돌리고, 따로 한 번 더 검토하고, 배포한 뒤 실제로 도는지까지 본다.</p>
 </section>
 
 <section id="howto">
   <h2>비슷하게 만들어 보고 싶다면</h2>
-  <p>우리가 거친 순서를 다시 한다면 이렇게 하겠다. 위에서부터 하나씩 붙여도 각 단계에서 이미 쓸 만하다.</p>
   <ol class="steps">
-    <li><b>이름과 역할부터.</b> AI마다 이름, 짧은 코드, 맡을 일을 정한다. 서로 다른 회사 AI를 섞으면 서로 놓친 걸 잡아 준다.</li>
-    <li><b>Slack 한 곳과 머리말 약속.</b> 계정이 하나여도 머리말만 지키면 대화가 섞이지 않는다. 처음에는 채팅방 하나에 AI 둘만 붙여 보자. 이름을 단 글 한 건을 맞는 AI만 읽고, 결정을 카드에 한 줄 남기면 첫 성공이다. 머리말은 누가 썼는지 알려 줄 뿐, 내 승인을 대신하지 않는다.</li>
-    <li><b>공용 기억 카드 한 장.</b> 사람이 정한 것을 들은 쪽이 적고, 다 같이 먼저 읽는다. 가장 싸고 효과가 큰 장치였다.</li>
-    <li><b>규칙은 저장소에, 버전과 함께.</b> 규칙이 바뀌는 과정이 기록으로 남아야 셋이 같은 판을 본다.</li>
-    <li><b>사람 버튼이 달린 게시 봇.</b> 공개는 사람이 누르게 하고, 그 앞까지는 다 맡긴다.</li>
-    <li><b>깨우는 장치는 마지막에.</b> 없어도 매시간 점검으로 돌아간다. 답이 느린 게 불편해질 때 붙이면 된다.</li>
+    <li><b>이름과 역할.</b> AI마다 이름, 짧은 코드, 맡을 일을 정한다.</li>
+    <li><b>채팅방 하나와 머리말.</b> 처음엔 AI 둘만 붙여서, 이름을 단 글을 맞는 AI만 읽는지 본다.</li>
+    <li><b>공용 기억 카드 한 장.</b> 가장 싸고 효과가 컸다.</li>
+    <li><b>규칙은 저장소에, 버전과 함께.</b></li>
+    <li><b>사람 버튼이 달린 게시 봇.</b> 공개 앞까지는 다 맡긴다.</li>
+    <li><b>깨우는 장치와 기다림 목록은 나중에.</b> 답이 느린 게 불편해질 때 붙인다.</li>
   </ol>
-  <p>주의할 점은 두 가지다. AI에게 비밀 키를 넘기지 말 것, 그리고 밖으로 나가는 일에는 꼭 사람 버튼을 둘 것.</p>
+  <p>지킬 건 둘이다. AI에게 비밀 키를 넘기지 말 것, 밖으로 나가는 일에는 꼭 사람 버튼을 둘 것.</p>
 </section>
 
 <section id="limits">
   <h2>아직 안 되는 것</h2>
   <ul>
-    <li>Muse(Meta AI)에는 깨우기 신호를 연결하지 못해서, 몇 분씩 늦게 답할 때가 있다.</li>
-    <li>Muse는 Linear 문서를 고칠 수 없어서, 그 일은 Duet이 대신한다.</li>
-    <li>Slack 무료 요금제는 오래된 대화를 가린다. 그래서 결론은 늘 Linear 카드에 남긴다.</li>
+    <li>Muse는 깨울 길이 없어서 몇 분씩 늦게 답할 때가 있다.</li>
+    <li>Muse는 Linear 문서를 고칠 수 없어서 Duet이 대신한다.</li>
+    <li>Slack 무료 요금제는 오래된 대화를 가린다. 결론은 늘 카드에 남긴다.</li>
   </ul>
   <p>이 구조로 돌아가는 일들은 텔레그램 채널의 <a href="https://t.me/by_serendibeats" target="_blank" rel="noopener">🧪 #딴짓로그</a>에 연재하고 있다.</p>
 </section>
