@@ -1,0 +1,110 @@
+:root{color-scheme:dark;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;background:#0a0d10;color:#f4f5f3;--line:#282e34;--dim:#9ca7b0;--tone:#b0f4d7;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+.armin{--tone:#78dfff}.chris{--tone:#ff966d}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}
+button,a{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+[hidden]{display:none!important}
+header,.brand,.actions,.panelNav,.picker,.home .sets a>div,.key,#slider,#toggleRoute{display:flex;align-items:center}
+.mark{display:inline-flex;align-items:center;gap:3px;height:25px;color:var(--tone);margin-right:10px}
+.mark i{display:block;width:3px;height:35%;background:currentColor}
+.mark i:nth-child(2){height:70%}.mark i:nth-child(3){height:100%}.mark i:nth-child(4){height:54%}
+small,.by,.key,.home footer,.open span{font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.home main{width:min(1100px,88vw);margin:auto;padding:6vh 0 4vh}
+.home header small{color:var(--dim);margin-left:auto}
+.home h1{font-size:clamp(76px,11vw,140px);letter-spacing:-.085em;line-height:.95;margin:10vh 0 16px -0.05em}
+.home .deck{font-size:clamp(17px,2vw,22px);color:#bec6cc;letter-spacing:-.03em}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6vh}
+.sets a{padding:24px 28px 26px;border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 8%,#101316),#101418 78%);border-radius:14px;transition:border-color .15s,transform .2s}
+.sets a:hover{border-color:var(--tone);transform:translateY(-2px)}
+.sets a>div,.key{justify-content:space-between;color:var(--tone)}
+.arrow{font-size:25px;line-height:1}
+.home h2{font-size:clamp(29px,4.15vw,53px);line-height:1.12;letter-spacing:-.065em;margin:12px 0 22px}
+.home svg{width:100%;height:78px;fill:var(--tone);display:block}
+.home h3{font-size:17px;letter-spacing:-.025em;font-weight:500;margin:21px 0 16px}
+.open{border-top:1px solid #ffffff21;padding-top:17px;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.open span{color:var(--dim)}
+.home footer{margin-top:28px;max-width:850px;color:var(--dim);text-transform:none;letter-spacing:0;font:14px/1.55 inherit;font-weight:400;font-family:inherit;font-size:14px}
+.player{--top:60px;--left:41.7%;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.appbar{height:var(--top);gap:30px;padding:0 20px;border-bottom:1px solid var(--line);flex-shrink:0}
+.brand{font-size:24px;font-weight:760;letter-spacing:-.065em;line-height:1}
+.picker{align-self:stretch;gap:22px}
+.picker a,#about{font-size:14px;letter-spacing:-.01em;font-weight:550;color:var(--dim)}
+.picker a{display:flex;align-items:center;align-self:stretch;border-bottom:2px solid transparent}
+#about{margin-left:auto}
+.chris .picker a:first-child,.armin .picker a:nth-child(2){color:var(--tone);border-color:var(--tone)}
+#app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,var(--left)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"player desk" "tracks desk"}
+.preview{grid-area:player;min-width:0;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+#stage{width:100%;aspect-ratio:16/9;position:relative;max-height:40vh}
+#visual,#ytBox{position:absolute;inset:0}
+#visual{padding:5% 5.5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(115deg,color-mix(in srgb,var(--tone) 9%,#0c1015),#0b0e11 87%)}
+#visual small{color:var(--tone)}
+#visual h1{font-size:min(4.55vw,8vh);font-weight:730;line-height:1.1;letter-spacing:-.065em;margin:.13em 0 .21em}
+#signal{width:100%;height:36%;min-height:25px}
+.key{width:100%;font-size:11px;margin-top:3%;color:#a3afb9}
+#mode{color:var(--tone)}
+#slider{gap:14px}
+#slider span,output{font:500 13px var(--mono);font-variant-numeric:tabular-nums;color:var(--dim)}
+output{color:white;min-width:42px}
+#seek{flex:1;max-width:100%;min-width:30px;margin:0;accent-color:var(--tone);cursor:pointer;height:23px}
+.controls{padding:8px 18px 14px;position:relative}
+.actions{gap:8px;margin-top:7px}
+.actions>*:not(#original),dialog button{border-radius:7px;padding:10px 14px;font-weight:650;line-height:1.2;background:#21262d;font-size:14px}
+.actions #play{background:var(--tone);color:#0b0d10}
+#original{margin-left:auto;font-size:14px;padding:8px 5px;font-weight:550}
+.actions>*:hover,.panelNav button:hover,.picker a:hover,#about:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#seekStatus{position:absolute;z-index:2;bottom:100%;right:15px;left:15px;font-size:13px;background:#252e36;border-radius:6px;padding:10px;box-shadow:0 4px 22px #0008}
+#seekStatus:empty{display:none}
+.pane{min-height:0;min-width:0;overflow:hidden}
+#live{grid-area:desk;border-left:1px solid var(--line)}
+#tracks{grid-area:tracks}
+iframe{display:block;border:0;height:100%;width:100%;color-scheme:dark}
+.panelNav{display:none;grid-area:tabs}
+dialog{color:#f5f5f5;background:#131a1f;max-width:min(90vw,500px);border:1px solid #39434c;border-radius:12px;padding:24px}
+dialog::backdrop{background:#000a}
+dialog small,dialog a{color:var(--tone)}
+dialog h2{margin-top:7px}
+dialog p{margin:12px 0;color:#c4cdd4}
+#dismiss{float:right}#tryVideo{margin:10px 16px 0 0}
+@media(max-width:810px){
+ .sets{grid-template-columns:1fr;margin-top:26px;gap:14px}.home main{padding:25px 0;width:90vw}.home h1{margin-top:36px}.home .deck{font-size:17px;max-width:92%}
+ .sets a{padding:16px 19px}.home h2{font-size:clamp(31px,8.6vw,45px);margin:6px 0 12px}.home svg{height:49px}.home h3{margin:10px 0 12px;font-size:16px}.open{padding-top:12px;font-size:15px}.home header small,.home small,.by{font-size:10px}
+}
+@media(max-width:980px) and (orientation:portrait),(max-width:760px){
+ .player{--top:49px}
+ .appbar{padding:0 12px;gap:16px}.brand{font-size:20px}.picker{gap:12px}.mark{gap:2px;height:19px;margin-right:6px}.mark i{width:2px}
+ .picker a,#about{font-size:12px}
+ #app{grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"player" "tabs" "desk"}
+ #stage{aspect-ratio:2.34;max-height:31vh}#stage.video{aspect-ratio:16/9;max-height:none;min-height:200px}
+ #visual{padding:14px 5%}#visual small,.key{font-size:10px}#visual h1{font-size:min(10.7vw,6vh);margin:.14em 0 .18em}
+ .controls{padding:5px 13px 10px}
+ .actions{gap:6px;margin-top:4px}
+ .actions>*:not(#original),#original{font-size:13px;padding:10px}
+ #slider{gap:10px}#slider span,output{font-size:12px}
+ .panelNav{display:flex;gap:16px;padding:0 13px;background:#13181d;min-height:42px;border-bottom:1px solid var(--line)}
+ .panelNav button{min-height:40px;font-weight:650;font-size:13px;color:#a2acb4}
+ #toggleRoute{gap:12px;margin-left:auto}
+ #size{margin-left:auto}
+ .panelNav button[aria-pressed=true]{color:var(--tone)}
+ #tracks{grid-area:desk}#live{border:0}
+ #app:not(.listing) #tracks,#app.listing #live{visibility:hidden;pointer-events:none}
+ #app.listing #toggleRoute,#app.listing #size{display:none}
+ #live{overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:366px){
+ .appbar{padding:0 8px;gap:10px}.brand{font-size:18px}.brand .mark{display:none}.picker a,#about{font-size:11px}
+ .actions>*:not(#original),#original{font-size:12px;padding:10px 7px}.panelNav{gap:11px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .player{--top:40px}.appbar{padding:0 13px}.brand{font-size:19px}#stage{display:none}#stage.video{display:block;min-height:200px}
+ .controls{padding:6px}.actions{gap:3px}.actions>*:not(#original),#original{font-size:12px;padding:9px 6px}
+}
+.home h1{letter-spacing:-.065em}
+.home h2,#visual h1,.brand{letter-spacing:-.044em}
+.home footer{font:400 14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#visual h1{word-spacing:.035em}
+@media(min-width:981px){#visual h1{font-size:min(4.12vw,7.7vh)}}
+@media(max-width:980px){#visual h1{font-size:min(9.95vw,5.8vh)}}
+@media(max-width:980px) and (orientation:landscape) and (min-width:761px){#visual h1{font-size:4.2vw}}
