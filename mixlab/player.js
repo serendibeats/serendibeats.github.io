@@ -25,6 +25,7 @@ function wave(){
 }
 function refresh(){
  ui('counter').textContent=fmt(t);
+ if(overviewCursor)overviewCursor.style.left=100*t/config.duration+'%';
  if(document.activeElement!==ui('seek')||!ui('seek').matches(':active'))ui('seek').value=t;
  ui('original').href=ui('watch').href=videoURL();
  ui('play').disabled=['loading','choosing'].includes(mode);
@@ -48,6 +49,7 @@ function setTime(n,stop=false,sync=true){
  if(stop)playing=false;
  if(mode==='local'&&sync){if(stop)media.pause();media.currentTime=t}
  if(mode==='video'&&sync&&yt?.seekTo){
+    returnCue=null;clearTimeout(attemptTimer);help()
     // iOS may keep returning the old timestamp until it can decode the new frame.
     pausedCue=playing?null:t
     if(stop)yt.pauseVideo()
@@ -109,12 +111,98 @@ window.webCue=(k,v)=>{
     tab(false);setTime(v,k==='frame');if(k==='mixPlay')toggle(true)
  }
 };
+// Keep the native Armin timeline, routing and gear. Adapt just the web presentation.
+let overviewCursor
+function arminView(doc){
+ const get=id=>doc.getElementById(id), main=doc.querySelector('main')
+ const css=doc.createElement('style')
+ css.textContent=`
+ html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
+ body>main{padding-inline:16px}
+ #transport{height:44px}
+ #transport #status{display:none}
+ #transport #tempo{color:#88e6d3;font:600 13px Menlo,monospace;letter-spacing:0}
+ #transport #now{font:700 24px Menlo,monospace;letter-spacing:-.06em}
+ #transport button{font-size:13px}
+ #setStrip{display:block;position:relative;height:15px;padding:0;width:100%;background:#10161b;border:0;cursor:crosshair}
+ #setStrip canvas{width:100%;height:100%}
+ #setStrip i{position:absolute;top:0;height:100%;width:1px;background:white;pointer-events:none}
+ #setStrip i:before{position:absolute;content:'';top:0;left:-4px;border:4px solid transparent;border-top-color:white}
+ body #cue{margin:8px 0 4px}
+ #choices .zoom{margin-left:auto}
+ #chart{--names:clamp(165px,23%,208px)}
+ #lanes{--row:clamp(52px,8vh,76px)}
+ .crowded #lanes{--row:clamp(36px,calc(21vh / var(--trackCount)),56px)}
+ #webViews{display:flex;align-items:stretch;height:34px;border-bottom:1px solid var(--rule);margin:0 0 9px}
+ #webViews button{flex:1;font-size:13px;font-weight:500;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#b3c0cd;line-height:1;padding:0}
+ #webViews button[aria-pressed=true]{color:#8ae8d3;border-color:currentColor}
+ #webViews button:hover{color:white}
+ main:not([data-view="sources"]) #sourceFiles,
+ main[data-view="transitions"] #gear{display:none}
+ main[data-view="sources"] #sourceFiles{margin:4px 0 12px}
+ #sourceFiles .loadedFile{min-height:32px}
+ #sourceFiles .fileLane{height:27px}
+ #gear .rackMount{margin-inline:0;max-width:none;width:100%}
+ #gear .booth{gap:4px}
+ #gear .device .photo.cdj,#gear .device .photo.djm{max-width:100%;width:100%}
+ #gear .unitHead{margin-bottom:4px}
+ #gear .unitHead strong{font-size:13px}
+ #gear .unitDetail{display:none}
+ main[data-view="decks"] #gear .unitDetail{display:grid!important}
+ main[data-view="decks"] #gear{display:flex;flex-direction:column}
+ main[data-view="decks"] #gear .booth{order:-1;margin-bottom:8px}
+ main[data-view="decks"] #gear .unitDetail span{display:block}
+ .phoneLayout #setStrip{display:none}
+ .phoneLayout #transport{height:39px}
+ .phoneLayout #mixPane{margin-top:0}
+ .phoneLayout #gear{margin-top:0}
+ .phoneLayout #chart{--names:166px}
+ .phoneLayout #lanes{--row:65px}
+ .phoneLayout .crowded #lanes{--row:clamp(36px,calc(147px / var(--trackCount)),49px)}
+ .phoneLayout #webViews{margin-bottom:6px}
+ .phoneLayout #gear .unitHead{padding:4px 3px}
+ .phoneLayout #gear .rackMount{margin-top:8px}
+ `
+ doc.head.append(css)
+ const strip=doc.createElement('div'), graph=doc.createElement('canvas')
+ strip.id='setStrip';strip.title='Jump to any point in the set'
+ graph.width=1512;graph.height=30
+ const g=graph.getContext('2d')
+ g.fillStyle='#52787c'
+ for(let j=0;j<graph.width;j++){
+  const a=Math.floor(j*signal.length/graph.width),b=Math.ceil((j+1)*signal.length/graph.width)
+  let height=1
+  for(let k=a;k<b;k++)height=Math.max(height,Math.round(27*(signal[k]/255)**3))
+  g.fillRect(j,(30-height)/2,1,height)
+ }
+ overviewCursor=doc.createElement('i')
+ strip.append(graph,overviewCursor)
+ strip.onclick=e=>setTime(config.duration*(e.clientX-strip.getBoundingClientRect().left)/strip.clientWidth)
+ get('transport').after(strip)
+ const tabs=doc.createElement('nav')
+ tabs.id='webViews';tabs.setAttribute('aria-label','Mix views')
+ get('chart').after(tabs)
+ tabs.after(get('sourceFiles'))
+ main.dataset.view='mix'
+ for(const label of ['Mix','Decks & EQ','Sources','Transitions']){
+  const button=doc.createElement('button')
+  const view=label.split(' ')[0].toLowerCase()
+  button.textContent=label;button.setAttribute('aria-pressed',String(view==='mix'))
+  button.onclick=()=>{
+   main.dataset.view=view
+   for(const item of tabs.children)item.setAttribute('aria-pressed',String(item===button))
+   doc.defaultView.dispatchEvent(new doc.defaultView.Event('resize'))
+   refresh()
+  }
+  tabs.append(button)
+ }
+}
 function size(){
  const pane=ui('live'),mobile=getComputedStyle(ui('mixTab').parentElement).display!=='none'
  const width=pane.clientWidth;
  if(!width)return
  const fit=mobile&&!zoom
- const needed=mobile?(zoom?Math.max(width,715):Math.max(width,A?715:730)):Math.max(width,662)
+ const needed=Math.max(width,mobile?(zoom?715:730):662)
  if(loaded){
   const doc=leaf.contentDocument
   if(!doc.getElementById('phoneLayout')){
@@ -154,7 +242,46 @@ ui('copy').onclick=async()=>{
 };
 ui('listen').textContent=A?'At 54:43, follow the return of Sleepless Nights. Compare Split tracks with P3 + P4 to see how three parts might fit in one edit.':'At 52:46, the kick from Anti Up’s I Cannot comes in. The short vocal from In This Bih’ keeps coming back. Watch the upper waveform.';
 ui('about').onclick=()=>ui('notes').showModal();ui('dismiss').onclick=()=>ui('notes').close();
+const instagram=/Instagram/i.test(navigator.userAgent)
+const embedded=instagram||/FBAN|FBAV|; wv\)/i.test(navigator.userAgent)
+let lastError='',attemptTimer,returnCue=null
+function help(message='',fromStart=false,external=false){
+ ui('helpLine').hidden=!message
+ ui('helpText').textContent=message
+ ui('fromStart').hidden=!fromStart
+ ui('copyHere').hidden=!external
+}
+ui('copyHere').onclick=()=>ui('copy').click()
+if(embedded)for(const id of ['original','watch','openTab'])ui(id).target='_self'
+// Optional in-browser status for checking links on a real device.
+// Only the visible summary is copied, and only on request.
+if(q.get('check')==='1'){
+ ui('checkLine').hidden=false
+ for(const link of document.querySelectorAll('.picker a'))link.search='?check=1'
+ const ua=navigator.userAgent
+ const os=/Android/i.test(ua)?'Android':/iPhone|iPad|iPod/i.test(ua)?'iOS':'Desktop'
+ const browser=instagram?'Instagram':embedded?'WebView':/Chrome|CriOS/i.test(ua)?'Chrome':/Version.*Safari/i.test(ua)?'Safari':'Web'
+ let previous=NaN,motion=0
+ setInterval(()=>{
+   const state=yt?.getPlayerState?.(), at=yt?.getCurrentTime?.()
+   const delta=at-previous
+   motion=state===1&&delta>0&&delta<1.75?motion+delta:0
+   previous=at
+   const player={[-1]:'Waiting',0:'Ended',1:motion>1?'Playing':'Starting',2:'Paused',3:'Buffering',5:'Ready'}[state]||mode
+   const sound=typeof yt?.isMuted==='function'?(yt.isMuted()||yt.getVolume?.()===0?'muted':'unmuted'):''
+   const deck=loaded?leaf.contentDocument.querySelector('#clock,#now')?.textContent:'loading'
+   const clock=Number.isFinite(at)?'Video '+fmt(at):''
+   ui('result').textContent=[os+' '+browser,player,sound,clock,'Deck '+(deck||'–'),lastError].filter(Boolean).join(' · ')
+ },500)
+ ui('copyResult').onclick=async()=>{
+   const report='MixLab v7 · '+config.artist+' · '+ui('result').textContent
+   try{await navigator.clipboard.writeText(report);say('Playback report copied')}catch{window.prompt('Copy playback report',report)}
+ }
+}
+
 function visual(reason){
+ returnCue=null;clearTimeout(attemptTimer);help()
+ ui('fromStart').onclick=null
  releaseTab();pausedCue=null;clearTimeout(pending);mode='timeline';playing=false;playingVideo=false;
  if(mediaFile){media.pause();media.removeAttribute('src');media.load();URL.revokeObjectURL(mediaFile);mediaFile=null}
  media.hidden=true;ui('local').textContent='Open a recording';
@@ -166,13 +293,30 @@ function visual(reason){
 }
 function youtube(playOnReady=true){
  const requested=t
+ let attempted=false,recovered=false,waited=false,announced=false
+ lastError='';help()
  playing=false;mode='loading';refresh()
- const fail=reason=>{
+ const fail=(reason,code)=>{
   if(mode!=='loading'&&mode!=='video')return
-  if(playOnReady)offerTab(reason)
-  else visual(reason)
+  lastError=code?'YouTube '+code:'Load failed'
+  const restored=returnCue!==null&&t<90
+  if(restored)t=returnCue
+  visual('')
+  if(restored)reason='Playback stopped. Back at '+fmt(t)+'.'
+  const tip=embedded?' Use the '+(instagram?'Instagram':'app')+' menu to open this page in your browser.':''
+  help(reason+tip,false,embedded)
  }
- pending=setTimeout(()=>fail('The YouTube player did not load.'),30000)
+ // Only recover an actual playback attempt that failed before the first frame.
+ // Do not retry embed restrictions or jump away from a set already in progress.
+ const fromStart=()=>{
+  if(mode!=='video'||!yt?.loadVideoById||recovered||playingVideo)return
+  recovered=true;clearTimeout(attemptTimer)
+  returnCue=t;pausedCue=null;playing=false;t=0;refresh()
+  help('Trying the beginning of the set…')
+  yt.loadVideoById({videoId:config.id,startSeconds:0})
+ }
+ ui('fromStart').onclick=fromStart
+ pending=setTimeout(()=>fail('YouTube took too long to load.'),30000)
  const create=()=>{
   if(mode!=='loading')return
   ui('ytBox').hidden=false;ui('stage').classList.add('video');ui('visual').hidden=true
@@ -183,12 +327,27 @@ function youtube(playOnReady=true){
      clearTimeout(pending);mode='video';refresh()
      if(playOnReady)e.target.playVideo()
     },
-    onAutoplayBlocked(){say('Press play in the YouTube player.')},
+    onAutoplayBlocked(e){
+     if(e.target!==yt)return
+     clearTimeout(attemptTimer)
+     help('Tap the play button on the video.')
+    },
     onStateChange(e){
      if(mode!=='video'||e.target!==yt)return
      const v=e.target.getCurrentTime()
      playing=e.data===1
+     if(e.data===3&&!playingVideo)attempted=true
+     if(e.data===-1&&attempted&&!playingVideo&&!recovered&&!waited&&t>30){
+      waited=true
+      attemptTimer=setTimeout(()=>{
+       if(e.target===yt&&mode==='video'&&!playingVideo&&!recovered&&yt.getPlayerState()===-1)
+        help('Still waiting for '+fmt(t)+'…',true)
+      },6500)
+     }
      if(playing){
+      clearTimeout(attemptTimer)
+      help(recovered&&!announced?'Playing from the start. Tap Reel to retry the transition.':'')
+      announced=true
       playingVideo=true
       const cue=pausedCue
       pausedCue=null
@@ -202,7 +361,18 @@ function youtube(playOnReady=true){
     },
     onError(e){
      if(e.target!==yt)return
-     fail([101,150].includes(e.data)?'YouTube only allows this set on its own site here.':'The embedded video is unavailable here.')
+     lastError='YouTube '+e.data
+     if(e.data===5&&attempted&&!recovered&&!playingVideo&&t>30&&!document.hidden){
+      fromStart();return
+     }
+     const reason={
+      5:'This browser couldn’t play the video here.',
+      100:'This video is unavailable.',
+      101:'YouTube doesn’t allow this embed here.',
+      150:'YouTube doesn’t allow this embed here.',
+      153:'YouTube couldn’t verify this page.'
+     }[e.data]
+     fail(reason||'YouTube couldn’t play this set here.',e.data)
     }
   }})
  }
@@ -240,7 +410,7 @@ function connectMix(){
  if(!loaded)return;
  ui('connect').disabled=false;
  ui('live').classList.add('ready');
- if(A)route(plan);
+ if(A){arminView(leaf.contentDocument);route(plan)}
  size();refresh()
 };
 function connectMap(){
@@ -261,6 +431,7 @@ const waitForViews=setInterval(()=>{
 setTimeout(()=>{
  if(!loaded||!listLoaded)say('Loading the decks. You can start the video now.');
 },12000);
+if(window.ResizeObserver)new ResizeObserver(size).observe(ui('live'));
 size();tab(false);refresh();
 leaf.src='live.html?v=3';map.src='map.html';
 requestAnimationFrame(loop);

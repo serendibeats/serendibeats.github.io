@@ -169,3 +169,8 @@ dialog p{margin:12px 0;color:#c4cdd4}
  #app{overflow:auto}
  #app .pane{min-height:300px}
 }
+#helpLine,#checkLine{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:13px;line-height:1.35;color:#d5dce2}
+#helpLine span,#checkLine span{flex:1;min-width:0}
+#helpLine button,#checkLine button{font-size:13px;color:var(--tone);font-weight:600;padding:7px 2px;white-space:nowrap}
+#checkLine{font:11px/1.5 var(--mono);color:#b6c6d3}
+@media(max-width:362px){#helpLine{font-size:12px}.actions>*:not(#original){padding-inline:5px}}
