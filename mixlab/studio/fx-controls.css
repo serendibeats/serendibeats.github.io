@@ -97,3 +97,8 @@ body:not(.portrait) .hasFX #camera.isMoment span{height:clamp(32px,calc(4 * var(
 .portrait #momentBox button{font-size:11px;padding:6px}
 .portrait #momentCase .face{width:min(90%,32vh)}
 .portrait #rmx[data-motion=reach] strong{font-size:calc(1.57 * var(--u,1vw))}
+
+.fxMarker.practice{border-color:#ffcd86;border-style:dotted}
+.fxMarker.pad.practice{aspect-ratio:.72;border-radius:25%}
+.fxMarker.pad.practice i{inset:10%}
+#momentCase .instrumentFX{container-type:inline-size}

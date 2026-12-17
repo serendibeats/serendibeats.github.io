@@ -59,7 +59,7 @@ function analysis(meta,data){
  }
  for(const e of [...events,...camera])check(finite(e.from)&&finite(e.to)&&e.to>e.from,'event range')
  for(const c of camera)check(finite(c.time)&&(!c.images||c.images.every(p=>/^[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/i.test(p))),'camera')
- const shots=data.rmx?.shots||[]
+ const shots=[...(data.rmx?.shots||[])]
  for(const r of shots)check(finite(r.from)&&finite(r.to)&&r.from<=r.time&&r.time<=r.to&&r.to>r.from&&/^[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/i.test(r.image),'RMX camera record')
  // Supplementary review follows the set clock independently of the numbered
  // camera records and their original sound measurements.
@@ -69,7 +69,12 @@ function analysis(meta,data){
   check([m.from,m.to,m.time].every(finite)&&m.from>=0&&m.from<=m.time&&m.time<m.to&&m.to<=duration&&
    (!i||moments[i-1].to<=m.from)&&['hand','reach','light'].includes(m.kind)&&
    typeof m.title==='string'&&typeof m.seen==='string','RMX moment')
-  check(!m.images||m.images.every(p=>/^[a-z0-9_-]+\/[a-z0-9_-]+\.webp$/i.test(p)),'RMX still')
+  check(!m.images||m.images.every(p=>/^(?:[a-z0-9_-]+\/)+[a-z0-9_-]+\.webp$/i.test(p)),'RMX still')
+  // Append to preserve all published scene numbers. The interval lookup stays chronological.
+  if(m.audit){
+   check(m.audit.supplement===i+1&&m.sound?.n===shots.length+1,'Supplement link')
+   shots.push(m)
+  }
   check(!m.boxes||(m.kind!=='reach'&&typeof m.area==='string'&&Array.isArray(m.boxes)&&
    m.boxes.length<=2&&m.boxes.every(b=>Array.isArray(b)&&b.length===4&&b.every(finite)&&
     b[2]>0&&b[3]>0&&b[0]>=b[2]/2&&b[0]+b[2]/2<=100&&b[1]>=b[3]/2&&b[1]+b[3]/2<=100)),'RMX area')
@@ -88,6 +93,7 @@ function analysis(meta,data){
   const {dir,pts,at,cues,window:[a,b]}=r.audit
   check(panel&&asset.test(dir)&&Array.isArray(pts)&&pts.length>0&&pts.every((x,i)=>finite(x)&&(!i||x>pts[i-1])),'FX filmstrip')
   check([a,at,b].every(Number.isInteger)&&0<=a&&a<=at&&at<b&&b<=pts.length&&pts[a]>=r.from-.001&&pts[b-1]<=r.to+.001,'FX time range')
+  if(r.audit.supplement)check(Math.abs(pts[a]-r.from)<.001&&Math.abs(pts[b]-r.to)<.001&&Math.abs(pts[at]-r.time)<.001,'Supplement frame anchors')
   if(r.sound){
    const s=r.sound,ref=s.ref,vec=v=>Array.isArray(v)&&v.length===5&&v.every(finite)
    check([s.a,s.b,s.bpm].every(finite)&&s.a>=0&&s.a<r.from&&s.b>r.to&&s.b<=duration&&s.bpm>0&&byID.has(s.source),'sound window')
@@ -110,6 +116,11 @@ function analysis(meta,data){
   const a=r.audit.pts
   let l=0,u=a.length-1
   while(l<u){const m=(l+u)>>1;if((a[m]+a[m+1])/2<=t)l=m+1;else u=m}
+  if(r.audit.supplement&&r.from<=t&&t<r.to){
+   // Follow the actual presentation interval rather than switching to the next frame halfway through.
+   const [first,end]=r.audit.window
+   return Math.min(end-1,Math.max(first,a[l]>t+.00085?l-1:l))
+  }
   return l
  }
  // One sample uses one source frame. Forward play, dragging, reverse steps and
@@ -123,7 +134,7 @@ function analysis(meta,data){
    let i=1
    while(k[i][0]<j)i++
    const [a,x]=k[i-1],[b,y]=k[i],u=(pts[j]-pts[a])/(pts[b]-pts[a])
-   out.push({id:c.id,hand:c.hand,control:panel.controls[c.id],region:c.region===true,
+   out.push({id:c.id,hand:c.hand,control:panel.controls[c.id],region:c.region===true,example:c.example===true,
     value:x+(y-x)*u,turn:c.keys.some(row=>row[1]!==0)})
   }
   return out
@@ -131,7 +142,8 @@ function analysis(meta,data){
  // These intervals describe photographed views. A still can be the final
  // frame in its shot, so include the last frame here (audio uses [a,b)).
  const rmxAt=t=>shots.reduce((best,r)=>{
-  if(r.from>t||r.to<t)return best
+  if(r.from>t||r.to<t||(r.audit?.supplement&&t===r.to))return best
+  if(best&&r.audit?.supplement&&!best.audit?.supplement)return best
   return !best||Math.abs(t-r.time)<Math.abs(t-best.time)?r:best
  },null)
  const color=k=>palette[assignment.get(k)?.channel]||'#a7b7c7'

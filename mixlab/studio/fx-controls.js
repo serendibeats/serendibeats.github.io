@@ -18,6 +18,7 @@ const controlReview=(()=>{
   const size=c.region?r*4.7:type==='knob'?r*2.35:r*2
   node.className='fxMarker '+(c.region?'area':type)+(c.turn?' moving':'')
   node.dataset.control=c.id
+  node.classList.toggle('practice',!!c.example)
   node.style.left=x/M.panel.width*100+'%'
   node.style.top=y/M.panel.height*100+'%'
   node.style.width=size/M.panel.width*100+'%'
@@ -48,7 +49,7 @@ const controlReview=(()=>{
  }
  function describe(c){
   const a=c.control.type
-  return c.hand+' · '+c.control.name+' '+(a==='knob'?c.turn?'turn':'grip':a==='lever'?'lever':a==='pad'?'touch':'key')
+  return (c.example?'Try · ':'')+c.hand+' · '+c.control.name+' '+(a==='knob'?c.turn?'turn':'grip':a==='lever'?'lever':a==='pad'?'touch':'key')
  }
  function miniature(r){
   const el=$('rmx')
@@ -75,13 +76,13 @@ const controlReview=(()=>{
    $('fxRange').style.setProperty('--out',(a.window[1]-1)/(a.pts.length-1)*100+'%')
    label($('fxRead'),a.seen)
    label($('fxWhy'),a.why)
-   label($('fxAction'),r.seen)
+   label($('fxAction'),r.fieldNote||r.seen)
    label($('fxLimit'),r.limit)
    label($('fxConfidence'),(r.possible?'POSSIBLE':'ON CAMERA')+' · '+time(r.time,3))
    $('fxMoves').innerHTML=a.cues.filter(c=>!c.region).map(c=>{
     const k=c.keys, target=k.reduce((b,v)=>Math.abs(v[1])>Math.abs(b[1])?v:b)
     const ctl=M.panel.controls[c.id]
-    const text=describe({control:ctl,hand:c.hand,turn:k.some(v=>v[1]!==0)})
+    const text=describe({control:ctl,hand:c.hand,example:c.example,turn:k.some(v=>v[1]!==0)})
     return '<button data-at="'+target[0]+'" data-first="'+k[0][0]+'" data-last="'+k.at(-1)[0]+'" title="'+time(a.pts[k[0][0]],3)+' – '+time(a.pts[k.at(-1)[0]],3)+'">'+esc(text)+'</button>'
    }).join('')
    $('fxStill').dataset.frame=''
@@ -107,7 +108,7 @@ const controlReview=(()=>{
   label($('fxObserved'),observed?'4K · Grip above blue arc':'Camera notes')
   const btns=$('fxMoves').children
   $('fxMoves').hidden=!simulate||!btns.length
-  label($('fxKind'),!btns.length?'Unresolved':simulate?'Estimate':'Estimates off')
+  label($('fxKind'),!btns.length?'Unresolved':simulate?(a.cues.some(c=>c.example)?'Practice':'Estimate'):'Estimates off')
   for(const b of btns)b.classList.toggle('now',estimated&&j>=+b.dataset.first&&j<=+b.dataset.last)
   $('fxShow').setAttribute('aria-pressed',String(simulate))
   label($('fxShow'),simulate?'Hide estimates':'Show estimates')
@@ -173,7 +174,7 @@ const controlReview=(()=>{
   modal(M.panel.title+' layout / '+M.shots.length+' views',
    '<div id="fxAudit">'+
    '<div id="fxPicker" class="row"><button id="fxPrev" aria-label="Previous view">‹</button><select id="fxIndex" class="grow" aria-label="RMX views">'+
-    M.shots.map((r,i)=>'<option value="'+i+'">'+pad(i+1)+' · '+time(r.time,2)+' · '+esc(r.audit.view)+'</option>').join('')+
+    M.shots.map((r,i)=>'<option value="'+i+'">'+pad(i+1)+(r.audit.supplement?' · +'+pad(r.audit.supplement):'')+' · '+time(r.time,2)+' · '+esc(r.audit.view)+'</option>').join('')+
     '</select><button id="fxNext" aria-label="Next view">›</button></div>'+
    fxSound.markup+'<div class="row fxHead"><b class="grow"></b><button id="fxShow"></button></div>'+
    '<span id="fxPanel" class="face rmx"></span>'+
@@ -189,7 +190,7 @@ const controlReview=(()=>{
   $('fxIndex').onchange=()=>go(+$('fxIndex').value)
   $('fxPrev').onclick=()=>go(+$('fxIndex').value-1)
   $('fxNext').onclick=()=>go(+$('fxIndex').value+1)
-  $('fxShow').onclick=()=>{simulate=!simulate;miniature(here());display(selected,frame,pin!==null)}
+  $('fxShow').onclick=()=>{simulate=!simulate;miniature(here());motionReview.signal(simulate);display(selected,frame,pin!==null)}
   $('fxBack').onclick=()=>step(frame-1)
   $('fxForward').onclick=()=>step(frame+1)
   $('fxRange').oninput=e=>step(+e.target.value)
@@ -220,5 +221,9 @@ const controlReview=(()=>{
   $('rmx').onclick=open
   update()
  }
- return {mount,update,open}
+ function preview(el,r,t,show){
+  const j=M.fxFrame(r,t)
+  render(el,M.fxCues(r,j,show))
+ }
+ return {mount,update,open,preview}
 })()

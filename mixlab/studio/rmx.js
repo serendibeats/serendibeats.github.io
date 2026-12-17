@@ -88,7 +88,11 @@ const motionReview=(()=>{
   const status=r?.kind||''
   if(el.dataset.motion!==status)el.dataset.motion=status
   mark(el.firstElementChild,r&&!el.classList.contains('modelFX')?r:null,estimates)
-  if(r){
+  if(r?.audit){
+   if(el.classList.contains('modelFX')){
+    if(r.audit.cues.some(c=>c.example))label(el.lastElementChild,'RMX · TRY')
+   }else label(el.lastElementChild,'RMX · '+kinds[r.kind])
+  }else if(r){
    el.classList.add('seen')
    el.classList.toggle('uncertain',r.kind==='reach')
    const area=r.area&&(r.kind==='light'||estimates)?' · '+(r.kind==='light'?'Lights':'Estimated area')+' · '+r.area:''
@@ -130,16 +134,21 @@ const motionReview=(()=>{
    $('nextMoment').disabled=j===list.length-1
    const show=r.kind==='light'||estimates()
    mark(face,r,show)
+   if(r.audit)controlReview.preview(face,r,r.time,show)
+   else if(face.dataset.cues){face.replaceChildren();face.dataset.cues=''}
+   if(!only)label($('toRecords'),r.audit?'Open study':'Camera views')
    box.dataset.kind=r.kind
    $('momentInfo').innerHTML=(r.images||[]).map(picture).join('')+
     '<div><time>'+time(r.from,3)+' – '+time(r.to,3)+'</time><h3>'+desc[r.kind]+'</h3><p>'+esc(r.seen)+'</p>'+
     (show&&r.area?'<p class="areaKey">'+(r.kind==='light'?'LED positions':'Estimated area')+' · '+esc(r.area)+'</p>':'')+
+    (r.audit&&show?'<p class="areaKey">'+esc(r.sound.headline)+' · '+esc(r.audit.why)+'</p>':'')+
     '<small>'+(r.kind==='light'?'A blinking selector does not prove a button press.':'Button presses, direction and knob travel are unresolved.')+'</small></div>'
    if(go){loop=null;seek(r.time,false)}
    $('modal').scrollTop=0
   }
   box.follow=r=>{
    if(r&&list[index]!==r)paint(list.indexOf(r),false)
+   if(list[index].audit)controlReview.preview(face,list[index],r?T:list[index].time,estimates())
    label($('momentState'),r?'At set time':'Preview')
   }
   $('momentPick').onchange=e=>paint(+e.target.value,true)
@@ -147,7 +156,11 @@ const motionReview=(()=>{
   $('nextMoment').onclick=()=>paint(index+1,true)
   $('momentGo').onclick=()=>{loop=null;$('modal').close();seek(list[index].time,false)}
   $('momentPlay').onclick=()=>{loop=null;$('modal').close();seek(list[index].from-1,true)}
-  if(!only)$('toRecords').onclick=()=>{box.hidden=true;label($('caption'),caption);raisedFX.update();$('modal').scrollTop=0}
+  if(!only)$('toRecords').onclick=()=>{
+   box.hidden=true;label($('caption'),caption)
+   if(list[index].audit&&list[index]!==M.momentAt(T))seek(list[index].time,false)
+   raisedFX.update();$('modal').scrollTop=0
+  }
   btn.onclick=()=>{
    reset()
    label($('caption'),'RMX · Timeline / '+list.length+' notes')
