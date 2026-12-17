@@ -3,8 +3,7 @@
 // tab and compares its spectrum locally with the already loaded deck data.
 const canSync=!!(navigator.mediaDevices?.getDisplayMedia && window.AudioWorkletNode && window.Worker)
 const pair=ui('pair')
-document.body.classList.toggle('pairable',canSync)
-if(!canSync)ui('sync').textContent='Audio'
+ui('sync').hidden=!canSync || navigator.maxTouchPoints>0
 refresh()
 let session=null
 function releaseTab(){
@@ -28,8 +27,8 @@ function offerTab(reason=''){
  ui('openTab').textContent='Open '+config.artist+' at '+fmt(t)+' ↗'
  ui('reason').textContent=reason
  ui('connect').disabled=!loaded
- ui('instructions').hidden=!canSync
- ui('noTab').hidden=canSync
+ ui('instructions').hidden=!canSync||navigator.maxTouchPoints>0
+ ui('noTab').hidden=canSync&&navigator.maxTouchPoints===0
  if(!pair.open)pair.showModal()
 }
 async function connectTab(){
@@ -102,5 +101,8 @@ ui('connect').onclick=connectTab
 ui('cancel').onclick=()=>pair.close()
 ui('fileAlt').onclick=()=>{pair.close();ui('pickFile').click()}
 ui('silent').onclick=()=>{pair.close();mode='silent';toggle(true)}
-ui('backToSet').onclick=()=>{ui('notes').close();visual('')}
+ui('backToSet').onclick=()=>{ui('notes').close();visual('');youtube(false)}
 window.addEventListener('pagehide',()=>{if(session)visual('')})
+
+// Prepare the official controls on arrival. Playback waits for a user gesture.
+youtube(false)

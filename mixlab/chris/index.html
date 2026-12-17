@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0d10"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:,"><title>Chris Lake · San Francisco · 2025 — MixLab</title>
 <meta name="description" content="Explore the MixLab reconstruction of Chris Lake at San Francisco · 2025. Scrub the set, follow the tracks and inspect the decks.">
-<link rel="preload" as="image" href="../desk/cdj-3000.webp">
-<link rel="preload" as="image" href="../desk/djm-a9.png">
-<link rel="stylesheet" href="../mix.css?v=3">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="../mix.css?v=5">
 </head>
 <body class="player chris">
 <header class="appbar">
@@ -26,7 +26,7 @@
 <div class="controls">
 <div id="slider"><output id="counter"></output><input type="range" id="seek" min="0" step="0.1" aria-label="Set position"><span id="length"></span></div>
 <div class="actions">
-<button id="sync">Sync YouTube</button><button id="play" title="Play or pause (space)">Play set</button><span id="status"></span>
+<button id="play" title="Play or pause (space)">Play set</button><span id="status"></span>
 <button id="reset" title="Return to the Reel" aria-label="Return to the Reel">↺ Reel</button>
 <button id="minus" aria-label="Back five seconds">−5s</button><button id="plus" aria-label="Forward five seconds">+5s</button>
 <button id="copy" title="Copy link to this moment">Share</button>
@@ -42,9 +42,9 @@
 <p>I’m rebuilding transitions from live sets to hear how the records fit together.</p>
 <p id="listen"></p>
 <p>These are my estimates of the deck assignments, edits and fader moves. Only the DJ can confirm what happened in the booth.</p>
-<p>Sync YouTube follows the original performance in desktop Chrome. You can also try the embedded player or open a full recording on this device. During tab sync, play, pause and seek on YouTube at normal speed. Your file and shared tab stay on your device.</p>
+<p>Press the red play button to start the set with sound. The waveforms and decks follow the video. If the YouTube player is unavailable, open the full show on YouTube. A recording you open here stays on your device.</p>
 <p>Pick a track to jump to it. Tap a deck or the mixer to see it up close. Share copies a link to the current position.</p>
-<input id="pickFile" type="file" accept="video/*,audio/*" hidden><button id="local">Open a recording</button><button id="backToSet">Reset player</button><button id="tryVideo">Playback options</button><a href="../">Other sets</a></dialog>
+<input id="pickFile" type="file" accept="video/*,audio/*" hidden><button id="local">Open a recording</button><button id="backToSet">Reload YouTube</button><button id="options">Other players</button><button id="sync" hidden>Connect a desktop tab</button><a id="watch" target="_blank" rel="noopener">Watch on YouTube ↗</a><a href="../">Other sets</a></dialog>
 <dialog id="pair">
 <button id="cancel">Close</button><small>Chris Lake</small>
 <h2>Listen on YouTube</h2>
@@ -56,8 +56,8 @@
 <p>MixLab previews the selected tab and matches its sound to the decks on this device. Nothing is recorded or uploaded. Share only the performance tab.</p>
 <p>Use YouTube to pause or jump. Matching takes a few seconds and may take longer during loops. Keep this page open.</p>
 </div>
-<p id="noTab" hidden>For automatic tab sync, open MixLab in Chrome on a computer. You can also sync a full recording on this device.</p>
+<p id="noTab" hidden>You can open a full recording on this device.</p>
 <div class="alt"><button id="fileAlt">Open a recording</button><button id="silent">Visuals only</button></div>
 </dialog>
-<script>const config={"name": "chris", "artist": "Chris Lake", "place": "San Francisco \u00b7 2025", "start": 3158, "id": "O_B5lTFUg_8", "duration": 7292};</script><script src="shape.js"></script><script src="../player.js?v=3"></script><script src="../tab.js?v=3"></script>
+<script>const config={"name": "chris", "artist": "Chris Lake", "place": "San Francisco \u00b7 2025", "start": 3158, "id": "O_B5lTFUg_8", "duration": 7292};</script><script src="shape.js"></script><script src="../player.js?v=5"></script><script src="../tab.js?v=5"></script>
 </body></html>

@@ -25,14 +25,14 @@ function wave(){
 function refresh(){
  ui('counter').textContent=fmt(t);
  if(document.activeElement!==ui('seek')||!ui('seek').matches(':active'))ui('seek').value=t;
- ui('original').href=videoURL();
+ ui('original').href=ui('watch').href=videoURL();
  ui('play').disabled=['loading','choosing'].includes(mode);
  const remote=mode==='tab'
  for(const id of ['minus','plus','reset'])ui(id).hidden=remote
- ui('sync').hidden=remote||mode==='choosing'
- ui('seek').disabled=remote
+
+ ui('seek').disabled=remote||mode==='loading'
  ui('play').title=remote?'Stop sharing':mode==='timeline'?'Try the embedded YouTube player':'Play or pause (space)'
- ui('play').textContent=remote?'Stop sync':mode==='choosing'?'Choose tab…':mode==='loading'?'Loading…':playing?'Pause':mode==='silent'?'Visuals only':mode==='timeline'&&document.body.classList.contains('pairable')?'Embed':'Play set';
+ ui('play').textContent=remote?'Stop sync':mode==='choosing'?'Choose tab…':mode==='loading'?'Loading…':playing?'Pause':mode==='silent'?'Visuals only':mode==='timeline'?'Retry video':'Play';
  ui('play').setAttribute('aria-pressed',String(playing));
  if(mode==='timeline'||mode==='silent')wave();
  let state=playing?'playing':'paused'
@@ -41,7 +41,7 @@ function refresh(){
 }
 function setTime(n,stop=false,sync=true){
  if(mode==='tab'||mode==='choosing'){say('Seek in the shared YouTube tab.');return}
- if(mode==='loading')visual('');
+ if(mode==='loading'){say('Wait for the video controls to load.');return}
  if(!Number.isFinite(+n))return;
  t=bound(+n);anchor=performance.now()-t*1000;
  if(stop)playing=false;
@@ -63,7 +63,14 @@ function toggle(on=!playing){
 }
 function loop(now){
  requestAnimationFrame(loop);
- if(!playing||now-lastDraw<38)return;
+ if(now-lastDraw<38)return
+ if(mode==='video'&&!playing&&playingVideo&&yt?.getPlayerState?.()===2){
+  lastDraw=now
+  const v=yt.getCurrentTime()
+  if(Number.isFinite(v)&&Math.abs(t-v)>.15){t=bound(v);refresh()}
+  return
+ }
+ if(!playing)return
  lastDraw=now;
  if(mode==='local')t=bound(media.currentTime);
  else if(mode==='video'){const v=yt?.getCurrentTime?.();if(Number.isFinite(v))t=bound(v)}
@@ -97,7 +104,27 @@ function size(){
  const pane=ui('live'),mobile=getComputedStyle(ui('mixTab').parentElement).display!=='none'
  const width=pane.clientWidth;
  if(!width)return
- const needed=mobile?(zoom?Math.max(width,715):Math.max(width,585)):Math.max(width,662);
+ const fit=mobile&&!zoom
+ const needed=mobile?(zoom?Math.max(width,715):Math.max(width,A?715:730)):Math.max(width,662)
+ if(loaded){
+  const doc=leaf.contentDocument
+  if(!doc.getElementById('phoneLayout')){
+   const css=doc.createElement('style')
+   css.id='phoneLayout'
+   css.textContent=`
+   .phoneLayout .mainHead .tools,.phoneLayout .mainHead .overview,.phoneLayout #frameCard,.phoneLayout .rigLine,.phoneLayout #notice,.phoneLayout .mainHead .headline{display:none!important}
+   .phoneLayout .signals{grid-template-columns:1.2fr 1fr!important}
+   .phoneLayout .signals .eqMonitor canvas{max-height:98px}
+   .phoneLayout #gear .unitDetail{display:none!important}
+   .phoneLayout #content .rack,.phoneLayout #gear{display:flex;flex-direction:column}
+   .phoneLayout .booth{order:-1}
+   .phoneLayout #gear .rackMount{margin-top:6px}
+   .phoneLayout #cue,.phoneLayout #choices{display:none!important}
+   `
+   doc.head.append(css)
+  }
+  doc.documentElement.classList.toggle('phoneLayout',fit)
+ }
  const factor=zoom&&mobile?1:width/needed;
  leaf.style.cssText='width:'+needed+'px;height:'+Math.ceil(pane.clientHeight/factor)+'px;transform-origin:0 0;transform:scale('+factor+')';
  pane.scrollLeft=0
@@ -128,11 +155,15 @@ function visual(reason){
  if(reason)say(reason);
  refresh()
 }
-function youtube(){
+function youtube(playOnReady=true){
  const requested=t
  playing=false;mode='loading';refresh()
- const fail=reason=>{if(mode==='loading'||mode==='video')offerTab(reason)}
- pending=setTimeout(()=>fail('The YouTube player did not load.'),18000)
+ const fail=reason=>{
+  if(mode!=='loading'&&mode!=='video')return
+  if(playOnReady)offerTab(reason)
+  else visual(reason)
+ }
+ pending=setTimeout(()=>fail('The YouTube player did not load.'),30000)
  const create=()=>{
   if(mode!=='loading')return
   ui('ytBox').hidden=false;ui('stage').classList.add('video');ui('visual').hidden=true
@@ -141,7 +172,7 @@ function youtube(){
     onReady(e){
      if(mode!=='loading'||e.target!==yt)return
      clearTimeout(pending);mode='video';refresh()
-     e.target.playVideo()
+     if(playOnReady)e.target.playVideo()
     },
     onAutoplayBlocked(){say('Press play in the YouTube player.')},
     onStateChange(e){
@@ -166,7 +197,7 @@ function youtube(){
   document.head.append(script)
  }
 }
-ui('tryVideo').onclick=()=>offerTab()
+ui('options').onclick=()=>offerTab()
 ui('local').onclick=()=>{if(mediaFile){ui('notes').close();visual('');return}ui('pickFile').click()};
 ui('pickFile').onchange=e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';
@@ -211,7 +242,7 @@ const waitForViews=setInterval(()=>{
  if(loaded&&listLoaded)clearInterval(waitForViews)
 },150);
 setTimeout(()=>{
- if(!loaded||!listLoaded)say('Still loading the set data. You can start the timeline while it loads.');
+ if(!loaded||!listLoaded)say('Loading the decks. You can start the video now.');
 },12000);
 size();tab(false);refresh();
 leaf.src='live.html?v=3';map.src='map.html';
