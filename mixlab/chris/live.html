@@ -2193,6 +2193,7 @@ function appFollow(t,state,d=7292,rate=1){
  if(loop&&t>=loop[1]&&playing){seek(loop[0],false,true);return}
  render(clamp(t),false)
 }
+window.mixReference=()=>D.master;
 window.follow=appFollow;
 window.comparison=(k,status)=>{compare=k;stale=0;msg('',5);const q=k>100&&D.trials[k%100];const label=q&&status.startsWith(k>=200?'Alternative':'Playing local')?(k>=200?'B · '+q.alternate+' · audio only':'A · '+q.chosen):status;html('notice',status?esc(label)+(k>100?` <button class="mini" data-original="${k%100}">Same spot in SF</button>${D.trials[k%100]?` <button class="mini" data-local-rebuild="${k%100}" data-variant="${k>=200?0:1}" data-cursor="1">${k>=200?D.trials[k%100].chosen:D.trials[k%100].alternate}</button>`:''}`:'')+(k>=0?' &nbsp; <button class="mini" data-compare="-1">Stop</button>':''):'')};
 function phoneMode(booth){

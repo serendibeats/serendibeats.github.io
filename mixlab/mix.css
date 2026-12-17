@@ -131,3 +131,34 @@ dialog p{margin:12px 0;color:#c4cdd4}
 @media(max-width:440px){.actions>*:not(#original){padding:10px 9px;font-size:12px}.controls{padding-inline:10px}.actions{gap:5px}}
 @media(max-width:355px){.actions>*:not(#original){padding:10px 6px;font-size:11px}.controls{padding-inline:8px}}
 @media (min-width:761px) and (max-width:1020px){.actions>*:not(#original){padding:10px 6px;font-size:12px}.controls{padding-inline:8px}.actions{gap:5px}}
+#sync,#openTab{color:var(--tone)}
+#status{display:none}
+.sharing .actions #status{display:block;color:var(--tone);font-size:13px;background:transparent;padding:0 1px}
+#pair h2{letter-spacing:-.04em;font-size:27px}
+#pair #reason{color:#ffcda8}
+#cancel{float:right}
+#pair strong{color:white}
+#pair #connect{background:var(--tone);color:#071010;padding:12px 18px}
+#pair #openTab{display:inline-block;font-weight:650;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+#instructions p:nth-last-child(-n+2){font-size:13px}
+.alt{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:15px}
+#pair button:disabled{opacity:.5}
+#pair button:hover{text-decoration:underline}
+#backToSet{margin-right:8px}
+.actions>*:not(#original){white-space:nowrap;padding-inline:clamp(6px,.8vw,13px)}
+@media(max-width:1150px){.actions{gap:5px}.controls{padding-inline:9px}.actions>*:not(#original){padding-inline:6px;font-size:12px}}
+@media(min-width:761px) and (max-width:920px) and (orientation:landscape),(max-width:362px){.actions>*:not(#original){font-size:11px;padding-inline:4px}.actions{gap:4px}.controls{padding-inline:6px}}
+@media(max-width:400px){.sharing .actions #status{font-size:11px;white-space:normal}}
+@media(min-width:761px) and (max-width:925px) and (orientation:landscape){#stage.video{min-height:200px}}
+
+.pairable .actions #sync{background:var(--tone);color:#0b0d10}
+.pairable:not(.sharing) .actions #play{background:#21262d;color:#eee}
+body:not(.pairable) #play{order:-1}
+@media(min-width:761px) and (max-width:1085px) and (orientation:landscape),(max-width:374px){
+ .pairable .actions>*:not(#original){padding-inline:4px;font-size:11px}
+ .pairable .actions{gap:3px}
+}
+@media(min-width:761px) and (max-width:840px) and (orientation:landscape),(max-width:342px){
+ .pairable .actions #copy{font-size:10px}
+ .pairable .actions>*:not(#original){font-size:10px}
+}

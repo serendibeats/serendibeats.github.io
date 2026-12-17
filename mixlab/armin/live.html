@@ -4551,6 +4551,7 @@ function runTransport(){
  paintFrame(Math.max(t,anchor.value+elapsed*anchor.rate),'playing');
  if(anchor)transportFrame=requestAnimationFrame(runTransport)
 }
+window.mixReference=()=>({rate:d.decks.rate,w:d.decks.items['0'].wave});
 window.follow=(v,state,duration,rate=anchor?.rate||1)=>{
  if(!Number.isFinite(v))return;
  const now=performance.now();
