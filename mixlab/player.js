@@ -6,6 +6,7 @@ const bound=t=>Math.min(end,Math.max(0,t));
 const start=q.has('t')&&Number.isFinite(+q.get('t'))?bound(+q.get('t')):config.start;
 let t=start, playing=false, anchor=0, lastDraw=0, plan=q.get('decks')==='2'?2:0;
 let mediaFile=null;const media=ui('media');
+let pausedCue=null
 let loaded=false, listLoaded=false, zoom=false, mode='timeline', yt, playingVideo=false, timer, pending;
 const signal=Uint8Array.from(atob(envelope),c=>c.charCodeAt(0));
 const canvas=ui('signal'),ctx=canvas.getContext('2d'),tone=getComputedStyle(document.body).getPropertyValue('--tone').trim();
@@ -47,8 +48,11 @@ function setTime(n,stop=false,sync=true){
  if(stop)playing=false;
  if(mode==='local'&&sync){if(stop)media.pause();media.currentTime=t}
  if(mode==='video'&&sync&&yt?.seekTo){
-    if(stop)yt.pauseVideo();
-    yt.seekTo(t,true);if(!playing)yt.pauseVideo()
+    // iOS may keep returning the old timestamp until it can decode the new frame.
+    pausedCue=playing?null:t
+    if(stop)yt.pauseVideo()
+    if(yt.getPlayerState()===5)yt.cueVideoById({videoId:config.id,startSeconds:t})
+    else yt.seekTo(t,true)
  }
  refresh()
 }
@@ -57,7 +61,11 @@ function toggle(on=!playing){
  if(mode==='timeline')return youtube()
  if(mode==='loading'||mode==='choosing')return;
  if(mode==='local'){if(on)media.play().catch(()=>say('Could not play this file.'));else media.pause();return}
- if(mode==='video'&&yt?.playVideo){if(on)yt.playVideo();else yt.pauseVideo();return}
+ if(mode==='video'&&yt?.playVideo){
+  if(on)yt.playVideo()
+  else yt.pauseVideo()
+  return
+ }
  if(t>=end&&on)t=config.start;
  playing=on;anchor=performance.now()-t*1000;refresh();
 }
@@ -67,7 +75,8 @@ function loop(now){
  if(mode==='video'&&!playing&&playingVideo&&yt?.getPlayerState?.()===2){
   lastDraw=now
   const v=yt.getCurrentTime()
-  if(Number.isFinite(v)&&Math.abs(t-v)>.15){t=bound(v);refresh()}
+  if(pausedCue!==null&&Math.abs(v-pausedCue)<.25)pausedCue=null
+  if(pausedCue===null&&Number.isFinite(v)&&Math.abs(t-v)>.15){t=bound(v);refresh()}
   return
  }
  if(!playing)return
@@ -146,7 +155,7 @@ ui('copy').onclick=async()=>{
 ui('listen').textContent=A?'At 54:43, follow the return of Sleepless Nights. Compare Split tracks with P3 + P4 to see how three parts might fit in one edit.':'At 52:46, the kick from Anti Up’s I Cannot comes in. The short vocal from In This Bih’ keeps coming back. Watch the upper waveform.';
 ui('about').onclick=()=>ui('notes').showModal();ui('dismiss').onclick=()=>ui('notes').close();
 function visual(reason){
- releaseTab();clearTimeout(pending);mode='timeline';playing=false;playingVideo=false;
+ releaseTab();pausedCue=null;clearTimeout(pending);mode='timeline';playing=false;playingVideo=false;
  if(mediaFile){media.pause();media.removeAttribute('src');media.load();URL.revokeObjectURL(mediaFile);mediaFile=null}
  media.hidden=true;ui('local').textContent='Open a recording';
  ui('stage').classList.remove('video');ui('visual').hidden=false;ui('ytBox').hidden=true;
@@ -179,8 +188,16 @@ function youtube(playOnReady=true){
      if(mode!=='video'||e.target!==yt)return
      const v=e.target.getCurrentTime()
      playing=e.data===1
-     if(playing)playingVideo=true
-     if(playingVideo&&Number.isFinite(v)&&[1,2,0].includes(e.data))t=bound(v)
+     if(playing){
+      playingVideo=true
+      const cue=pausedCue
+      pausedCue=null
+      if(cue!==null&&Math.abs(v-cue)>.8){
+       e.target.seekTo(cue,true)
+       t=cue;refresh();return
+      }
+     }
+     if(pausedCue===null&&playingVideo&&Number.isFinite(v)&&[1,2,0].includes(e.data))t=bound(v)
      refresh()
     },
     onError(e){
