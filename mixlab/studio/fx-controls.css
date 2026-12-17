@@ -62,3 +62,38 @@
  #fxAudit .fxBar{padding-top:4px}
  #fxAudit .fxPos{margin:2px 0 6px}
 }
+/* The tint describes visibility. Dashed ellipses show approximate locations. */
+#rmx.seen{--signal:var(--mint);box-shadow:inset 0 0 16px color-mix(in srgb,var(--signal) 27%,transparent);background:color-mix(in srgb,var(--signal) 10%,var(--panel))}
+#rmx.modelFX,#rmx.uncertain{--signal:var(--peach)}
+#rmx.modelFX{outline:2px solid var(--peach);outline-offset:-2px}
+#rmx[data-motion=light]{--signal:#95bfff;outline-color:var(--signal)}
+#rmx[data-motion=light] strong{color:var(--signal)}
+#rmx strong{white-space:nowrap;letter-spacing:-.03em}
+#rmx .rmxArea,#fxView .rmxArea,#momentCase .rmxArea{position:relative}
+.rmxArea:before,.rmxPair:after{pointer-events:none;content:"";display:block;position:absolute;box-sizing:border-box;border-radius:50%;border:2px dashed #ffc06d;background:#fb94252b;box-shadow:0 0 8px #ff912d,0 0 2px #000 inset;transform:translate(-50%,-50%)}
+.rmxArea:before{left:var(--fxx0);top:var(--fxy0);width:var(--fxw0);height:var(--fxh0)}
+.rmxPair:after{left:var(--fxx1);top:var(--fxy1);width:var(--fxw1);height:var(--fxh1)}
+.rmxLED:before,.rmxLED:after{border:2px solid #97cdff;box-shadow:0 0 7px #73b7ff;background:#5aaff526;border-radius:4px}
+#rmx .rmxLED:before,#rmx .rmxLED:after{min-width:10px;min-height:6px;border-width:1px}
+#camera.isMoment time{color:var(--mint)}
+#camera.isMoment img{min-width:0;object-fit:contain}
+body:not(.portrait) .hasFX #camera.isMoment span{height:clamp(32px,calc(4 * var(--u,1vw)),74px);min-height:0}
+#body:has(#momentBox:not([hidden]))>:not(#momentBox){display:none!important}
+#momentList{font-size:11px;color:var(--mint)}
+#momentBox>.row{margin:0 0 10px;gap:6px}
+#momentBox select{min-width:0;width:0}
+#momentCase{padding:6px;background:#080d12;border-radius:6px}
+#momentCase .face{display:block;width:min(100%,420px,55vh);margin:auto}
+#momentInfo{display:flex;align-items:center;gap:14px;margin:14px 0;font-size:13px;line-height:1.45}
+#momentInfo h3,#momentInfo p{margin:.35em 0}
+#momentInfo img{width:43%;border-radius:5px}
+#momentInfo time,#momentInfo small{color:var(--muted)}
+#momentInfo h3,#momentBox>.row b{color:var(--mint)}
+#momentInfo .areaKey,#momentBox[data-kind=reach] h3{color:var(--peach)}
+#momentBox[data-kind=light] :is(h3,.areaKey){color:#95bfff}
+#momentBox>.row:last-child{justify-content:flex-end;margin-bottom:0}
+.portrait #momentInfo{display:block;margin:8px 0;font-size:12px}
+.portrait #momentInfo img{display:block;margin:0 auto 8px;width:65%}
+.portrait #momentBox button{font-size:11px;padding:6px}
+.portrait #momentCase .face{width:min(90%,32vh)}
+.portrait #rmx[data-motion=reach] strong{font-size:calc(1.57 * var(--u,1vw))}

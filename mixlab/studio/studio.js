@@ -130,7 +130,17 @@ function moveCard(z){
   label($('upcoming'),next?'Next '+time(next.from,2)+' '+next.label:'End of set')
   $('upcoming').onclick=()=>next&&seek(next.from-2)
  }
- const cam=nearestCamera(T)
+ const moment=M.momentAt(T)
+ const cam=moment||nearestCamera(T)
+ $('camera').classList.toggle('isMoment',!!moment)
+ if(moment){
+  if(cam!==lastCamera){
+   lastCamera=cam
+   $('camera').innerHTML='<time>RMX · '+time(cam.time,2)+'</time><span>'+(cam.images||[]).map(picture).join('')+'</span><small>'+esc(cam.title)+'</small>'
+   $('camera').onclick=()=>$('rmx').click()
+  }
+  return
+ }
  if(cam!==lastCamera){
   lastCamera=cam
   const images=cam?.images||[],subset=images.length>3?[images[0],images[Math.floor(images.length/2)],images.at(-1)]:images

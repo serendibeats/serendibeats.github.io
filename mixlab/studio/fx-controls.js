@@ -118,6 +118,7 @@ const controlReview=(()=>{
  function update(){
   const r=here()
   miniature(r)
+  motionReview.signal(simulate)
   if(!openNow())return
   if(pin!==null){
    if((mode==='playing'||manual)&&performance.now()>bias){cancel();pin=null}
@@ -210,9 +211,11 @@ const controlReview=(()=>{
    fxSound.restore(band)
   }
   update()
-  fxSound.choose(view)
+  fxSound.choose(typeof view==='string'?view:'camera')
+  motionReview.setup(false,()=>{cancel();pin=null;fxSound.release()},()=>simulate,typeof view!=='string')
  }
  function mount(){
+  cancel();last=selected=pin=null;simulate=true;cache=[]
   sheet($('rmx').firstElementChild)
   $('rmx').onclick=open
   update()

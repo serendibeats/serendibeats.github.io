@@ -61,6 +61,20 @@ function analysis(meta,data){
  for(const c of camera)check(finite(c.time)&&(!c.images||c.images.every(p=>/^[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/i.test(p))),'camera')
  const shots=data.rmx?.shots||[]
  for(const r of shots)check(finite(r.from)&&finite(r.to)&&r.from<=r.time&&r.time<=r.to&&r.to>r.from&&/^[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/i.test(r.image),'RMX camera record')
+ // Supplementary review follows the set clock independently of the numbered
+ // camera records and their original sound measurements.
+ const moments=data.rmx?.moments||[]
+ check(Array.isArray(moments),'RMX moments')
+ moments.forEach((m,i)=>{
+  check([m.from,m.to,m.time].every(finite)&&m.from>=0&&m.from<=m.time&&m.time<m.to&&m.to<=duration&&
+   (!i||moments[i-1].to<=m.from)&&['hand','reach','light'].includes(m.kind)&&
+   typeof m.title==='string'&&typeof m.seen==='string','RMX moment')
+  check(!m.images||m.images.every(p=>/^[a-z0-9_-]+\/[a-z0-9_-]+\.webp$/i.test(p)),'RMX still')
+  check(!m.boxes||(m.kind!=='reach'&&typeof m.area==='string'&&Array.isArray(m.boxes)&&
+   m.boxes.length<=2&&m.boxes.every(b=>Array.isArray(b)&&b.length===4&&b.every(finite)&&
+    b[2]>0&&b[3]>0&&b[0]>=b[2]/2&&b[0]+b[2]/2<=100&&b[1]>=b[3]/2&&b[1]+b[3]/2<=100)),'RMX area')
+ })
+ const momentAt=t=>moments.find(m=>m.from<=t&&t<m.to)||null
  const panel=data.rmx?.panel
  const asset=/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/
  if(panel){
@@ -152,6 +166,6 @@ function analysis(meta,data){
   const bpm=tempo[floorIndex(tempo,t)]?.[1]
   return {v:t,channels,audible,actions,bpm,on:!!fx,fx,freq:[!!fx,!!fx,!!fx],depth:0}
  }
- return {meta,slots,tracks,rmxAt,shots,panel,fxFrame,fxCues,scenes,decks,events:[...events].sort((a,b)=>a.from-b.from),camera:[...camera].sort((a,b)=>a.time-b.time),sections,master,tempo,byID,assignment,color,nearest,source,state}
+ return {meta,slots,tracks,rmxAt,shots,moments,momentAt,panel,fxFrame,fxCues,scenes,decks,events:[...events].sort((a,b)=>a.from-b.from),camera:[...camera].sort((a,b)=>a.time-b.time),sections,master,tempo,byID,assignment,color,nearest,source,state}
 }
 if(typeof module!=='undefined')module.exports={analysis,atKnot}
