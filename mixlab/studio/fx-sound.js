@@ -134,7 +134,11 @@ const fxSound=(()=>{
   r=r0
   const q=r.sound
   $('fxTabs').hidden=!q
-  if(!q){$('fxAudit').dataset.view=view='camera';$('fxAudio').hidden=true;return}
+  if(!q){
+   $('fxAudit').dataset.view=view='camera';$('fxAudio').hidden=true
+   for(const b of all('#fxTabs [data-pane]'))b.classList.toggle('active',b.dataset.pane===view)
+   return
+  }
   const f=q.ref,h=q.pulse.live
   const count=h.length
   const caption=title(q.source)
@@ -190,7 +194,7 @@ const fxSound=(()=>{
   const face=$('storyFace')
   draw(face,cues)
   const active=cues.filter(c=>!c.region)
-  label($('storyMove'),active.length?'Est. · '+active.map(describe).join(' / '):cues.length?'Grip above arc':simulate?'No mapped grip':'Estimates off')
+  label($('storyMove'),active.length?(active.every(c=>c.example)?'':'Est. · ')+active.map(describe).join(' / '):cues.some(c=>c.signal)?cues.map(describe).join(' · '):cues.length?'Grip above arc':simulate?'No mapped grip':'Estimates off')
   label($('storyLimit'),simulate?'Audio estimate · '+q.headline:'Camera evidence only')
   label($('storySlow'),$('fxRun').textContent)
  }

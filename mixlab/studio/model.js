@@ -59,7 +59,8 @@ function analysis(meta,data){
  }
  for(const e of [...events,...camera])check(finite(e.from)&&finite(e.to)&&e.to>e.from,'event range')
  for(const c of camera)check(finite(c.time)&&(!c.images||c.images.every(p=>/^[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/i.test(p))),'camera')
- const shots=[...(data.rmx?.shots||[])]
+ const shots=(data.rmx?.shots||[]).map(r=>r.audit||!data.rmx.panel?.stillViews?r:
+  {...r,audit:{dir:'still',pts:[r.time],at:0,window:[0,1],cues:[],view:r.zone,seen:r.seen,why:r.limit,still:true}})
  for(const r of shots)check(finite(r.from)&&finite(r.to)&&r.from<=r.time&&r.time<=r.to&&r.to>r.from&&/^[a-z0-9_/-]+\.(?:jpe?g|png|webp)$/i.test(r.image),'RMX camera record')
  // Supplementary review follows the set clock independently of the numbered
  // camera records and their original sound measurements.
@@ -106,7 +107,9 @@ function analysis(meta,data){
     (ref.local===true||(ref.local==null&&ref.url==null)||/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(ref.url)),'sound comparison')
   }
   for(const c of cues){
-   check(Object.hasOwn(panel.controls,c.id)&&['L','R'].includes(c.hand),'FX hand')
+   const lamp=c.hand==='LED'&&c.region===true&&['lit','dim'].includes(c.signal)
+   check(Object.hasOwn(panel.controls,c.id)&&(lamp||(!c.signal&&(['L','R'].includes(c.hand)||(c.hand==='?'&&c.example===true)))),'FX hand')
+   if(c.hover)check(c.keys.every(([,v])=>v===0),'FX position only')
    const control=panel.controls[c.id]
    check(c.keys.length>=2&&c.keys.every(([j,v],i)=>Number.isInteger(j)&&j>=a&&j<b&&(!i||j>c.keys[i-1][0])&&finite(v)&&
     (c.region?v===0:control.type==='knob'?Math.abs(v)<=180:v>=0&&v<=1)),'FX gesture')
@@ -134,7 +137,7 @@ function analysis(meta,data){
    let i=1
    while(k[i][0]<j)i++
    const [a,x]=k[i-1],[b,y]=k[i],u=(pts[j]-pts[a])/(pts[b]-pts[a])
-   out.push({id:c.id,hand:c.hand,control:panel.controls[c.id],region:c.region===true,example:c.example===true,
+   out.push({id:c.id,hand:c.hand,control:panel.controls[c.id],region:c.region===true,example:c.example===true,signal:c.signal,hover:c.hover,
     value:x+(y-x)*u,turn:c.keys.some(row=>row[1]!==0)})
   }
   return out
@@ -143,6 +146,7 @@ function analysis(meta,data){
  // frame in its shot, so include the last frame here (audio uses [a,b)).
  const rmxAt=t=>shots.reduce((best,r)=>{
   if(r.from>t||r.to<t||(r.audit?.supplement&&t===r.to))return best
+  if(best?.audit?.still&&r.audit?.supplement)return r
   if(best&&r.audit?.supplement&&!best.audit?.supplement)return best
   return !best||Math.abs(t-r.time)<Math.abs(t-best.time)?r:best
  },null)

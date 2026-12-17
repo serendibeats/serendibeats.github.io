@@ -157,7 +157,7 @@
   const key=a.dir+'/'+shot.time+show
   if(node.dataset.key!==key){
    node.dataset.key=key
-   const bars=a.cues.filter(c=>show||c.region).map(c=>{
+   const bars=a.cues.filter(c=>!c.signal&&c.hand!=='?'&&(show||c.region)).map(c=>{
     const scale=100/(a.pts.length-1),left=c.keys[0][0]*scale,w=(c.keys.at(-1)[0]-c.keys[0][0])*scale
     return '<i class="'+(c.region?'seen':'est')+'" style="left:'+left+'%;width:'+w+'%;top:'+(c.hand==='R'?23:53)+'%"></i>'
    })

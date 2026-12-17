@@ -83,3 +83,5 @@
 #fxPractice{border-left:2px solid var(--peach);padding:3px 9px;margin:4px 0 10px;background:#1e1b18}
 #fxPractice b{color:var(--peach)}
 #fxPractice span{display:block;color:#ddd4ca;font-size:11px}
+/* The studio reserves the top of a portrait window for the live video. */
+.portrait #modal:has([data-view=astra]) #body{container-type:inline-size;width:min(100%,calc((100dvh - var(--height)) * .76));margin:auto;padding:1.6cqw}

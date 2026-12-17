@@ -102,3 +102,19 @@ body:not(.portrait) .hasFX #camera.isMoment span{height:clamp(32px,calc(4 * var(
 .fxMarker.pad.practice{aspect-ratio:.72;border-radius:25%}
 .fxMarker.pad.practice i{inset:10%}
 #momentCase .instrumentFX{container-type:inline-size}
+
+#fxAudit.singleView :is(.fxBar,.fxHead,.fxLegend,.fxMeta,#fxPanel,#fxNote,#fxCounter,#fxSyncState,details){display:none!important}
+#fxAudit.singleView #fxCrop{aspect-ratio:auto;cursor:default;pointer-events:none}
+#fxLights{margin-top:8px;font-size:12px;color:var(--mint);font-weight:600}
+.fxMarker.hover i{display:none}
+.fxMarker.area.lamp{border-radius:15%;border-color:#6bffeb;box-shadow:0 0 .7cqw #5dffdf;background:#4dffce66}
+.fxMarker.area.lamp[data-light=dim]{background:#101522de;border: .35cqw dashed #9daeb8;box-shadow:none}
+#rmx .fxMarker.area.lamp{width:max(7cqw,var(--cw))!important}
+#rmx .fxMarker.area.lamp[data-light=dim]{border-width:.9cqw}
+.fxMarker.button.practice{border-color:#cfb2ff;box-shadow:0 0 1cqw #8744ec;background:#7044b035}
+.fxMarker.button.practice i{border-color:#cfb2ff}
+.fxMarker.button.practice.down i{background:#af7bfce0;box-shadow:0 0 1cqw #b780f9}
+#fxLamps{display:block;width:100%;border-radius:4px;margin:6px 0}
+#fxWide span{font:11px var(--mono);color:var(--muted)}
+#fxMoves button.practiceKey{color:#cfb2ff}
+#fxMoves button.practiceKey.now{color:#230937;background:#ceb0ff;border-color:#eddfff}
