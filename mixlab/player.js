@@ -95,7 +95,6 @@ function route(p,set=true){
  if(set&&loaded)leaf.contentWindow.pickPlan(plan);
  if(listLoaded)map.contentWindow.setRouting?.(plan);
  ui('topFour').setAttribute('aria-pressed',String(plan===0));ui('topTwo').setAttribute('aria-pressed',String(plan===2));
- ui('four').setAttribute('aria-pressed',String(plan===0));ui('two').setAttribute('aria-pressed',String(plan===2))
 }
 function tab(list){
  app.classList.toggle('listing',list);
@@ -160,7 +159,8 @@ function arminView(doc){
  .phoneLayout #chart{--names:166px}
  .phoneLayout #lanes{--row:65px}
  .phoneLayout .crowded #lanes{--row:clamp(36px,calc(147px / var(--trackCount)),49px)}
- .phoneLayout #webViews{margin-bottom:6px}
+ .phoneLayout #webViews{position:sticky;top:0;z-index:4;background:#0c1119;margin-bottom:6px}
+ .mobileDeck #spectrum .rackBar button:not(.route),.mobileDeck #routing{display:none}
  .phoneLayout #gear .unitHead{padding:4px 3px}
  .phoneLayout #gear .rackMount{margin-top:8px}
  `
@@ -182,7 +182,7 @@ function arminView(doc){
  get('transport').after(strip)
  const tabs=doc.createElement('nav')
  tabs.id='webViews';tabs.setAttribute('aria-label','Mix views')
- get('chart').after(tabs)
+ get('mixPane').after(tabs)
  tabs.after(get('sourceFiles'))
  main.dataset.view='mix'
  for(const label of ['Mix','Decks & EQ','Sources','Transitions']){
@@ -203,6 +203,9 @@ function size(){
  const width=pane.clientWidth;
  if(!width)return
  const fit=mobile&&!zoom
+ const zoomed=mobile&&zoom
+ if(!zoomed && pane.classList.contains('zoomed'))pane.scrollTo(0,0)
+ pane.classList.toggle('zoomed',zoomed)
  const needed=Math.max(width,mobile?(zoom?715:730):662)
  if(loaded){
   const doc=leaf.contentDocument
@@ -210,6 +213,8 @@ function size(){
    const css=doc.createElement('style')
    css.id='phoneLayout'
    css.textContent=`
+   html.phoneLayout{overflow-x:hidden;overscroll-behavior-x:none}
+   html.panLayout,html.panLayout body{overscroll-behavior-x:auto}
    .phoneLayout .mainHead .tools,.phoneLayout .mainHead .overview,.phoneLayout #frameCard,.phoneLayout .rigLine,.phoneLayout #notice,.phoneLayout .mainHead .headline{display:none!important}
    .phoneLayout .signals{grid-template-columns:1.2fr 1fr!important}
    .phoneLayout .signals .eqMonitor canvas{max-height:98px}
@@ -222,15 +227,16 @@ function size(){
    doc.head.append(css)
   }
   doc.documentElement.classList.toggle('phoneLayout',fit)
+  doc.documentElement.classList.toggle('panLayout',zoomed)
+  if(A)doc.documentElement.classList.toggle('mobileDeck',getComputedStyle(ui('topRoute')).display==='none')
  }
- const factor=zoom&&mobile?1:width/needed;
+ const factor=zoomed?1:width/needed;
  leaf.style.cssText='width:'+needed+'px;height:'+Math.ceil(pane.clientHeight/factor)+'px;transform-origin:0 0;transform:scale('+factor+')';
- pane.scrollLeft=0
+ if(!zoomed)pane.scrollLeft=0
 }
 ui('size').onclick=()=>{zoom=!zoom;ui('size').textContent=zoom?'Fit':'Zoom +';ui('size').setAttribute('aria-pressed',String(zoom));size()};
 ui('mixTab').onclick=()=>tab(false);ui('tracksTab').onclick=()=>tab(true);
-ui('four').onclick=()=>route(0);ui('two').onclick=()=>route(2);
-ui('toggleRoute').hidden=!A;ui('topRoute').hidden=!A;ui('topFour').onclick=()=>route(0);ui('topTwo').onclick=()=>route(2);
+ui('topRoute').hidden=!A;ui('topFour').onclick=()=>route(0);ui('topTwo').onclick=()=>route(2);
 ui('minus').onclick=()=>setTime(t-5);ui('plus').onclick=()=>setTime(t+5);
 ui('length').textContent=fmt(Math.floor(config.duration));ui('seek').max=end;
 ui('seek').oninput=e=>setTime(+e.target.value);
@@ -242,7 +248,7 @@ async function shareMoment(){
  try{await navigator.clipboard.writeText(String(u));say('Link copied at '+fmt(t))}catch{window.prompt('Copy link',u.href)}
 }
 ui('copy').onclick=shareMoment
-ui('listen').textContent=A?'At 54:43, follow the return of Sleepless Nights. Compare Split tracks with P3 + P4 to see how three parts might fit in one edit.':'At 52:46, the kick from Anti Up’s I Cannot comes in. The short vocal from In This Bih’ keeps coming back. Watch the upper waveform.';
+ui('listen').textContent=A?'At 54:43, listen for Sleepless Nights coming back over Amsterdam. Follow the layers on the waveform.':'At 52:46, the kick from Anti Up’s I Cannot comes in. The short vocal from In This Bih’ keeps coming back. Watch the upper waveform.';
 ui('about').onclick=()=>ui('notes').showModal();ui('dismiss').onclick=()=>ui('notes').close();
 const instagram=/Instagram/i.test(navigator.userAgent)
 const embedded=instagram||/FBAN|FBAV|; wv\)/i.test(navigator.userAgent)
@@ -289,7 +295,7 @@ if(q.get('check')==='1'){
    ui('result').textContent=[os+' '+browser,player,sound,clock,'Deck '+(deck||'–'),progress,lastError].filter(Boolean).join(' · ')
  },500)
  ui('copyResult').onclick=async()=>{
-   const report='MixLab v9 · '+config.artist+' · Cue '+fmt(start)+' · '+ui('result').textContent
+   const report='MixLab v10 · '+config.artist+' · Cue '+fmt(start)+' · '+ui('result').textContent
    try{await navigator.clipboard.writeText(report);say('Playback report copied')}catch{window.prompt('Copy playback report',report)}
  }
 }

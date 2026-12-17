@@ -7,26 +7,30 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;backgr
 button,a{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--tone);outline-offset:2px}
 [hidden]{display:none!important}
-header,.brand,.actions,.panelNav,.picker,.home .sets a>div,.key,#slider,#toggleRoute{display:flex;align-items:center}
+header,.brand,.actions,.panelNav,.picker,.key,#slider{display:flex;align-items:center}
 .mark{display:inline-flex;align-items:center;gap:3px;height:25px;color:var(--tone);margin-right:10px}
 .mark i{display:block;width:3px;height:35%;background:currentColor}
 .mark i:nth-child(2){height:70%}.mark i:nth-child(3){height:100%}.mark i:nth-child(4){height:54%}
-small,.by,.key,.home footer,.open span{font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.home main{width:min(1100px,88vw);margin:auto;padding:6vh 0 4vh}
+small,.by,.key{font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.home main{width:min(1100px,90vw);margin:auto;padding:clamp(22px,4vh,52px) 0 28px}
 .home header small{color:var(--dim);margin-left:auto}
-.home h1{font-size:clamp(76px,11vw,140px);letter-spacing:-.085em;line-height:.95;margin:10vh 0 16px -0.05em}
-.home .deck{font-size:clamp(17px,2vw,22px);color:#bec6cc;letter-spacing:-.03em}
-.sets{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6vh}
-.sets a{padding:24px 28px 26px;border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 8%,#101316),#101418 78%);border-radius:14px;transition:border-color .15s,transform .2s}
-.sets a:hover{border-color:var(--tone);transform:translateY(-2px)}
-.sets a>div,.key{justify-content:space-between;color:var(--tone)}
-.arrow{font-size:25px;line-height:1}
-.home h2{font-size:clamp(29px,4.15vw,53px);line-height:1.12;letter-spacing:-.065em;margin:12px 0 22px}
-.home svg{width:100%;height:78px;fill:var(--tone);display:block}
-.home h3{font-size:17px;letter-spacing:-.025em;font-weight:500;margin:21px 0 16px}
-.open{border-top:1px solid #ffffff21;padding-top:17px;font-size:16px;font-weight:600;letter-spacing:-.02em}
-.open span{color:var(--dim)}
-.home footer{margin-top:28px;max-width:850px;color:var(--dim);text-transform:none;letter-spacing:0;font-weight:400;font-family:inherit;font-size:14px}
+.home h1{font-size:clamp(76px,9vw,116px);letter-spacing:-.065em;line-height:.98;margin:clamp(26px,5vh,58px) 0 12px -.05em}
+.home .deck{font-size:clamp(17px,1.7vw,21px);color:#bec6cc;letter-spacing:-.025em}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:clamp(26px,4.5vh,52px)}
+.sets a{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 7%,#101316),#101418 78%);transition:border-color .15s}
+.sets a:hover{border-color:var(--tone)}
+.sets img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.details{padding:clamp(16px,2vw,24px)}
+.details>*{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.details small,.details h2 span,.cue{color:var(--tone)}
+.details small span{color:var(--dim)}
+.details h2{font-size:clamp(26px,3.4vw,44px);line-height:1.12;letter-spacing:-.045em;margin:8px 0 10px}
+.details h2 span{font-size:.72em;line-height:1}
+.details p{font-size:clamp(14px,1.4vw,17px);color:#c3cbd1;letter-spacing:-.02em}
+.cue{display:flex;align-items:center;gap:7px;font:600 14px/1.4 var(--mono);letter-spacing:0;white-space:nowrap}
+.cue::before{content:"";border-left:8px solid;border-block:5px solid transparent}
+.home footer{margin-top:24px;color:var(--dim);text-transform:none;letter-spacing:0;font:400 14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.key{justify-content:space-between;color:var(--tone)}
 .player{--top:60px;--left:41.7%;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .appbar{height:var(--top);gap:30px;padding:0 20px;border-bottom:1px solid var(--line);flex-shrink:0}
 .brand{font-size:24px;font-weight:760;letter-spacing:-.065em;line-height:1}
@@ -68,9 +72,22 @@ dialog small,dialog a{color:var(--tone)}
 dialog h2{margin-top:7px}
 dialog p{margin:12px 0;color:#c4cdd4}
 #dismiss{float:right}#tryVideo{margin:10px 16px 0 0}
-@media(max-width:810px){
- .sets{grid-template-columns:1fr;margin-top:26px;gap:14px}.home main{padding:25px 0;width:90vw}.home h1{margin-top:36px}.home .deck{font-size:17px;max-width:92%}
- .sets a{padding:16px 19px}.home h2{font-size:clamp(31px,8.6vw,45px);margin:6px 0 12px}.home svg{height:49px}.home h3{margin:10px 0 12px;font-size:16px}.open{padding-top:12px;font-size:15px}.home header small,.home small,.by{font-size:10px}
+@media(max-width:760px){
+ .home main{padding:20px 0 24px;width:min(92vw,510px)}
+ .home h1{font-size:clamp(50px,14vw,72px);margin:20px 0 6px -.05em}
+ .home .deck{font-size:clamp(14px,3.95vw,17px)}
+ .sets{grid-template-columns:1fr;margin-top:18px;gap:16px}
+ .details{padding:13px 16px 15px}
+ .home small,.by{font-size:10px}
+ .details h2{font-size:clamp(25px,7.2vw,36px);margin:4px 0}
+ .details p{font-size:clamp(13px,3.6vw,16px)}
+ .cue{font-size:12px}
+ .home footer{font-size:13px;margin-top:18px}
+}
+@media(max-width:365px),(min-width:761px) and (max-width:819px){
+ .details{padding-inline:12px}
+ .cue{font:600 11px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+ .cue::before{display:none}
 }
 @media(max-width:980px) and (orientation:portrait),(max-width:760px){
  .player{--top:49px}
@@ -85,13 +102,15 @@ dialog p{margin:12px 0;color:#c4cdd4}
  #slider{gap:10px}#slider span,output{font-size:12px}
  .panelNav{display:flex;gap:16px;padding:0 13px;background:#13181d;min-height:42px;border-bottom:1px solid var(--line)}
  .panelNav button{min-height:40px;font-weight:650;font-size:13px;color:#a2acb4}
- #toggleRoute{gap:12px;margin-left:auto}
  #size{margin-left:auto}
  .panelNav button[aria-pressed=true]{color:var(--tone)}
  #tracks{grid-area:desk}#live{border:0}
  #app:not(.listing) #tracks,#app.listing #live{visibility:hidden;pointer-events:none}
- #app.listing #toggleRoute,#app.listing #size{display:none}
- #live{overflow:auto;overscroll-behavior:contain}
+ #app.listing #size{display:none}
+ /* A transformed iframe still contributes its original size to scrollable overflow.
+    Its own document handles vertical scrolling. Only a zoomed view can pan. */
+ #live{overflow:clip;overscroll-behavior:none}
+ #live.zoomed{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
 }
 @media(max-width:366px){
  .appbar{padding:0 8px;gap:10px}.brand{font-size:18px}.brand .mark{display:none}.picker a,#about{font-size:11px}
@@ -101,9 +120,7 @@ dialog p{margin:12px 0;color:#c4cdd4}
  .player{--top:40px}.appbar{padding:0 13px}.brand{font-size:19px}#stage{display:none}#stage.video{display:block;min-height:200px}
  .controls{padding:6px}.actions{gap:3px}.actions>*:not(#original),#original{font-size:12px;padding:9px 6px}
 }
-.home h1{letter-spacing:-.065em}
-.home h2,#visual h1,.brand{letter-spacing:-.044em}
-.home footer{font:400 14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#visual h1,.brand{letter-spacing:-.044em}
 #visual h1{word-spacing:.035em}
 @media(min-width:981px){#visual h1{font-size:min(4.12vw,7.7vh)}}
 @media(max-width:980px){#visual h1{font-size:min(9.95vw,5.8vh)}}
@@ -125,7 +142,7 @@ dialog p{margin:12px 0;color:#c4cdd4}
 #copy{margin-left:auto}
 #media{position:absolute;inset:0;background:#000;width:100%;height:100%;object-fit:contain;cursor:pointer}
 #local{margin:10px 10px 10px 0}
-@media(max-width:980px) and (orientation:portrait),(max-width:760px){
+@media(max-width:980px) and (orientation:portrait),(max-width:760px),(max-width:980px) and (pointer:coarse){
  #topRoute{display:none}.armin #about{margin-left:auto}
 }
 @media(max-width:440px){.actions>*:not(#original){padding:10px 9px;font-size:12px}.controls{padding-inline:10px}.actions{gap:5px}}
