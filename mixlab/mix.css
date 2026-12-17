@@ -194,3 +194,11 @@ dialog p{margin:12px 0;color:#c4cdd4}
 #slowWatch{font-weight:650;color:var(--tone);padding:7px 0}
 #helpLine:has(#slowWatch:not([hidden])){flex-wrap:wrap}
 #helpLine:has(#slowWatch:not([hidden])) #helpText{min-width:130px}
+
+.home .studies{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin:24px 0 0;border-block:1px solid var(--line);padding:18px 0;font-size:15px}
+.home .studies strong{margin-right:auto}
+.home .studies strong span{font-weight:400;color:var(--dim)}
+.home .studies a{color:#87e1d1}
+.home .studies a:hover{text-decoration:underline}
+.home .studies time{color:#ceeced;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.home .studies{display:grid;gap:15px;font-size:14px}}

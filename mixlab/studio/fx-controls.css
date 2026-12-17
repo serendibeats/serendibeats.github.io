@@ -1,0 +1,64 @@
+.face.rmx.instrumentFX{background-size:100% 100%;background-position:center;background-repeat:no-repeat;position:relative;container-type:inline-size;overflow:visible}
+#rmx.modelFX strong{color:var(--peach)}
+#rmx.modelFX{outline:1px solid #cf9352;outline-offset:-1px}
+.fxMarker{display:block;position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;border:.45cqw dashed #ffbd70;box-shadow:0 0 0 .24cqw #12171b,0 0 1.9cqw #ff8e16b5;background:#ed8c2833}
+.fxMarker.area{border:.4cqw solid var(--mint);box-shadow:0 0 1.4cqw #00f5d5;opacity:.93;background:none}
+.fxMarker.knob.moving{background:conic-gradient(from var(--arc-start),#ffd395 0deg var(--arc),#261909bb var(--arc));border-style:solid}
+.fxMarker.knob.moving:before{content:'';position:absolute;inset:9%;background:linear-gradient(145deg,#353231,#090909 70%);box-shadow:inset 0 0 0 .28cqw #715033,0 0 .55cqw #000;border-radius:100%}
+.fxMarker.knob.moving i{position:absolute;top:10%;height:41%;width:8%;left:46%;background:#ffc066;transform-origin:50% 100%;transform:rotate(var(--turn));box-shadow:0 0 .7cqw #ffaf37;border-radius:.25cqw}
+.fxMarker.lever,.fxMarker.pad{aspect-ratio:1.2;border-radius:18%}
+.fxMarker.pad{aspect-ratio:3.6}
+.fxMarker.lever i,.fxMarker.button i,.fxMarker.pad i{position:absolute;inset:10%;border-radius:inherit;border:.25cqw solid #ffc276;transform:translateY(calc(var(--stroke)*20%)) scale(calc(1 - var(--stroke)*.12));background:#40261377}
+.fxMarker.lever i{bottom:48%;transform:translateY(calc(var(--stroke)*96%))}
+.fxMarker.pad i{inset:10% 26%;border-radius:50%}
+.fxMarker.down i{background:#ffb453db;box-shadow:0 0 1cqw #ffaf3c,inset 0 .65cqw .75cqw #8f410e;border-color:#ffdc9d}
+#rmx .fxMarker{border-width:1.6cqw;box-shadow:0 0 3cqw #ff971e;border-style:solid}
+#rmx .fxMarker.area{box-shadow:none;border-width:1.1cqw}
+#rmx .fxMarker:not(.area){width:max(14cqw,var(--cw))!important}
+#rmx .fxMarker.knob.moving i{width:1.85cqw;left:calc(50% - .925cqw)}
+#fxAudit{font-size:13px;line-height:1.42}
+#fxAudit p{margin:5px 0 8px}
+#fxAudit #fxPanel{margin:0 auto;width:min(100%,60vh,560px)}
+#fxAudit .fxHead{font-size:12px;color:#b0bac6;margin:8px 0 12px}
+#fxShow[aria-pressed=true]{border-color:#654a34;color:var(--peach);background:#281e17}
+#fxAudit .fxLegend{margin:10px 0 7px;min-height:28px;font-size:12px}
+#fxKind,#fxWhy{color:var(--peach)}
+#fxMoves{flex-wrap:wrap;gap:4px}
+#fxMoves button{font:600 11px var(--mono);color:#e6b58a}
+#fxMoves button.now{color:#231709;background:#ffbf78;border-color:#ffdba1}
+#fxAudit .fxBar{border-top:1px solid var(--edge);padding-top:7px;gap:6px}
+#fxRange{appearance:none;padding:0;min-height:22px;margin:0 4px;border:0;background:transparent;cursor:ew-resize}
+#fxRange::-webkit-slider-runnable-track{background:linear-gradient(to right,#3a4652 0 var(--in),#52b4ab var(--in) var(--out),#3a4652 var(--out));border-radius:4px;height:6px}
+#fxRange::-webkit-slider-thumb{appearance:none;width:12px;height:16px;border:1px solid #16191b;background:white;margin-top:-5px;border-radius:4px}
+#fxAudit .fxPos{font:600 11px var(--mono);color:var(--muted);margin:4px 0 10px;gap:9px}
+#fxAudit #fxTime{color:white;font-size:13px}
+#fxSyncState{color:var(--mint)}
+#fxPlay{color:#0c2321;background:var(--mint);border:0}
+.fxColumns{display:grid;grid-template-columns:1.06fr 1fr;gap:14px;align-items:start}
+#fxCrop{display:block;overflow:hidden;aspect-ratio:840/480;width:100%;border:0;padding:0;cursor:zoom-in;border-radius:4px;background:#090d13;box-shadow:0 0 0 1px var(--edge)}
+#fxCrop img{display:block;max-width:100%;width:100%;height:auto}
+.fxMeta{margin-top:6px;color:var(--muted);font:10px var(--mono)}
+#fxObserved{font:650 11px var(--mono);color:var(--mint)}
+#fxAudit #fxNote,#fxAudit details{font-size:11px;color:var(--muted);border-top:1px solid var(--edge);padding-top:8px;margin-top:8px}
+#fxAudit summary{cursor:pointer;font-weight:600}
+#fxAudit #fxConfidence{display:block;margin-top:6px}
+#fxAudit.nativeFX .fxColumns{display:block}
+#fxAudit.nativeFX #fxCrop{aspect-ratio:auto;max-height:48vh;overflow:auto;cursor:zoom-out}
+#fxAudit.nativeFX #fxCrop img{width:840px;max-width:none}
+.portrait #fxAudit #fxPanel{width:min(100%,calc(62 * var(--u,1vw)))}
+.portrait #fxAudit .fxColumns{grid-template-columns:1fr}
+.portrait #fxAudit .fxColumns>div:first-child{max-width:calc(75 * var(--u,1vw));width:100%;margin:auto}
+.portrait #fxAudit.nativeFX .fxColumns>div:first-child{max-width:none}
+.portrait #fxAudit .fxLegend{flex-wrap:wrap}
+.portrait #fxAudit #fxMoves{flex:1 0 auto;max-width:100%}
+@media(max-height:800px),(max-width:1150px){
+ #body:has(#fxAudit){padding:10px}
+ #fxAudit{font-size:12px}
+ #fxAudit .fxPos{font-size:10px;gap:5px}
+ #fxAudit #fxTime{font-size:11px}
+ #fxAudit button,#fxAudit #fxMoves button{font-size:10px;padding:4px}
+ #fxAudit .fxHead{font-size:11px;margin:5px 0 7px}
+ #fxAudit .fxLegend{margin:4px 0 3px;font-size:11px}
+ #fxAudit .fxBar{padding-top:4px}
+ #fxAudit .fxPos{margin:2px 0 6px}
+}

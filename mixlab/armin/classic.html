@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0d10"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:,"><title>Armin van Buuren · Ultra Europe · 2026 — MixLab</title>
+<meta name="description" content="Explore the MixLab reconstruction of Armin van Buuren at Ultra Europe · 2026. Scrub the set, follow the tracks and inspect the decks.">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="../mix.css?v=10">
+</head>
+<body class="player armin">
+<header class="appbar">
+<a href="../" class="brand" title="Both sets"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>MixLab</a>
+<nav class="picker" aria-label="Sets"><a href="../chris/">Chris Lake</a><a href="../armin/">Armin van Buuren</a></nav>
+<div id="topRoute" hidden><button id="topFour">4 decks</button><button id="topTwo">2 decks</button></div><button id="about" aria-label="About this reconstruction">About</button>
+</header>
+<main id="app">
+<section class="preview" aria-label="Playback">
+<div id="stage">
+<div id="visual"><small>Ultra Europe · 2026</small><h1>Armin van Buuren</h1>
+<canvas id="signal" height="190" width="1260" aria-hidden="true"></canvas>
+<div class="key"><span>Fan reconstruction</span><a id="original" title="Open the official recording at this time" href="https://www.youtube.com/watch?v=Vh8y7ro0mrQ&amp;t=3280s" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+</div>
+<div id="ytBox" hidden><div id="yt"></div></div><video id="media" playsinline preload="metadata" hidden></video>
+</div>
+<div class="controls">
+<div id="slider"><output id="counter"></output><input type="range" id="seek" min="0" step="0.1" aria-label="Set position"><span id="length"></span></div>
+<div class="actions">
+<button id="play" title="Play or pause (space)">Play set</button><span id="status"></span>
+<button id="reset" title="Return to the Reel" aria-label="Return to the Reel">↺ Reel</button>
+<button id="minus" aria-label="Back five seconds">−5s</button><button id="plus" aria-label="Forward five seconds">+5s</button>
+<button id="copy" title="Copy link to this moment">Share</button>
+</div>
+<div id="seekStatus" role="status"></div>
+<div id="helpLine" hidden><span id="helpText" role="status"></span><a id="slowWatch" target="_blank" rel="noopener" hidden>Open YouTube ↗</a><button id="copyHere" hidden>Copy link</button></div>
+<div id="checkLine" hidden><span id="result"></span><button id="copyResult">Copy result</button></div>
+</div>
+</section>
+<div class="panelNav"><button id="mixTab" aria-pressed="true">Mix</button><button id="tracksTab" aria-pressed="false">Tracks</button><button id="size" aria-pressed="false">Zoom +</button></div>
+<section id="tracks" class="pane" data-load="Loading tracklist…"><iframe title="Tracklist and transitions" id="map"></iframe></section>
+<section id="live" class="pane" data-load="Loading the mix…"><iframe title="MixLab timeline and interactive equipment" id="desk"></iframe></section>
+</main>
+<dialog id="notes"><button id="dismiss">Close</button><small>Serendibeats</small><h2>About MixLab</h2>
+<p>I’m rebuilding transitions from live sets to hear how the records fit together.</p>
+<p id="listen"></p>
+<p>These are my estimates of the deck assignments, edits and fader moves. Only the DJ can confirm what happened in the booth.</p>
+<p>Press the red play button to start the set with sound. The waveforms and decks follow the video. If the YouTube player is unavailable, open the full show on YouTube. A recording you open here stays on your device.</p>
+<p>Pick a track to jump to it. Tap a deck or the mixer to see it up close. Share copies a link to the current position.</p>
+<input id="pickFile" type="file" accept="video/*,audio/*" hidden><button id="local">Open a recording</button><button id="backToSet">Reload YouTube</button><button id="options">Other players</button><button id="sync" hidden>Connect a desktop tab</button><a id="watch" target="_blank" rel="noopener">Watch on YouTube ↗</a><a href="../">Other sets</a></dialog>
+<dialog id="pair">
+<button id="cancel">Close</button><small>Armin van Buuren</small>
+<h2>Listen on YouTube</h2>
+<p id="reason" role="alert"></p>
+<p><a id="openTab" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
+<div id="instructions">
+<p>Play the set at normal speed. For a larger picture, press T on YouTube. Return here, select the YouTube tab and turn on <strong>Share tab audio</strong>.</p>
+<button id="connect">Choose YouTube tab</button>
+<p>MixLab previews the selected tab and matches its sound to the decks on this device. Nothing is recorded or uploaded. Share only the performance tab.</p>
+<p>Use YouTube to pause or jump. Matching takes a few seconds and may take longer during loops. Keep this page open.</p>
+</div>
+<p id="noTab" hidden>You can open a full recording on this device.</p>
+<div class="alt"><button id="fileAlt">Open a recording</button><button id="silent">Visuals only</button></div>
+</dialog>
+<script>const config={"name": "armin", "artist": "Armin van Buuren", "place": "Ultra Europe \u00b7 2026", "start": 3280, "id": "Vh8y7ro0mrQ", "duration": 4659};</script><script src="shape.js"></script><script src="../player.js?v=10"></script><script src="../tab.js?v=5"></script>
+</body></html>
