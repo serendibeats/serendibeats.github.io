@@ -192,8 +192,7 @@ function draw(){
  label($('connect'),({playing:'● Synced',paused:'Paused',waiting:'Ready',loading:'Loading',error:'Video error',blocked:'Press ▶',offline:'Offline',cued:'Cued',seeking:'Seeking',ended:'Ended',rebuild:'Local mix',timeline:'Timeline'})[mode]||mode)
  $('connect').classList.toggle('synced',playing)
  label($('play'),playing?'Pause':meta.video?'Play':'Run')
- label($('loop'),loop?'Clear loop':'Loop range')
- $('loop').classList.toggle('active',!!loop)
+ $('clearLoop').hidden=!loop
  syncList(z)
  if(reviewing)return
  raisedFX.update()
@@ -297,6 +296,17 @@ window.reviewClosed=()=>{
 function more(){
  const items=(meta.reviews||[]).map(([key,name])=>'<button data-review="'+esc(key)+'">'+esc(name)+'</button>').join('')
  modal(meta.artist+' · '+meta.event,items+'<h2>Mix view</h2><button data-tab="1">Decks &amp; EQ</button><button data-tab="2">Hands</button><button data-tab="3">Sources</button><button data-tab="4">Structure</button><button data-tab="5">Events</button><button data-tab="0">Mix</button><p><button id="help">Guide</button> <button id="run">Silent clock</button> '+(meta.video?'<button id="external">YouTube ↗</button>':'')+'</p>')
+ const extra=document.createElement('p')
+ extra.innerHTML='<button id="lead">Lead-in</button> <button id="loop">'+(loop?'Clear loop':'Loop range')+'</button>'+
+  (Number.isFinite(meta.reel)?' <button id="reel">Reel · '+time(meta.reel)+'</button>':'')
+ $('body').append(extra)
+ $('lead').onclick=()=>{$('modal').close();loop=null;seek(current().from-5,null,I)}
+ $('loop').onclick=()=>{
+  $('modal').close()
+  if(loop){loop=null;draw();return}
+  const p=current();loop=[p.from,p.to];seek(p.from,null,p.id)
+ }
+ if($('reel'))$('reel').onclick=()=>{$('modal').close();loop=null;tabulate(0);seek(meta.reel)}
  $('help').onclick=guide
  $('run').onclick=()=>{$('modal').close();run()}
  if($('external'))$('external').onclick=()=>send('youtube',T)
@@ -306,7 +316,7 @@ function guide(){
 }
 function bind(){
  $('show').onchange=e=>send('switchSet',e.target.value)
- $('tools').onclick=more;$('guide').onclick=guide
+ $('tools').onclick=more
  $('clock').onclick=jumpDialog;$('close').onclick=()=>$('modal').close()
  $('modal').onclose=()=>{lens=null}
  $('return').onclick=()=>send('closeReview',true)
@@ -316,15 +326,12 @@ function bind(){
   const on=document.body.classList.toggle('zoomed')
   label($('zoomView'),on?'Fit':'Zoom');$('workspace').scrollLeft=0;draw()
  }
- $('fromStart').onclick=$('home').onclick=()=>seek(0)
+ $('home').onclick=()=>{loop=null;seek(0)}
  $('prev').onclick=()=>choose(I-1);$('next').onclick=()=>choose(I+1)
  $('scene').onchange=e=>choose(+e.target.value)
  $('back').onclick=()=>seek(T-5);$('forward').onclick=()=>seek(T+5)
- $('play').onclick=play;$('lead').onclick=()=>seek(current().from-5,null,I)
- $('loop').onclick=()=>{
-  if(loop){loop=null;draw();return}
-  const p=current();loop=[p.from,p.to];seek(p.from,null,p.id)
- }
+ $('play').onclick=play
+ $('clearLoop').onclick=()=>{loop=null;draw()}
  $('whole').onclick=e=>seek(end*e.offsetX/e.currentTarget.clientWidth)
  $('whole').onmousemove=e=>e.currentTarget.title=time(end*e.offsetX/e.currentTarget.clientWidth,1)
  $('find').oninput=browser

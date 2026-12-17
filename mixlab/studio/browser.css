@@ -5,7 +5,6 @@ body.narrow{--u:min(1vw,.5625dvh);width:calc(var(--u)*100);margin-inline:auto}
 #busy b{font-size:36px;color:white;letter-spacing:-.055em}
 #busy a,dialog a{color:var(--mint)}
 #video iframe{border:0;display:block;width:100%;height:100%}
-#fxShortcut{color:var(--peach)}
 #camera span:empty{display:none}
 #signals.hasFX #camera small{display:-webkit-box;-webkit-line-clamp:4}
 #fxRecord,.fxColumns{display:block}
@@ -27,10 +26,8 @@ body.portrait #modal{max-height:calc(100dvh - var(--height) - 8px)}
 body.portrait #modal:has([data-view=astra]){height:calc(100dvh - var(--height));max-height:calc(100dvh - var(--height))}
 body.portrait #signals #camera small{-webkit-line-clamp:4}
 body.portrait #status button{font-size:calc(var(--u,1vw) * 2.35)}
-body.portrait #onYT{display:none}
 body.portrait #bar #show{height:100%;min-height:0}
 @media(max-width:1060px){
- body:not(.portrait) #onYT,body:not(.portrait) #guide,body:not(.portrait) #reel{display:none}
  body:not(.portrait) #bar{padding:7px}
  body:not(.portrait) #pick{gap:0}
  body:not(.portrait) #scene{max-width:22%}

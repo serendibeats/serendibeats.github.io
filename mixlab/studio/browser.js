@@ -8,6 +8,12 @@
  const version=new URL(document.currentScript.src).search
  const param=(key,fallback)=>query.has(key)&&Number.isFinite(+query.get(key))?+query.get(key):fallback
  const start=Math.max(0,Math.min(currentSet.duration-.1,param('t',currentSet.start)))
+ // Consume the play request only on a deliberate choice. A copied scene keeps its own cue.
+ let chosen=query.get('play')==='1'&&!query.has('t')&&!query.has('view')
+ if(query.has('play')){
+  const clean=new URL(location.href);clean.searchParams.delete('play')
+  history.replaceState(history.state,'',clean)
+ }
  const mobile=matchMedia('(max-width: 860px) and (orientation: portrait), (max-width: 720px)')
  let problem=''
  let compact=mobile.matches||query.get('layout')==='9x16'
@@ -35,6 +41,12 @@
  function error(message){
   problem=message;ready=false;playing=false;clearTimeout(waiting);clearTimeout(failTimer)
   if(loaded&&!manual){follow(-1,'error');alertUser(message)}
+ }
+ function startChoice(){
+  if(!chosen||!loaded||!ready||manual)return
+  chosen=false
+  pending={t:0,play:true}
+  flush()
  }
  function flush(){
   if(!ready||!pending)return
@@ -79,6 +91,7 @@
       if(pending?.t!==start||pending?.play!=null)flush()
       else pending=null
       clearInterval(ticking);ticking=setInterval(tick,50)
+      startChoice()
      },
      onStateChange(e){
       if(e.data===1){
@@ -128,8 +141,9 @@
  window.browserSend=(channel,arg)=>{
   if(channel==='switchSet'){
    const next=catalogWeb.find(s=>s.id===arg)
-   if(next&&next.id!==currentSet.id)navigate('../'+next.route+'/'+(compact&&!mobile.matches?'?layout=9x16':''))
+   if(next&&next.id!==currentSet.id)navigate('../'+next.route+'/?play=1'+(compact&&!mobile.matches?'&layout=9x16':''))
   }else if(channel==='seek'){
+   chosen=false
    pending={t:arg.time,play:arg.play}
    if(ready){blocked=false;flush()}
    else if(arg.play)alertUser(problem||'Waiting for YouTube at '+time(arg.time,1)+'.')
@@ -164,22 +178,16 @@
   document.body.classList.toggle('narrow',compact&&!mobile.matches)
   mountSet(JSON.stringify(m),data,catalogWeb,'../',scene)
   loaded=true
-  $('onYT').onclick=()=>external(ytURL(T))
-  $('guide').onclick=guide
   $('tools').onclick=options
-  $('reel').onclick=()=>{loop=null;$('modal').close();tabulate(0);seek(m.start)}
   $('show').value=m.id
-  const rmx=document.createElement('button')
-  rmx.id='fxShortcut';rmx.textContent='RMX'
-  rmx.onclick=()=>$('rmx').click()
-  $('review').before(rmx)
   $('portrait').hidden=mobile.matches
   mobile.onchange=()=>{compact=mobile.matches;$('portrait').hidden=compact;resize()}
   document.body.classList.remove('boot')
   $('busy').remove()
   resize()
   if(problem)error(problem)
-  else if(!ready&&blocked)alertUser('Tap play on the video.')
+  else if(blocked)alertUser('Tap play on the video.')
+  else startChoice()
   if(playing)tick()
  }
  window.addEventListener('pagehide',()=>{clearTimeout(waiting);clearInterval(ticking);if(ready)yt.pauseVideo()})

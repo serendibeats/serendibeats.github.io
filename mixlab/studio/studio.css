@@ -26,7 +26,7 @@ time,.mono,#connect,#summary,#clock,#brand,#toast{font-family:var(--mono);font-v
 #link,#portrait{color:var(--muted)}
 #strip,#zoomView{display:none}
 #modes{padding:8px 12px 4px}
-#modes button:not(#fromStart),#guide,#tools,#scene,#next,#prev,.segment button{background:none;border-color:transparent;color:var(--muted)}
+#modes button,#tools,#scene,#next,#prev,.segment button{background:none;border-color:transparent;color:var(--muted)}
 #modes button.active,#modes button:hover,#tabs button.active,#tabs button:hover{color:var(--mint)}
 #modes button{font-size:13px}
 #modes small{font-size:11px}
@@ -54,7 +54,7 @@ header{padding:10px var(--pad) 0;flex:none}
 #review button:first-child{color:var(--lilac);border-color:#493f60;background:#211e30}
 #review button:nth-child(2){color:var(--mint);border-color:#2b5a55;background:#142928}
 #review button:nth-child(3){color:var(--peach);border-color:#65482f;background:#291f1b}
-#guide:hover,#tools:hover,#prev:hover,#next:hover,#scene:hover,.segment button:hover{background:#1b232d}
+#tools:hover,#prev:hover,#next:hover,#scene:hover,.segment button:hover{background:#1b232d}
 canvas{display:block;width:100%;min-width:0}
 #overview{position:relative;background:#10161c;margin:8px 0 10px;height:17px;cursor:crosshair}
 #whole{height:100%}
@@ -131,12 +131,11 @@ dialog>.row{position:sticky;top:0;background:#141b24;padding:12px 16px;z-index:2
 #body img{max-width:100%}
 #lens{width:min(100%,49vh);margin:auto}
 #loading{padding:20px;flex:1}
-body.review #status>:is(#guide,#tools,#review,#zoomView),body.review :is(#workspace,#overview,#headline,#pick,#notice){display:none}
+body.review #status>:is(#tools,#review,#zoomView),body.review :is(#workspace,#overview,#headline,#pick,#notice){display:none}
 #return{background:#17302e;color:var(--mint)}
 @media (max-width:1310px){
  :root{--pad:10px}
  button,select,input{font-size:11px;padding-inline:5px}
- #guide{display:none}
  #clock{font-size:20px}
  #signals{gap:4px}
  #action button{padding:4px 6px}
@@ -148,7 +147,7 @@ body.review #status>:is(#guide,#tools,#review,#zoomView),body.review :is(#worksp
 @media(max-width:1110px){
  #status{gap:3px}
  #status #connect{max-width:62px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #review button:nth-child(n+3),#home,#brand{display:none}
+ #review button:nth-child(n+3),#brand{display:none}
  #scene{max-width:29%}
  #transport button{font-size:10px}
  .top time,.foot time{font-size:9px}
@@ -156,7 +155,7 @@ body.review #status>:is(#guide,#tools,#review,#zoomView),body.review :is(#worksp
 body.portrait{--side:calc(100 * var(--u,1vw));--height:calc(56.25 * var(--u,1vw));--pad:calc(1.9 * var(--u,1vw));display:flex;flex-direction:column}
 .portrait aside{flex:none;border:0}
 .portrait main{flex:1}
-.portrait #browse,.portrait #home,.portrait #guide,.portrait #review,.portrait #brand,.portrait #direct,.portrait #notes,.portrait .foot small,.portrait #spectrum{display:none}
+.portrait #browse,.portrait #review,.portrait #brand,.portrait #direct,.portrait #notes,.portrait .foot small,.portrait #spectrum{display:none}
 .portrait #strip,.portrait #zoomView{display:flex}
 .portrait #strip{gap:3px;padding:0 var(--pad);border-bottom:1px solid var(--edge);height:calc(8.7 * var(--u,1vw))}
 .portrait #strip button{flex:1;padding:1px 3px;border:none;background:none;text-align:left;border-radius:0;border-top:1px solid var(--cc);font-size:calc(2.35 * var(--u,1vw))}
@@ -175,7 +174,7 @@ body.portrait{--side:calc(100 * var(--u,1vw));--height:calc(56.25 * var(--u,1vw)
 .portrait #headline{margin-bottom:calc(.55 * var(--u,1vw))}
 .portrait #headline h1{font-size:calc(3.07 * var(--u,1vw));line-height:1.25;margin:0}
 .portrait #transport{gap:2px}
-.portrait #transport button{min-width:0;padding:calc(.55 * var(--u,1vw)) calc(.85 * var(--u,1vw));font-size:calc(2.25 * var(--u,1vw))}
+.portrait #transport button{min-width:0;padding:calc(.6 * var(--u,1vw)) calc(1.2 * var(--u,1vw));font-size:calc(2.45 * var(--u,1vw))}
 .portrait #pick{margin-bottom:calc(.6 * var(--u,1vw));gap:1px}
 .portrait #pick #scene{max-width:calc(42 * var(--u,1vw));min-width:0;font-size:calc(2.26 * var(--u,1vw));padding-left:0}
 .portrait #scale{padding-left:0;margin-left:0;gap:0;border:none}
