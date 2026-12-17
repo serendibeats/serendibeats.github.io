@@ -103,7 +103,7 @@ function analysis(meta,data){
    }
    check(Array.isArray(s.pulse?.live)&&s.pulse.live.every(([dt,k],j,p)=>finite(dt)&&finite(k)&&dt+r.from>=s.a-.001&&dt+r.from<=s.b&&(!j||dt>p[j-1][0])),'sound pulse')
    if(ref)check(byID.has(ref.key)&&finite(ref.pos)&&ref.pos>=0&&finite(ref.corr)&&finite(ref.speed)&&ref.speed>0&&ref.speed*(s.b-s.a)<=30&&ref.trace.length===s.live.trace.length&&vec(s.residual?.mid)&&vec(s.residual?.post)&&
-    (ref.local===true||/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(ref.url)),'sound comparison')
+    (ref.local===true||(ref.local==null&&ref.url==null)||/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(ref.url)),'sound comparison')
   }
   for(const c of cues){
    check(Object.hasOwn(panel.controls,c.id)&&['L','R'].includes(c.hand),'FX hand')

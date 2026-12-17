@@ -11,7 +11,7 @@ const time=(t,n=0)=>{
  return (s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s/60)%60)+':'+pad(Math.floor(s)%60)+(n?'.'+s.toFixed(n).split('.')[1]:'')
 }
 const parse=s=>/^\d+(:\d+){0,2}(\.\d+)?$/.test(s.trim())?s.trim().split(':').reduce((a,x)=>60*a+Number(x),0):NaN
-let M,D,meta,end,T,I,slotNames,assets,portrait=false,loop=null,draft=null,mode='waiting',tab=0,browse=0,onlyLocal=false
+let M,D,meta,end,T,I,slotNames,assets,portrait=false,loop=null,draft=null,mode='waiting',tab=0,browse=0
 let following=true,lastActive='',lastMove,lastCamera,lastStrip,notesID,compare=-1,lens=null,reviewing=false,feedbackTimer,delay=0
 const current=()=>M.scenes[I-1], title=k=>M.byID.get(k)?.title||'', clamp=t=>Math.max(0,Math.min(t,end-.01))
 const jump=(t,txt=time(t,1))=>'<button data-go="'+t+'">'+esc(txt)+'</button>'
@@ -47,7 +47,7 @@ function detail(){
  if(tab===1){
   inner.innerHTML='<h2>Deck order · estimated</h2><div id="strips"></div>'+cards('Load / PLAY',M.decks.map(j=>[j.load,j.tracks[0],j.tracks.map(title).join(' / '),'Ready '+time(j.ready,1)+' · PLAY '+j.play.map(r=>r.map(t=>time(t,2)).join('–')).join(', ')]))
  }else if(tab===2)inner.innerHTML=cards('On camera · '+M.camera.length,M.camera.map(c=>[c.time,null,c.target+' · '+c.seen,c.limit]))
- else if(tab===3)inner.innerHTML=cards('References · '+M.tracks.length,M.tracks.map(s=>[s.start,s.id,s.title+' · '+s.artist,(local(s.id)?'Local · ':'')+(s.version||'')+' · '+(s.clocks?.length||0)+' clock anchors']))
+ else if(tab===3)inner.innerHTML=cards('References · '+M.tracks.length,M.tracks.map(s=>[s.start,s.id,s.title+' · '+s.artist,s.version||'']))
  else if(tab===4)inner.innerHTML=cards('Structure',M.sections.map(([t,name])=>[t,null,name,'']))+cards('Transitions',M.scenes.map(s=>[s.from,s.tracks.at(-1),s.title,s.heard]))
  else if(tab===5)inner.innerHTML=cards('Events · rehearsal',M.events.map(e=>[e.from,e.key,e.device+' · '+e.label+'   '+title(e.key),e.note]))
  const rows=Array.from(inner.querySelectorAll('button'))
@@ -58,9 +58,8 @@ function browser(){
  const rows=browse===1?M.scenes.map(p=>({t:p.from,id:p.tracks.at(-1),head:p.tracks.map(title).join(' × '),sub:p.title,scene:p.id})):
   browse===2?M.camera.map(c=>({t:c.time,head:c.target,sub:c.seen,image:c.images?.[0]})):
   M.tracks.map(s=>({t:s.cue??s.start,id:s.id,head:s.title,sub:[s.artist,s.key,s.bpm?Number(s.bpm).toFixed(1)+' BPM':''].filter(Boolean).join(' · '),image:s.cover}))
- $('local').hidden=true
  const items=rows.map((r,i)=>{
-  if((browse===0&&onlyLocal&&!local(r.id))||![r.head,r.sub,time(r.t),pad(i+1)].join(' ').toLowerCase().includes(query))return ''
+  if(![r.head,r.sub,time(r.t),pad(i+1)].join(' ').toLowerCase().includes(query))return ''
   return '<button class="item" data-go="'+r.t+'" data-id="'+(r.id||0)+'" data-scene="'+(r.scene||0)+'" style="--cc:'+M.color(r.id)+'">'+
    (r.image?'<img loading="lazy" alt="" src="'+esc(browse===2?assets+r.image:r.image)+'">':'<span class="cover">'+pad(i+1)+'</span>')+
    '<span><strong>'+esc(r.head)+'</strong><small>'+esc(r.sub)+'</small></span><time>'+time(r.t)+'<b></b></time></button>'
@@ -79,7 +78,7 @@ function syncList(z){
   const k=+b.dataset.id,c=z.channels.find(c=>c.k===k)
   const on=browse===1?+b.dataset.scene===I:browse===2?+b.dataset.go===shot?.time:z.audible.some(s=>s.id===k)
   b.classList.toggle('current',on)
-  label(b.querySelector('b'),browse===2?'CAM':browse===1?'MIX '+pad(b.dataset.scene):[c?slotNames[c.i]:'',on?'ON AIR':c?.stage|| (local(k)?'Local':'')].filter(Boolean).join(' · '))
+  label(b.querySelector('b'),browse===2?'CAM':browse===1?'MIX '+pad(b.dataset.scene):[c?slotNames[c.i]:'',on?'ON AIR':c?.stage].filter(Boolean).join(' · '))
   if(on||(!focus&&c?.rolling))focus=b
  }
  if(following&&focus){
@@ -125,9 +124,12 @@ function moveCard(z){
  const active=z.actions[0],prev=M.events.findLast(e=>e.from<=T),e=active||prev,next=M.events.find(e=>e.from>T)
  if(e!==lastMove||next!==lastMoveNext||!!active!==wasLive){
   lastMove=e;lastMoveNext=next;wasLive=!!active
-  $('move').innerHTML=e?'<time style="--cc:'+M.color(e.key)+'">'+(active?'Now':'Previous')+' · '+time(e.from,2)+' '+esc(e.device)+'</time><strong>'+esc(e.label)+'</strong>'+esc(title(e.key)||e.note):'No preceding move'
-  $('move').onclick=()=>e&&seek(e.from-3)
-  label($('upcoming'),next?'Next '+time(next.from,2)+' '+next.label:'End of set')
+  const show=e||next
+  $('move').innerHTML=show?'<time style="--cc:'+M.color(show.key)+'">'+(active?'Now':e?'Previous':'Next')+' · '+time(show.from,2)+' '+esc(show.device)+'</time><strong>'+esc(show.label)+'</strong>'+esc(title(show.key)||show.note):''
+  $('action').hidden=!show
+  $('move').onclick=()=>show&&seek(show.from-(e?3:2))
+  $('upcoming').hidden=!e||!next
+  label($('upcoming'),next?'Next '+time(next.from,2)+' '+next.label:'')
   $('upcoming').onclick=()=>next&&seek(next.from-2)
  }
  const moment=M.momentAt(T)
@@ -185,11 +187,11 @@ function rig(z){
 let manual=false,silentTimer=0
 function draw(){
  if(!M)return
- label($('clock'),time(T,1));label($('now'),time(T,1))
+ label($('clock'),time(T,1))
  const z=M.state(T)
  label($('bpm'),z.bpm?z.bpm.toFixed(1)+' BPM':'— BPM')
  const playing=mode==='playing'||mode==='rebuild'||manual
- label($('connect'),({playing:'● Synced',paused:'Paused',waiting:'Ready',loading:'Loading',error:'Video error',blocked:'Press ▶',offline:'Offline',cued:'Cued',seeking:'Seeking',ended:'Ended',rebuild:'Local mix',timeline:'Timeline'})[mode]||mode)
+ label($('connect'),({playing:'● Synced',paused:'Paused',waiting:'Ready',loading:'Loading',error:'Video error',blocked:'Press ▶',offline:'Offline',cued:'Cued',seeking:'Seeking',ended:'Ended',rebuild:'Mix preview',timeline:'Timeline'})[mode]||mode)
  $('connect').classList.toggle('synced',playing)
  label($('play'),playing?'Pause':meta.video?'Play':'Run')
  $('clearLoop').hidden=!loop
@@ -294,12 +296,17 @@ window.reviewClosed=()=>{
  overview();draw()
 }
 function more(){
- const items=(meta.reviews||[]).map(([key,name])=>'<button data-review="'+esc(key)+'">'+esc(name)+'</button>').join('')
- modal(meta.artist+' · '+meta.event,items+'<h2>Mix view</h2><button data-tab="1">Decks &amp; EQ</button><button data-tab="2">Hands</button><button data-tab="3">Sources</button><button data-tab="4">Structure</button><button data-tab="5">Events</button><button data-tab="0">Mix</button><p><button id="help">Guide</button> <button id="run">Silent clock</button> '+(meta.video?'<button id="external">YouTube ↗</button>':'')+'</p>')
- const extra=document.createElement('p')
- extra.innerHTML='<button id="lead">Lead-in</button> <button id="loop">'+(loop?'Clear loop':'Loop range')+'</button>'+
-  (Number.isFinite(meta.reel)?' <button id="reel">Reel · '+time(meta.reel)+'</button>':'')
- $('body').append(extra)
+ const reviews=(meta.reviews||[]).map(([key,name])=>'<button data-review="'+esc(key)+'">'+esc(name)+'</button>').join('')
+ const tabs=all('#tabs button').map((b,i)=>'<button data-tab="'+i+'" class="'+(tab===i?'active':'')+'">'+esc(b.textContent)+'</button>').join('')
+ modal(meta.artist+' · '+meta.event,
+  '<div id="moreViews" class="options">'+tabs+'</div>'+
+  '<div class="options" id="moreMain"><button id="help">Guide</button>'+
+   (meta.video?'<button id="external">YouTube ↗</button>':'')+
+   (Number.isFinite(meta.reel)?'<button id="reel">Reel · '+time(meta.reel)+'</button>':'')+'</div>'+
+  (reviews?'<div class="options" id="moreReviews">'+reviews+'</div>':'')+
+  '<details id="moreTools"><summary>Playback tools</summary><div class="options" id="morePlayback">'+
+   '<button id="lead">Lead-in</button><button id="loop">'+(loop?'Clear loop':'Loop range')+'</button>'+
+   '<button id="run">Silent clock</button></div></details>')
  $('lead').onclick=()=>{$('modal').close();loop=null;seek(current().from-5,null,I)}
  $('loop').onclick=()=>{
   $('modal').close()
@@ -312,7 +319,7 @@ function more(){
  if($('external'))$('external').onclick=()=>send('youtube',T)
 }
 function guide(){
- modal('MixLab · Guide','<p>Select a performance above the track list. Click the clock to jump, or use ← / → for five seconds and Space to play. Drag a waveform to loop. Esc clears it.</p><p>Click a deck to inspect it. PLAY follows the transport. F is an estimated fader from 0 to 10. Layers follow the listening and alignment notes independently. A closed channel can keep running.</p><p><b>On camera</b> shows the nearest recorded view at the printed time. <b>Live set</b> shows measured audio. The source strips show reference matches, muted estimates or violet rehearsal audio. A blank strip has no usable alignment. The mixer, EQ and deck assignment show one possible performance.</p><p>Open More for the silent clock and additional playback options. Video is provided by YouTube. Camera notes describe sampled moments. Estimated gestures are not verified button presses. Share saves a link with this performance, transition, time, waveform scale and layout.</p>')
+ modal('MixLab · Guide','<p>Select a performance above the track list. Click the clock to jump, or use ← / → for five seconds and Space to play. Drag a waveform to loop. Esc clears it.</p><p>Click a deck to inspect it. PLAY follows the transport. F is an estimated fader from 0 to 10. Layers follow the listening and alignment notes independently. A closed channel can keep running.</p><p><b>On camera</b> shows the nearest recorded view at the printed time. <b>Live set</b> shows measured audio. The source strips show reference matches, muted estimates or violet rehearsal audio. A blank strip has no usable alignment. The mixer, EQ and deck assignment show one possible performance.</p><p>Find the silent clock under More → Playback tools. Share saves a link with this performance, transition, time, waveform scale and layout.</p>')
 }
 function bind(){
  $('show').onchange=e=>send('switchSet',e.target.value)
@@ -337,7 +344,6 @@ function bind(){
  $('find').oninput=browser
  $('find').onkeydown=e=>{if(e.key==='Enter'){const t=parse(e.target.value);if(t<end&&t>=0){$('find').value='';browser();seek(t)}}}
  $('following').onclick=()=>{following=!following;$('following').classList.toggle('active',following);lastActive='';draw()}
- $('local').onclick=()=>{onlyLocal=!onlyLocal;$('local').classList.toggle('active',onlyLocal);browser()}
  $('list').addEventListener('wheel',()=>{following=false;$('following').classList.remove('active')},{passive:true})
  const modes=['tracks','explore','shots']
  modes.forEach((id,i)=>$(id).onclick=()=>{
@@ -414,7 +420,6 @@ window.mountSet=(manifest,model,catalog,base,params)=>{
  $('show').value=meta.id
  $('review').innerHTML=(meta.reviews||[]).slice(0,3).map(([key,name])=>'<button data-review="'+esc(key)+'">'+esc(name)+'</button>').join('')
  for(const [id,text,count] of [['tracks','Tracks',M.tracks.filter(s=>!s.tag).length],['explore','Mixes',M.scenes.length],['shots','Camera',M.camera.length]])$(id).innerHTML=text+' <small>'+count+'</small>'
- $('local').textContent='Local '+M.tracks.filter(s=>local(s.id)).length
  $('scene').innerHTML=M.scenes.map(s=>'<option value="'+s.id+'">Mix '+pad(s.id)+' · '+esc(title(s.tracks.at(-1)))+'　·　'+time(s.from,1)+'</option>').join('')
  all('#scale button').forEach((b,i)=>b.classList.toggle('active',[24,32,64,80,180,0][i]===seconds))
  all('#spectrum button').forEach((b,i)=>b.classList.toggle('active',i===scheme))

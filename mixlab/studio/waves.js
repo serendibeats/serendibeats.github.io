@@ -166,7 +166,7 @@ function drawChart(z){
    g.fillStyle=cc;g.fillRect(7,y+top+20,(left-14)*(c?.f||0),2)
   }
   if(!slim&&lane>=54){
-   const note=c?.rolling&&!live?'Closed · CDJ running':p?(p[1]?'Aligned':'Estimated')+' · file':live?'Layer · set time':'Timing only'
+   const note=c?.rolling&&!live?'Closed · CDJ running':p?(p[1]?'Aligned':'Estimated'):live?'Layer · set time':'Timing only'
    text(note,y+lane-6,cc,10)
   }
  })

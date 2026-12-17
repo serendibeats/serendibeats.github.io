@@ -70,9 +70,14 @@ const fxSound=(()=>{
     else if(q.repeat)listen(q.repeat.pos,q.repeat.pos+q.b-q.a)
     return
    }
+   if(!f.local&&!f.url)return
    release();actions.unpin()
    seek(r.time,false)
-   if(!f.local)send('reference',{id:f.url.split('v=')[1],time:f.pos})
+   if(f.local){
+    refPlaying=true
+    send('compare',{key:f.key,pos:f.pos,length:(q.b-q.a)*f.speed})
+    status(f.key,'')
+   }else send('reference',{id:f.url.split('v=')[1],time:f.pos})
   }
  }
  function listen(a,b){
@@ -90,8 +95,8 @@ const fxSound=(()=>{
   if(!r?.sound||!$('fxReference'))return
   if(k===-1)refPlaying=false
   const q=r.sound
-  label($('fxReference'),refPlaying?'Stop reference':q.ref?q.ref.local?'Reference · '+((q.b-q.a)*q.ref.speed).toFixed(1)+'s':'Public source ↗':'Other phrase')
-  label($('fxStatus'),refPlaying?'Local file':msg||'')
+  label($('fxReference'),refPlaying?'Stop reference':q.ref?q.ref.local?'Reference · '+((q.b-q.a)*q.ref.speed).toFixed(1)+'s':'Reference ↗':'Other phrase')
+  label($('fxStatus'),refPlaying?'Playing reference':msg||'')
  }
  function restore(b){
   if(Number.isInteger(b)&&bands[b]){band=b;$('fxBand').value=b;plot()}
@@ -147,9 +152,9 @@ const fxSound=(()=>{
   label($('fxPractice').firstElementChild,q.practice?'Try · '+q.practice:'')
   label($('fxPractice').lastElementChild,q.practiceNote||'')
   label($('fxHitNote'),q.pulseNote||'')
-  label($('fxMatch'),f?(f.local?'Measurement only · ':'Public · ')+f.version+' · '+time(f.pos,2)+' · similarity '+f.corr.toFixed(2)+'. The trace follows set time. Private tracks stay offline.':'No continuous match. '+q.sourceLabel+'. '+(q.repeat?.corr>=.55?'A similar phrase is available within the performance.':'No reliable substitute.'))
+  label($('fxMatch'),f?f.version+' · '+time(f.pos,2)+' · similarity '+f.corr.toFixed(2)+(f.local||f.url?'. Playback runs at source speed. The trace follows set time.':'.'):'No continuous match. '+q.sourceLabel+'. '+(q.repeat?.corr>=.55?'A similar phrase is available within the performance.':'No reliable substitute.'))
   label($('fxBasis'),'Each line is relative to its own four-beat lead-in. Guides are 12 dB apart. Ends may clip on the plot. Numbers use full band power. Hits mark resemblance to a repeated drum sample, never a verified button press. A similar sound can come from another player, the room or the recording.')
-  $('fxReference').hidden=!!f?.local||(!f&&!(q.repeat?.corr>=.55))
+  $('fxReference').hidden=f?!f.local&&!f.url:!(q.repeat?.corr>=.55)
   status(-1,'')
   plot()
   $('storyFace').style.cssText=$('fxPanel').style.cssText

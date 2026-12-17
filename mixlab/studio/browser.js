@@ -167,9 +167,9 @@
  }
  function options(){
   more()
-  const b=$('body'),area=document.createElement('div')
-  area.innerHTML='<h2>Playback</h2><button id="optionsWeb">Other players</button> '+(currentSet.route==='armin'?'<button id="twoWeb">Compare 2 decks</button> ':'')+'<a href="../">Both sets</a><p>Open a recording, sync a desktop tab or run a playback check in the other player. The performance and sound here come from the official YouTube stream. Waveforms and hands are a fan study. Private recordings and camera crops stay offline.</p>'
-  b.append(area)
+  $('moreMain').insertAdjacentHTML('beforeend','<a href="../">Both sets</a>')
+  $('morePlayback').insertAdjacentHTML('beforeend','<button id="optionsWeb">Other players</button>'+
+   (currentSet.route==='armin'?'<button id="twoWeb">Compare 2 decks</button>':''))
   $('optionsWeb').onclick=()=>navigate(classic())
   if($('twoWeb'))$('twoWeb').onclick=()=>navigate(classic('&decks=2'))
  }
