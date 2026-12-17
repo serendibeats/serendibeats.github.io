@@ -567,7 +567,8 @@ button.wideLink{background:#243347;border-color:#477199;color:#baddff}
 .wideTest span{margin-right:auto}
 .wideTest button{min-height:24px;padding:3px 6px;font:11px var(--mono)}
 .wideOverlap{border-left:2px solid #8176b6;margin:5px 0;padding:4px 10px}
-</style></head>
+</style><link rel="stylesheet" href="../chris-gear.css?v=8">
+<script src="../chris-gear.js?v=8"></script></head>
 <body><main class="shell">
 <header class="mainHead">
 <div class="row statusLine">
@@ -1340,6 +1341,7 @@ function sample(t){
  return {channels,bpm,v:t,master,events,parts,returns,preRoll,openChannels,fx:null,on:false,freq:[false,false,false],depth:0}
 }
 function hardware(n){
+ if(n===5)return '<span class="face rmx"></span>';
  return n===4?`<span class="face djm"><canvas class="glass"></canvas></span>`:
  `<span class="face cdj"><span class="display"><strong></strong><canvas class="scope"></canvas><span class="readouts"><time></time><b></b></span><span class="stripMini"><canvas></canvas><i></i></span></span><span class="jog"></span><canvas class="glass"></canvas></span>`
 }
@@ -1348,6 +1350,7 @@ function rigHTML(simple=false){
  <div class="signals">
  <button class="eqMonitor" data-unit="4" aria-label="Enlarge the DJM and channels"><canvas id="monitor"></canvas></button>
  <div id="actionCard"><button id="action" title="Jump to 3 s before this move"></button><button id="upcoming" title="Jump to 2 s before the next move"></button></div>
+ <button class="fxDeck" data-unit="5" aria-label="Raised FX unit · RMX close-up"><span class="face rmx"></span><strong>RMX · FX</strong></button>
  <div id="frameCard"></div>
  </div>
  <div class="rigLine row"><b>REHEARSAL</b><span>Estimated EQ and faders</span><span class="space"></span><span id="direct"></span><button id="alt" title="Try a filter for bass cuts">Low EQ</button>
@@ -1474,6 +1477,7 @@ function fillRig(z){
   else if(u!=null)panelWave(cv,main?0:k,u,main?16:12);
   assign(foot.querySelector('small'),main?(sceneNow(T)?.part||''):!k?(next?'LOAD '+ts(next.load):''):(c.joined?'Single-file option':c.active?(q.role+(c.pitch!=null?' · '+(c.pitch>=0?'+':'')+c.pitch.toFixed(1)+'%':'')):c.stage==='STOP'?'Channel closed':'Fade in '+ts(q.a)))
  }
+ window.gearLights?.rack(z);
  if($('modal').open&&$('lens'))fillLens(z);
  const h=activeHand(T)||nearest(T);
  const extra=D.gear.events.find(g=>g.id>402&&g.a<=T&&g.b>=T);
@@ -1515,11 +1519,13 @@ function openReference(i){
 }
 function showGear(n){
  openUnit=n;
- dialog('Booth close-up',`<div class="row wrap lensTabs">${[0,1,4,2,3].map(j=>`<button data-unit="${j}" class="${j===n?'active':''}">${j===4?'DJM':slotNames[j]}</button>`).join('')}<span class="space"></span><button data-step="-1">−1 s</button><button data-step="1">+1 s</button><button data-step="0">Play / Pause</button></div><div id="lens" class="lens${n===4?' wideLens':''}">${hardware(n)}</div><div id="lensCaption" class="mono"></div><p class="desc">Practice setup with CDJ-3000s and a DJM-A9. Deck positions and moves are estimates. A plus sign shows elapsed set time when the file position is uncertain. Mint shows the set and violet shows the rebuilt layer.</p>`);
+ dialog('Booth close-up',`<div class="row wrap lensTabs">${[0,1,4,2,3,5].map(j=>`<button data-unit="${j}" class="${j===n?'active':''}">${j===4?'DJM':j===5?'RMX':slotNames[j]}</button>`).join('')}<span class="space"></span><button data-step="-1">−1 s</button><button data-step="1">+1 s</button><button data-step="0">Play / Pause</button></div><div id="lens" class="lens${n>=4?' wideLens':''}">${hardware(n)}</div><div id="lensCaption" class="mono"></div><p class="desc">Cyan marks gear seen on camera. A dashed outline means the view is uncertain. Amber marks a suggested move. The raised FX unit is illustrated with an RMX. Its model and settings are unconfirmed.</p>`);
  fillLens(sample(T))
 }
 function fillLens(z){
  const n=openUnit,c=z.channels[n],m=$('lens');if(!m)return;
+ window.gearLights?.lens(z,n,m);
+ if(n===5){assign($('lensCaption'),time(T,1)+'  ·  Raised FX unit');return}
  paintFace(m.querySelector('.face'),n,z);
  assign($('lensCaption'),time(T,1)+'  ·  '+(n===4?z.channels.map((c,i)=>slotNames[i]+' '+(c.active?(c.f*10).toFixed(1):'—')).join('  /  '):slotNames[n]+'  '+phaseText(c)+'  '+(c.joined?'16 + 17':title(c.k))+'  '+time(c.s?.u,2)))
 }

@@ -1,0 +1,22 @@
+/* Same cyan edge as the camera indication on the Armin rig. */
+#content .signals{grid-template-columns:1.28fr 1.1fr .72fr 1.25fr;gap:6px}
+html.phoneLayout body #content .signals{grid-template-columns:1.26fr 1.12fr .74fr!important}
+.signals .fxDeck{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px;cursor:zoom-in}
+.fxDeck strong{color:#aab7c6;font:600 11px var(--mono);letter-spacing:.045em}
+.face.rmx{aspect-ratio:391/249;background:url('../desk/rmx-ignite.webp') center center /112.53% 220.88% no-repeat}
+.fxDeck .face.rmx{max-width:148px}
+.face.inShot,.face.practiceMove{outline:clamp(2px,.3vw,4px) solid #ffbd62;outline-offset:-2px;box-shadow:0 0 9px #ffa13969}
+.face.inShot{outline-color:#72eadc;box-shadow:0 0 11px #51d8ca82}
+.face.inShot.uncertain{outline-style:dashed}
+.fxDeck .inShot+strong{color:#72eadc}
+.unit .gearZoom.idle:has(.inShot),.unit .gearZoom.idle:has(.practiceMove){filter:none}
+.face .controlSpot{position:absolute;display:block;pointer-events:none;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;border:clamp(2px,1cqw,5px) solid #ffbf62;box-sizing:border-box;background:#ffab3418;box-shadow:0 0 5cqw #ffa022b3, inset 0 0 2cqw #ffa0229e}
+.face .controlSpot.cam{border-color:#6df8e3;box-shadow:0 0 5cqw #53ddcf85,inset 0 0 4cqw #53ddcf75;background:#1ac9c809}
+.face .displayZone{aspect-ratio:1.83;border-radius:3px}
+#shotNote{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:10px auto;background:#0c1016;color:#9daebb;border-left:3px solid currentColor;font-size:13px;line-height:1.45}
+#shotNote[data-source=camera]{color:#83e4d8}
+#shotNote[data-source=practice]{color:#ffc36c}
+#shotNote button{flex:none;font:600 12px var(--mono);padding:9px 10px}
+#lens:has(.rmx){width:min(96%,79vh)}
+#body .lensTabs button{font-size:13px;min-height:34px;padding:6px 10px}
+@media(max-width:820px){#content .signals{grid-template-columns:1.24fr 1.08fr .72fr}#content .signals #frameCard{display:none}}

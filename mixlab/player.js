@@ -27,7 +27,8 @@ function refresh(){
  ui('counter').textContent=fmt(t);
  if(overviewCursor)overviewCursor.style.left=100*t/config.duration+'%';
  if(document.activeElement!==ui('seek')||!ui('seek').matches(':active'))ui('seek').value=t;
- ui('original').href=ui('watch').href=videoURL();
+ ui('slowWatch').href=ui('original').href=ui('watch').href=videoURL();
+ if(mode==='timeline')ui('original').textContent='YouTube · '+fmt(t)+' ↗';
  ui('play').disabled=['loading','choosing'].includes(mode);
  const remote=mode==='tab'
  for(const id of ['minus','plus','reset'])ui(id).hidden=remote
@@ -49,7 +50,7 @@ function setTime(n,stop=false,sync=true){
  if(stop)playing=false;
  if(mode==='local'&&sync){if(stop)media.pause();media.currentTime=t}
  if(mode==='video'&&sync&&yt?.seekTo){
-    returnCue=null;clearTimeout(attemptTimer);help()
+    clearTimeout(attemptTimer);help()
     // iOS may keep returning the old timestamp until it can decode the new frame.
     pausedCue=playing?null:t
     if(stop)yt.pauseVideo()
@@ -244,15 +245,15 @@ ui('listen').textContent=A?'At 54:43, follow the return of Sleepless Nights. Com
 ui('about').onclick=()=>ui('notes').showModal();ui('dismiss').onclick=()=>ui('notes').close();
 const instagram=/Instagram/i.test(navigator.userAgent)
 const embedded=instagram||/FBAN|FBAV|; wv\)/i.test(navigator.userAgent)
-let lastError='',attemptTimer,returnCue=null
-function help(message='',fromStart=false,external=false){
+let lastError='',attemptTimer
+function help(message='',showWatch=false,external=false){
  ui('helpLine').hidden=!message
  ui('helpText').textContent=message
- ui('fromStart').hidden=!fromStart
+ ui('slowWatch').hidden=!showWatch
  ui('copyHere').hidden=!external
 }
 ui('copyHere').onclick=()=>ui('copy').click()
-if(embedded)for(const id of ['original','watch','openTab'])ui(id).target='_self'
+if(embedded)for(const id of ['original','watch','openTab','slowWatch'])ui(id).target='_self'
 // Optional in-browser status for checking links on a real device.
 // Only the visible summary is copied, and only on request.
 if(q.get('check')==='1'){
@@ -261,27 +262,32 @@ if(q.get('check')==='1'){
  const ua=navigator.userAgent
  const os=/Android/i.test(ua)?'Android':/iPhone|iPad|iPod/i.test(ua)?'iOS':'Desktop'
  const browser=instagram?'Instagram':embedded?'WebView':/Chrome|CriOS/i.test(ua)?'Chrome':/Version.*Safari/i.test(ua)?'Safari':'Web'
- let previous=NaN,motion=0
+ let previous=NaN,motion=0,longest=0,wall=0,owner
+ document.addEventListener('visibilitychange',()=>{previous=NaN;motion=0})
  setInterval(()=>{
    const state=yt?.getPlayerState?.(), at=yt?.getCurrentTime?.()
-   const delta=at-previous
-   motion=state===1&&delta>0&&delta<1.75?motion+delta:0
-   previous=at
+   // Count consecutive sampled progress, ignoring seeks and background time.
+   const now=performance.now(), elapsed=(now-wall)/1000, delta=at-previous
+   const rate=yt?.getPlaybackRate?.()||1
+   if(yt&&owner!==yt){owner=yt;longest=0;previous=NaN;motion=0}
+   const steady=state===1&&Number.isFinite(previous)&&!document.hidden&&elapsed<1.6&&delta>0&&Math.abs(delta-rate*elapsed)<.38
+   motion=steady?motion+elapsed:0
+   longest=Math.max(longest,motion)
+   previous=state===1?at:NaN;wall=now
    const player={[-1]:'Waiting',0:'Ended',1:motion>1?'Playing':'Starting',2:'Paused',3:'Buffering',5:'Ready'}[state]||mode
    const sound=typeof yt?.isMuted==='function'?(yt.isMuted()||yt.getVolume?.()===0?'muted':'unmuted'):''
    const deck=loaded?leaf.contentDocument.querySelector('#clock,#now')?.textContent:'loading'
    const clock=Number.isFinite(at)?'Video '+fmt(at):''
-   ui('result').textContent=[os+' '+browser,player,sound,clock,'Deck '+(deck||'–'),lastError].filter(Boolean).join(' · ')
+   ui('result').textContent=[os+' '+browser,player,sound,clock,'Deck '+(deck||'–'),'Best run '+Math.floor(longest)+'s',lastError].filter(Boolean).join(' · ')
  },500)
  ui('copyResult').onclick=async()=>{
-   const report='MixLab v7 · '+config.artist+' · '+ui('result').textContent
+   const report='MixLab v8 · '+config.artist+' · '+ui('result').textContent
    try{await navigator.clipboard.writeText(report);say('Playback report copied')}catch{window.prompt('Copy playback report',report)}
  }
 }
 
 function visual(reason){
- returnCue=null;clearTimeout(attemptTimer);help()
- ui('fromStart').onclick=null
+ clearTimeout(attemptTimer);help()
  releaseTab();pausedCue=null;clearTimeout(pending);mode='timeline';playing=false;playingVideo=false;
  if(mediaFile){media.pause();media.removeAttribute('src');media.load();URL.revokeObjectURL(mediaFile);mediaFile=null}
  media.hidden=true;ui('local').textContent='Open a recording';
@@ -293,29 +299,28 @@ function visual(reason){
 }
 function youtube(playOnReady=true){
  const requested=t
- let attempted=false,recovered=false,waited=false,announced=false
+ let attempted=false
  lastError='';help()
  playing=false;mode='loading';refresh()
  const fail=(reason,code)=>{
   if(mode!=='loading'&&mode!=='video')return
   lastError=code?'YouTube '+code:'Load failed'
-  const restored=returnCue!==null&&t<90
-  if(restored)t=returnCue
+  const stopped=playingVideo
   visual('')
-  if(restored)reason='Playback stopped. Back at '+fmt(t)+'.'
+  if(code===5)reason=stopped?'Playback stopped at '+fmt(t)+'.':'YouTube couldn’t start at '+fmt(t)+'.'
   const tip=embedded?' Use the '+(instagram?'Instagram':'app')+' menu to open this page in your browser.':''
   help(reason+tip,false,embedded)
  }
- // Only recover an actual playback attempt that failed before the first frame.
- // Do not retry embed restrictions or jump away from a set already in progress.
- const fromStart=()=>{
-  if(mode!=='video'||!yt?.loadVideoById||recovered||playingVideo)return
-  recovered=true;clearTimeout(attemptTimer)
-  returnCue=t;pausedCue=null;playing=false;t=0;refresh()
-  help('Trying the beginning of the set…')
-  yt.loadVideoById({videoId:config.id,startSeconds:0})
+ // Never replace a requested transition with the opening of the set.
+ // Preserve the official player's controls and leave any external navigation to the viewer.
+ const waitForVideo=()=>{
+  clearTimeout(attemptTimer)
+  attemptTimer=setTimeout(()=>{
+   if(mode==='video'&&!playing&&[-1,3].includes(yt?.getPlayerState?.())){
+    help('Waiting for YouTube at '+fmt(t)+'…',true,embedded)
+   }
+  },8000)
  }
- ui('fromStart').onclick=fromStart
  pending=setTimeout(()=>fail('YouTube took too long to load.'),30000)
  const create=()=>{
   if(mode!=='loading')return
@@ -336,18 +341,10 @@ function youtube(playOnReady=true){
      if(mode!=='video'||e.target!==yt)return
      const v=e.target.getCurrentTime()
      playing=e.data===1
-     if(e.data===3&&!playingVideo)attempted=true
-     if(e.data===-1&&attempted&&!playingVideo&&!recovered&&!waited&&t>30){
-      waited=true
-      attemptTimer=setTimeout(()=>{
-       if(e.target===yt&&mode==='video'&&!playingVideo&&!recovered&&yt.getPlayerState()===-1)
-        help('Still waiting for '+fmt(t)+'…',true)
-      },6500)
-     }
+     if(e.data===3)attempted=true
+     if(attempted&&[3,-1].includes(e.data))waitForVideo()
+     else{clearTimeout(attemptTimer);help()}
      if(playing){
-      clearTimeout(attemptTimer)
-      help(recovered&&!announced?'Playing from the start. Tap Reel to retry the transition.':'')
-      announced=true
       playingVideo=true
       const cue=pausedCue
       pausedCue=null
@@ -356,17 +353,14 @@ function youtube(playOnReady=true){
        t=cue;refresh();return
       }
      }
-     if(pausedCue===null&&playingVideo&&Number.isFinite(v)&&[1,2,0].includes(e.data))t=bound(v)
+     if(pausedCue===null&&playingVideo&&Number.isFinite(v)&&[1,2,0].includes(e.data)){
+      if(e.data!==0||v>0)t=bound(v)
+     }
      refresh()
     },
     onError(e){
      if(e.target!==yt)return
-     lastError='YouTube '+e.data
-     if(e.data===5&&attempted&&!recovered&&!playingVideo&&t>30&&!document.hidden){
-      fromStart();return
-     }
      const reason={
-      5:'This browser couldn’t play the video here.',
       100:'This video is unavailable.',
       101:'YouTube doesn’t allow this embed here.',
       150:'YouTube doesn’t allow this embed here.',
@@ -433,5 +427,5 @@ setTimeout(()=>{
 },12000);
 if(window.ResizeObserver)new ResizeObserver(size).observe(ui('live'));
 size();tab(false);refresh();
-leaf.src='live.html?v=3';map.src='map.html';
+leaf.src=A?'live.html?v=3':'live.html?v=8';map.src='map.html';
 requestAnimationFrame(loop);

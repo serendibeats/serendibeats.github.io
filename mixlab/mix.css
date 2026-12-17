@@ -174,3 +174,6 @@ dialog p{margin:12px 0;color:#c4cdd4}
 #helpLine button,#checkLine button{font-size:13px;color:var(--tone);font-weight:600;padding:7px 2px;white-space:nowrap}
 #checkLine{font:11px/1.5 var(--mono);color:#b6c6d3}
 @media(max-width:362px){#helpLine{font-size:12px}.actions>*:not(#original){padding-inline:5px}}
+#slowWatch{font-weight:650;color:var(--tone);padding:7px 0}
+#helpLine:has(#slowWatch:not([hidden])){flex-wrap:wrap}
+#helpLine:has(#slowWatch:not([hidden])) #helpText{min-width:130px}
