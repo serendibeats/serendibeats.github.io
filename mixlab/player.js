@@ -5,6 +5,7 @@ const end=config.duration-.1, q=new URL(location.href).searchParams;
 const bound=t=>Math.min(end,Math.max(0,t));
 const start=q.has('t')&&Number.isFinite(+q.get('t'))?bound(+q.get('t')):config.start;
 let t=start, playing=false, anchor=0, lastDraw=0, plan=q.get('decks')==='2'?2:0;
+let mediaFile=null;const media=ui('media');
 let loaded=false, listLoaded=false, zoom=false, mode='timeline', yt, playingVideo=false, timer, pending;
 const signal=Uint8Array.from(atob(envelope),c=>c.charCodeAt(0));
 const canvas=ui('signal'),ctx=canvas.getContext('2d'),tone=getComputedStyle(document.body).getPropertyValue('--tone').trim();
@@ -25,7 +26,8 @@ function refresh(){
  ui('counter').textContent=fmt(t);
  if(document.activeElement!==ui('seek')||!ui('seek').matches(':active'))ui('seek').value=t;
  ui('original').href=videoURL();
- ui('play').textContent=playing?'Pause':mode==='video'?'Play set':'Play timeline';
+ ui('play').disabled=mode==='loading';
+ ui('play').textContent=mode==='loading'?'Loading…':playing?'Pause':(mode==='video'||mode==='local')?'Play set':'Play timeline';
  ui('play').setAttribute('aria-pressed',String(playing));
  if(mode==='timeline')wave();
  let state=playing?'playing':'paused'
@@ -33,9 +35,11 @@ function refresh(){
  if(loaded)leaf.contentWindow.follow(t,state,config.duration,1)
 }
 function setTime(n,stop=false,sync=true){
+ if(mode==='loading')visual('');
  if(!Number.isFinite(+n))return;
  t=bound(+n);anchor=performance.now()-t*1000;
  if(stop)playing=false;
+ if(mode==='local'&&sync){if(stop)media.pause();media.currentTime=t}
  if(mode==='video'&&sync&&yt?.seekTo){
     if(stop)yt.pauseVideo();
     yt.seekTo(t,true);if(!playing)yt.pauseVideo()
@@ -43,6 +47,8 @@ function setTime(n,stop=false,sync=true){
  refresh()
 }
 function toggle(on=!playing){
+ if(mode==='loading')return;
+ if(mode==='local'){if(on)media.play().catch(()=>say('Could not play this file.'));else media.pause();return}
  if(mode==='video'&&yt?.playVideo){if(on)yt.playVideo();else yt.pauseVideo();return}
  if(t>=end&&on)t=config.start;
  playing=on;anchor=performance.now()-t*1000;refresh();
@@ -51,7 +57,8 @@ function loop(now){
  requestAnimationFrame(loop);
  if(!playing||now-lastDraw<65)return;
  lastDraw=now;
- if(mode==='video'){const v=yt?.getCurrentTime?.();if(Number.isFinite(v))t=bound(v)}
+ if(mode==='local')t=bound(media.currentTime);
+ else if(mode==='video'){const v=yt?.getCurrentTime?.();if(Number.isFinite(v))t=bound(v)}
  else t=bound((now-anchor)/1000);
  if(t>=end)playing=false;
  refresh()
@@ -60,6 +67,7 @@ function route(p,set=true){
  plan=+p;
  if(set&&loaded)leaf.contentWindow.pickPlan(plan);
  if(listLoaded)map.contentWindow.setRouting?.(plan);
+ ui('topFour').setAttribute('aria-pressed',String(plan===0));ui('topTwo').setAttribute('aria-pressed',String(plan===2));
  ui('four').setAttribute('aria-pressed',String(plan===0));ui('two').setAttribute('aria-pressed',String(plan===2))
 }
 function tab(list){
@@ -88,7 +96,8 @@ function size(){
 ui('size').onclick=()=>{zoom=!zoom;ui('size').textContent=zoom?'Fit':'Zoom +';ui('size').setAttribute('aria-pressed',String(zoom));size()};
 ui('mixTab').onclick=()=>tab(false);ui('tracksTab').onclick=()=>tab(true);
 ui('four').onclick=()=>route(0);ui('two').onclick=()=>route(2);
-ui('toggleRoute').hidden=!A;
+ui('toggleRoute').hidden=!A;ui('topRoute').hidden=!A;ui('topFour').onclick=()=>route(0);ui('topTwo').onclick=()=>route(2);
+ui('minus').onclick=()=>setTime(t-5);ui('plus').onclick=()=>setTime(t+5);
 ui('length').textContent=fmt(Math.floor(config.duration));ui('seek').max=end;
 ui('seek').oninput=e=>setTime(+e.target.value);
 ui('reset').onclick=()=>{tab(false);if(A)route(0);if(loaded&&!A)leaf.contentWindow.mixlab?.setTab(0);setTime(config.start)};
@@ -102,9 +111,11 @@ ui('listen').textContent=A?'At 54:43, follow the return of Sleepless Nights. Com
 ui('about').onclick=()=>ui('notes').showModal();ui('dismiss').onclick=()=>ui('notes').close();
 function visual(reason){
  clearTimeout(pending);mode='timeline';playing=false;playingVideo=false;
- ui('stage').classList.remove('video');ui('ytBox').hidden=true;
+ if(mediaFile){media.pause();media.removeAttribute('src');media.load();URL.revokeObjectURL(mediaFile);mediaFile=null}
+ media.hidden=true;ui('local').textContent='Open a recording';
+ ui('stage').classList.remove('video');ui('visual').hidden=false;ui('ytBox').hidden=true;
  if(yt?.destroy){yt.destroy();yt=null}
- ui('ytBox').innerHTML='<div id="yt"></div>';ui('tryVideo').textContent='Try the YouTube player';
+ ui('ytBox').innerHTML='<div id="yt"></div>';ui('tryVideo').textContent='Try embedded player';
  if(reason)say(reason);
  refresh()
 }
@@ -113,18 +124,18 @@ function youtube(){
  if(mode!=='timeline')return visual('');
  playing=false;mode='loading';refresh();
  ui('tryVideo').textContent='Use the visual timeline';
- ui('stage').classList.add('video');ui('ytBox').hidden=false;
- pending=setTimeout(()=>visual('Video unavailable. Open YouTube to listen at '+fmt(t)+'.'),12000);
+ ui('ytBox').hidden=false;ui('ytBox').style.visibility='hidden';
+ pending=setTimeout(()=>visual('Video unavailable. Open YouTube to listen at '+fmt(t)+'.'),23000);
  const create=()=>{
   if(mode!=='loading')return;
   yt=new YT.Player('yt',{videoId:config.id,width:'100%',height:'100%',playerVars:{origin:location.origin,playsinline:1,start:Math.floor(t)},events:{
-    onReady(){clearTimeout(pending);mode='video';refresh()},
+    onReady(){if(mode!=='loading')return;clearTimeout(pending);mode='video';ui('stage').classList.add('video');ui('visual').hidden=true;ui('ytBox').style.visibility='visible';refresh()},
     onStateChange(e){
       if(mode!=='video')return;
       playing=e.data===1;
       if(playing)playingVideo=true;
       const v=e.target.getCurrentTime();
-      if(playingVideo&&v>=0)t=bound(v);
+      if(playingVideo&&v>=0&&[1,2,0].includes(e.data))t=bound(v);
       refresh()
     },
     onError(){visual('This player is unavailable. Open YouTube to listen at '+fmt(t)+'.')}
@@ -139,19 +150,51 @@ function youtube(){
  }
 }
 ui('tryVideo').onclick=youtube;
+ui('local').onclick=()=>{if(mediaFile){ui('notes').close();visual('');return}ui('pickFile').click()};
+ui('pickFile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ ui('notes').close();visual('');
+ mediaFile=URL.createObjectURL(f);media.src=mediaFile;
+};
+media.onloadedmetadata=()=>{
+ if(!mediaFile)return;
+ if(!Number.isFinite(media.duration)||Math.abs(media.duration-config.duration)>8){visual('Choose a full recording of this set ('+fmt(config.duration)+').');return}
+ ui('stage').classList.add('video');ui('visual').hidden=true;media.hidden=false;mode='local';
+ media.currentTime=t;ui('local').textContent='Close recording';ui('tryVideo').textContent='Use the visual timeline';refresh()
+};
+media.onplay=()=>{if(mode==='local'){playing=true;refresh()}};
+media.onpause=()=>{if(mode==='local'){playing=false;t=bound(media.currentTime);refresh()}};
+media.onerror=()=>{if(mediaFile)visual('This recording cannot be opened.')};
+media.onclick=()=>toggle();
+
 window.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,select,input,a')&&!ui('notes').open){e.preventDefault();toggle()}});
 window.addEventListener('resize',size);
-leaf.onload=()=>{
+function connectMix(){
+ if(loaded)return;
  loaded=typeof leaf.contentWindow.follow==='function';
- if(!loaded)return say('Mix panel failed to load. Refresh to try again.');
+ if(!loaded)return;
+ ui('live').classList.add('ready');
  if(A)route(plan);
  size();refresh()
 };
-map.onload=()=>{
+function connectMap(){
+ if(listLoaded)return;
  listLoaded=typeof map.contentWindow.follow==='function';
+ if(!listLoaded)return;
+ ui('tracks').classList.add('ready');
  if(A&&listLoaded)map.contentWindow.setRouting?.(plan);
  refresh()
 };
+leaf.onload=connectMix;
+map.onload=connectMap;
+const waitForViews=setInterval(()=>{
+ if(!loaded)connectMix();
+ if(!listLoaded)connectMap();
+ if(loaded&&listLoaded)clearInterval(waitForViews)
+},150);
+setTimeout(()=>{
+ if(!loaded||!listLoaded)say('Still loading the set data. You can start the timeline while it loads.');
+},12000);
 size();tab(false);refresh();
 leaf.src='live.html';map.src='map.html';
 requestAnimationFrame(loop);

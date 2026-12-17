@@ -26,7 +26,7 @@ small,.by,.key,.home footer,.open span{font:600 12px/1.4 var(--mono);letter-spac
 .home h3{font-size:17px;letter-spacing:-.025em;font-weight:500;margin:21px 0 16px}
 .open{border-top:1px solid #ffffff21;padding-top:17px;font-size:16px;font-weight:600;letter-spacing:-.02em}
 .open span{color:var(--dim)}
-.home footer{margin-top:28px;max-width:850px;color:var(--dim);text-transform:none;letter-spacing:0;font:14px/1.55 inherit;font-weight:400;font-family:inherit;font-size:14px}
+.home footer{margin-top:28px;max-width:850px;color:var(--dim);text-transform:none;letter-spacing:0;font-weight:400;font-family:inherit;font-size:14px}
 .player{--top:60px;--left:41.7%;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .appbar{height:var(--top);gap:30px;padding:0 20px;border-bottom:1px solid var(--line);flex-shrink:0}
 .brand{font-size:24px;font-weight:760;letter-spacing:-.065em;line-height:1}
@@ -108,3 +108,26 @@ dialog p{margin:12px 0;color:#c4cdd4}
 @media(min-width:981px){#visual h1{font-size:min(4.12vw,7.7vh)}}
 @media(max-width:980px){#visual h1{font-size:min(9.95vw,5.8vh)}}
 @media(max-width:980px) and (orientation:landscape) and (min-width:761px){#visual h1{font-size:4.2vw}}
+
+.pane{position:relative}
+.pane:not(.ready)::before{content:attr(data-load);position:absolute;top:0;left:0;right:0;z-index:1;padding:14px 17px;font:13px var(--mono);color:var(--tone);background:#0e1419}
+#play:disabled{opacity:.74;cursor:progress}
+
+#visual #original{background:color-mix(in srgb,var(--tone) 11%,#101419);border:1px solid color-mix(in srgb,var(--tone) 38%,transparent);padding:6px 12px;font:600 13px/1.25 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;letter-spacing:normal;border-radius:6px}
+#visual #original:hover{filter:brightness(1.2)}
+@media(max-width:760px){.key{margin-top:1%}#visual #original{font-size:12px;padding:6px 10px}}
+
+#topRoute{display:flex;gap:6px;margin-left:auto}
+#topRoute button{padding:6px 11px;font-size:13px;font-weight:600;border-radius:5px;background:#1c2228}
+#topRoute button[aria-pressed=true]{color:var(--tone);background:#19323c}
+.armin #about{margin-left:0}
+#original{text-transform:none;color:var(--tone)}
+#copy{margin-left:auto}
+#media{position:absolute;inset:0;background:#000;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#local{margin:10px 10px 10px 0}
+@media(max-width:980px) and (orientation:portrait),(max-width:760px){
+ #topRoute{display:none}.armin #about{margin-left:auto}
+}
+@media(max-width:440px){.actions>*:not(#original){padding:10px 9px;font-size:12px}.controls{padding-inline:10px}.actions{gap:5px}}
+@media(max-width:355px){.actions>*:not(#original){padding:10px 6px;font-size:11px}.controls{padding-inline:8px}}
+@media (min-width:761px) and (max-width:1020px){.actions>*:not(#original){padding:10px 6px;font-size:12px}.controls{padding-inline:8px}.actions{gap:5px}}
