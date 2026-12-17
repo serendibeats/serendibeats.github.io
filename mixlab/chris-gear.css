@@ -3,7 +3,7 @@
 html.phoneLayout body #content .signals{grid-template-columns:1.26fr 1.12fr .74fr!important}
 .signals .fxDeck{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px;cursor:zoom-in}
 .fxDeck strong{color:#aab7c6;font:600 11px var(--mono);letter-spacing:.045em}
-.face.rmx{aspect-ratio:391/249;background:url('../desk/rmx-ignite.webp') center center /112.53% 220.88% no-repeat}
+.face.rmx{aspect-ratio:391/249;background:url('./desk/rmx-ignite.webp') center center /112.53% 220.88% no-repeat}
 .fxDeck .face.rmx{max-width:148px}
 .face.inShot,.face.practiceMove{outline:clamp(2px,.3vw,4px) solid #ffbd62;outline-offset:-2px;box-shadow:0 0 9px #ffa13969}
 .face.inShot{outline-color:#72eadc;box-shadow:0 0 11px #51d8ca82}

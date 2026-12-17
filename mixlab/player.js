@@ -236,11 +236,12 @@ ui('length').textContent=fmt(Math.floor(config.duration));ui('seek').max=end;
 ui('seek').oninput=e=>setTime(+e.target.value);
 ui('reset').onclick=()=>{tab(false);if(A)route(0);if(loaded&&!A)leaf.contentWindow.mixlab?.setTab(0);setTime(config.start)};
 ui('play').onclick=()=>toggle();
-ui('copy').onclick=async()=>{
+async function shareMoment(){
  let u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('t',t.toFixed(1));
  if(A&&plan===2)u.searchParams.set('decks','2');
  try{await navigator.clipboard.writeText(String(u));say('Link copied at '+fmt(t))}catch{window.prompt('Copy link',u.href)}
-};
+}
+ui('copy').onclick=shareMoment
 ui('listen').textContent=A?'At 54:43, follow the return of Sleepless Nights. Compare Split tracks with P3 + P4 to see how three parts might fit in one edit.':'At 52:46, the kick from Anti Up’s I Cannot comes in. The short vocal from In This Bih’ keeps coming back. Watch the upper waveform.';
 ui('about').onclick=()=>ui('notes').showModal();ui('dismiss').onclick=()=>ui('notes').close();
 const instagram=/Instagram/i.test(navigator.userAgent)
@@ -252,12 +253,18 @@ function help(message='',showWatch=false,external=false){
  ui('slowWatch').hidden=!showWatch
  ui('copyHere').hidden=!external
 }
-ui('copyHere').onclick=()=>ui('copy').click()
+ui('copyHere').onclick=shareMoment
 if(embedded)for(const id of ['original','watch','openTab','slowWatch'])ui(id).target='_self'
 // Optional in-browser status for checking links on a real device.
 // Only the visible summary is copied, and only on request.
 if(q.get('check')==='1'){
  ui('checkLine').hidden=false
+ ui('copy').textContent='Copy test link'
+ ui('copy').title='Copy test link from the Reel start'
+ ui('copy').onclick=async()=>{
+   const url=new URL('?check=1',location.href).href
+   try{await navigator.clipboard.writeText(url);say('Test link copied')}catch{window.prompt('Copy test link',url)}
+ }
  for(const link of document.querySelectorAll('.picker a'))link.search='?check=1'
  const ua=navigator.userAgent
  const os=/Android/i.test(ua)?'Android':/iPhone|iPad|iPod/i.test(ua)?'iOS':'Desktop'
@@ -278,10 +285,11 @@ if(q.get('check')==='1'){
    const sound=typeof yt?.isMuted==='function'?(yt.isMuted()||yt.getVolume?.()===0?'muted':'unmuted'):''
    const deck=loaded?leaf.contentDocument.querySelector('#clock,#now')?.textContent:'loading'
    const clock=Number.isFinite(at)?'Video '+fmt(at):''
-   ui('result').textContent=[os+' '+browser,player,sound,clock,'Deck '+(deck||'–'),'Best run '+Math.floor(longest)+'s',lastError].filter(Boolean).join(' · ')
+   const progress='Best run '+Math.floor(longest)+'s'+(longest>=90?' · 90s reached':' / 90s')
+   ui('result').textContent=[os+' '+browser,player,sound,clock,'Deck '+(deck||'–'),progress,lastError].filter(Boolean).join(' · ')
  },500)
  ui('copyResult').onclick=async()=>{
-   const report='MixLab v8 · '+config.artist+' · '+ui('result').textContent
+   const report='MixLab v9 · '+config.artist+' · Cue '+fmt(start)+' · '+ui('result').textContent
    try{await navigator.clipboard.writeText(report);say('Playback report copied')}catch{window.prompt('Copy playback report',report)}
  }
 }
@@ -427,5 +435,5 @@ setTimeout(()=>{
 },12000);
 if(window.ResizeObserver)new ResizeObserver(size).observe(ui('live'));
 size();tab(false);refresh();
-leaf.src=A?'live.html?v=3':'live.html?v=8';map.src='map.html';
+leaf.src=A?'live.html?v=3':'live.html?v=9';map.src='map.html';
 requestAnimationFrame(loop);
