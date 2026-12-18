@@ -35,3 +35,45 @@ body.portrait #bar #show{height:100%;min-height:0}
 @media(max-width:900px) and (orientation:landscape){
  body:not(.portrait) #spectrum{display:none}
 }
+
+/* A small persistent cue, including in single-column playback. */
+#method{display:flex;align-items:center;gap:.4em;background:#282116;border-color:#59442e;color:#ffcc94;letter-spacing:0;font-size:11px;margin-left:7px;border-radius:20px;min-height:22px;padding:2px 8px}
+#method:hover{background:#3b2c1d}
+#method i{font:italic bold 10px Georgia;display:grid;place-items:center;height:1.24em;width:1.24em;border:1px solid currentColor;border-radius:50%}
+#methodBody h2{font-size:20px;line-height:1.17;margin:5px 0 12px}
+#methodBody h3{margin:16px 0 3px;font-size:14px;color:var(--mint)}
+#methodBody b,#notes p:nth-last-child(1) span,#rigLine>span:first-child{color:var(--peach)}
+#methodBody p{font-size:14px;line-height:1.48;margin:4px 0 12px;color:#dbe2ea}
+#detail .item small,#detail .item strong{white-space:normal;overflow-wrap:anywhere}
+#rigLine>span:first-child{font-weight:650}
+#counts{color:var(--muted)}
+#move time{font-size:10px}
+#move strong{font-size:clamp(12px,1.1vw,17px)}
+#fxAudit[data-view=sound] #fxAudio #fxNumbers{display:block;font:400 12px/1.45 -apple-system,sans-serif;color:#c7d0de}
+#fxAudio #fxHitCount{font:600 11px/1.24 -apple-system,sans-serif}
+#fxAudit[data-view=astra] #storyHead #storyLink{letter-spacing:-.02em;font-size:3.7cqw}
+#fxAudit[data-view=astra] #storySong{white-space:normal;font-weight:600;font-size:2.92cqw;line-height:1.15}
+#fxAudit[data-view=astra] #fxAudio{gap:1.7cqw}
+#fxAudit[data-view=astra] #fxAudio #fxPlot{height:16cqw}
+#fxAudit[data-view=astra] #fxAudio #fxHeard{font-size:3.1cqw;line-height:1.32}
+#fxAudit[data-view=astra] :is(#storyBooth,#storyRig){grid-template-columns:46% 1fr;gap:2.7cqw}
+#fxAudit[data-view=astra] #storyRig{grid-template-columns:49% 1fr}
+#fxAudit[data-view=astra] #storyTitle,#fxAudit[data-view=astra] #storyMove{font-size:3.45cqw;line-height:1.2}
+#fxAudit[data-view=astra] #storyCaption,#fxAudit[data-view=astra] #storyLimit{font-size:2.96cqw;line-height:1.29}
+#fxAudit[data-view=astra] #storyClock{font:550 2.35cqw/1.12 -apple-system,sans-serif}
+#fxAudit[data-view=astra] #fxHitCount{font-size:2.7cqw}
+#fxAudit[data-view=astra] #soundBar{gap:1cqw}
+#fxAudit[data-view=astra] #storyToggle{color:var(--peach)}
+#fxAudit[data-view=astra] #storyRig b{color:var(--peach)}
+#fxAudit[data-view=astra] #storyRig #storyMove{color:var(--fg)}
+#fxAudit .fxColumns p{line-height:1.42}
+#fxAudit .fxLegend{flex-wrap:wrap}
+body.portrait #status #method{font-size:calc(var(--u,1vw) * 2.45);min-height:calc(var(--u,1vw) * 4.65);padding:0 .65em;margin-left:1vw}
+.portrait #method i{font-size:.88em}
+.portrait #rigLine{font-size:calc(2.27 * var(--u,1vw))}
+.portrait #move time,.portrait #camera time{font-size:calc(1.83 * var(--u,1vw))}
+.portrait #move strong{font-size:calc(2.4 * var(--u,1vw))}
+@media(max-width:1050px) and (orientation:landscape){
+ body:not(.portrait) #status{gap:3px}
+ body:not(.portrait) #method{font-size:10px;padding-inline:6px;margin:0}
+}

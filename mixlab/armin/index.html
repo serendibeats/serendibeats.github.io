@@ -7,15 +7,15 @@
 <meta name="theme-color" content="#0b1016">
 <title>Armin van Buuren · MixLab Studio</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../studio/face.css?v=8fda310ac3">
-<link rel="stylesheet" href="../studio/studio.css?v=8fda310ac3">
-<link rel="stylesheet" href="../studio/fx-controls.css?v=8fda310ac3">
-<link rel="stylesheet" href="../studio/fx-sound.css?v=8fda310ac3">
-<link rel="stylesheet" href="../studio/browser.css?v=8fda310ac3">
-<script src="../studio/entry.js?v=8fda310ac3"></script>
+<link rel="stylesheet" href="../studio/face.css?v=85cfe195c1">
+<link rel="stylesheet" href="../studio/studio.css?v=85cfe195c1">
+<link rel="stylesheet" href="../studio/fx-controls.css?v=85cfe195c1">
+<link rel="stylesheet" href="../studio/fx-sound.css?v=85cfe195c1">
+<link rel="stylesheet" href="../studio/browser.css?v=85cfe195c1">
+<script src="../studio/entry.js?v=85cfe195c1"></script>
 </head>
 <body class="boot">
-<section id="busy"><b>MixLab</b><span>Loading Armin van Buuren…</span><a href="classic.html">Other player</a></section>
+<section id="busy"><b>MixLab</b><span>Loading Armin van Buuren…</span><a href="classic.html">Classic · lab estimates</a></section>
 <aside>
  <div id="video"><div id="yt">Loading YouTube…</div></div>
  <div id="bar" class="row">
@@ -32,7 +32,7 @@
 </aside>
 <main>
  <header>
- <div id="status" class="row"><button id="clock" title="Jump to time"></button><time id="bpm"></time><span id="connect"></span><span class="grow"></span><div id="review" class="row"></div><button id="tools">More</button><button id="zoomView">Zoom</button><button id="return" hidden>← Mix view</button></div>
+ <div id="status" class="row"><button id="clock" title="Jump to time"></button><time id="bpm"></time><span id="connect"></span><button id="method" aria-label="How to read this reconstruction">Reconstruction <i aria-hidden="true">i</i></button><span class="grow"></span><div id="review" class="row"></div><button id="tools">More</button><button id="zoomView">Zoom</button><button id="return" hidden>← Mix view</button></div>
  <div id="overview"><canvas id="whole"></canvas><i id="needle"></i></div>
  <div id="headline" class="row"><div class="grow"><div id="summary"></div><h1 id="title"></h1></div>
  <div class="row" id="transport"><button id="home" aria-label="From start" title="From start">↤</button><button id="back">−5s</button><button id="play" class="accent">Play</button><button id="forward">+5s</button><button id="clearLoop" hidden>Clear loop</button></div>
@@ -46,16 +46,16 @@
  </header>
  <section id="workspace">
  <div id="surface">
-  <div id="chartBox"><canvas id="chart" aria-label="Live set, source positions and estimated faders" title="Click to seek or drag to loop"></canvas><div id="cursor"></div><div id="range"></div><time id="hover" hidden></time></div>
-  <nav id="tabs" class="row"><button class="active">Mix</button><button>Decks &amp; EQ</button><button>Hands</button><button>Sources</button><button>Structure</button><button>Events</button></nav>
+  <div id="chartBox"><canvas id="chart" aria-label="Set audio, estimated track positions and modeled faders" title="Click to seek or drag to loop"></canvas><div id="cursor"></div><div id="range"></div><time id="hover" hidden></time></div>
+  <nav id="tabs" class="row"><button class="active">Mix</button><button>Decks &amp; EQ</button><button>Hands</button><button>Sources</button><button>Structure</button><button>Ideas &amp; notes</button></nav>
   <div id="mix">
    <div id="signals">
-    <button id="monitor" data-unit="4" title="Enlarge mixer"><canvas></canvas></button>
+    <button id="monitor" data-unit="4" title="Enlarge simulated mixer"><canvas></canvas></button>
     <div id="action"><button id="move"></button><button id="upcoming"></button></div>
     <button id="rmx" hidden aria-label="RMX · inspect raised FX unit"><span class="face rmx"></span><strong>RMX · FX</strong></button>
     <button id="camera"></button>
    </div>
-   <div class="row" id="rigLine"><span>Estimated EQ &amp; faders</span><span class="grow"></span><span id="direct"></span><time id="counts"></time></div>
+   <div class="row" id="rigLine"><span>Simulated decks &amp; mixer</span><span class="grow"></span><span id="direct"></span><time id="counts"></time></div>
    <div id="booth"></div>
    <article id="notes"></article>
   </div>
@@ -66,13 +66,13 @@
  <div id="toast" role="status" hidden></div>
 </main>
 <dialog id="modal"><div class="row"><strong id="caption" class="grow"></strong><button id="close">Close ×</button></div><div id="body"></div></dialog>
-<script src="../studio/model.js?v=8fda310ac3"></script>
-<script src="../studio/instruments.js?v=8fda310ac3"></script>
-<script src="../studio/column.js?v=8fda310ac3"></script>
-<script src="../studio/waves.js?v=8fda310ac3"></script>
-<script src="../studio/fx-sound.js?v=8fda310ac3"></script>
-<script src="../studio/fx-controls.js?v=8fda310ac3"></script>
-<script src="../studio/rmx.js?v=8fda310ac3"></script>
-<script src="../studio/studio.js?v=8fda310ac3"></script>
-<script src="../studio/browser.js?v=8fda310ac3"></script>
+<script src="../studio/model.js?v=85cfe195c1"></script>
+<script src="../studio/instruments.js?v=85cfe195c1"></script>
+<script src="../studio/column.js?v=85cfe195c1"></script>
+<script src="../studio/waves.js?v=85cfe195c1"></script>
+<script src="../studio/fx-sound.js?v=85cfe195c1"></script>
+<script src="../studio/fx-controls.js?v=85cfe195c1"></script>
+<script src="../studio/rmx.js?v=85cfe195c1"></script>
+<script src="../studio/studio.js?v=85cfe195c1"></script>
+<script src="../studio/browser.js?v=85cfe195c1"></script>
 </body></html>

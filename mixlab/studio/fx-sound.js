@@ -1,33 +1,32 @@
 // Shared comparison pane. Measured hit times never generate simulated button presses.
 const fxSound=(()=>{
  let view='camera',r,range=null,held=false,band=3,actions,refPlaying=false,focusTime
- const fmt=n=>(n>0?'+':'')+n.toFixed(2)
- const bands=['35–130 Hz','130–350 Hz','350 Hz–2 kHz','2–5 kHz','5–10 kHz']
+ const bands=['Bass','Low mids','Mids','Presence','Highs']
  const markup=`
  <div id="fxTabs" class="row">
   <button data-pane="camera">Hands</button><button data-pane="sound">Sound</button>
-  <button data-pane="astra">Astra</button><span id="fxSummary" class="grow"></span>
+  <button data-pane="astra">GPT-6.3 Astra</button><span id="fxSummary" class="grow"></span>
   <button id="fxLink" title="Copy link to this panel and set time">Copy link</button>
  </div>
  <div id="fxAudio" hidden>
-  <div id="storyHead" class="row"><button id="storyLink" aria-label="Copy link to Astra scene" title="Copy link to Astra scene">ASTRA</button><span id="storySong" class="grow"></span><time id="storyTime"></time></div>
-  <div id="storyBooth"><div><div id="storyFrame" aria-label="Hand timing"></div><span id="storyClock"></span></div>
-   <div><b>01　CAMERA NOTES</b><strong id="storyTitle"></strong><span id="storyCaption"></span></div>
+  <div id="storyHead" class="row"><button id="storyLink" aria-label="Copy link to GPT-6.3 Astra study" title="Copy link to GPT-6.3 Astra study">GPT-6.3 Astra</button><span id="storySong" class="grow"></span><time id="storyTime"></time></div>
+  <div id="storyBooth"><div><div id="storyFrame" aria-label="Hand positions and possible movement over time"></div><span id="storyClock"></span></div>
+   <div><b>01　CAMERA</b><strong id="storyTitle"></strong><span id="storyCaption"></span></div>
   </div>
   <div id="signalHead" class="row">
    <b class="story">02　SOUND</b><strong id="fxSourceName" class="full grow"></strong>
    <span class="grow story"></span><span id="fxHitCount"></span>
    <select aria-label="Frequency band" id="fxBand">${bands.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')}</select>
   </div>
-  <div class="row" id="plotKey"><span>Set</span><span id="fxRefKey">Reference</span><span id="fxCamKey">Camera</span><span id="fxTickKey">Matches</span></div>
+  <div class="row" id="plotKey"><span>Set</span><span id="fxRefKey">Reference</span><span id="fxCamKey">Camera</span><span id="fxTickKey">Possible hits</span></div>
   <button id="fxPlot" aria-label="Seek the live set at a point in the chart"><svg viewBox="0 0 600 126" preserveAspectRatio="none"></svg><i></i></button>
-  <div class="row" id="plotScale"><time id="plotStart"></time><span class="grow">Relative level · dB</span><time id="plotEnd"></time></div>
+  <div class="row" id="plotScale"><time id="plotStart"></time><span class="grow">Relative level</span><time id="plotEnd"></time></div>
   <div class="full" id="fxNumbers"></div>
-  <div class="full" id="soundNote"><b>Listening</b><p id="fxHeard"></p><b id="fxFinding"></b><p id="fxInterpret"></p><div id="fxPractice"><b></b><span></span></div></div>
-  <div id="storyRig"><div id="storyFace" class="face rmx"></div><div><b>03　RMX</b><strong id="storyMove"></strong><span id="storyLimit"></span></div></div>
-  <div class="row" id="soundBar"><button id="fxListen">Loop set</button><button class="full" id="fxReference"></button><button id="fxReturn" class="full">To grip</button>
+  <div class="full" id="soundNote"><b>Listen for</b><p id="fxHeard"></p><b id="fxFinding"></b><p id="fxInterpret"></p></div>
+  <div id="storyRig"><div id="storyFace" class="face rmx"></div><div><b>03　RMX STUDY</b><strong id="storyMove"></strong><span id="storyLimit"></span></div></div>
+  <div class="row" id="soundBar"><button id="fxListen">Loop set</button><button class="full" id="fxReference"></button><button id="fxReturn" class="full">To view</button>
    <button class="story" id="storySlow">Loop ½×</button><span class="grow" id="fxStatus"></span>
-   <button class="story" id="storyBack">Hands</button><button class="story" id="storyEnd">Full app ↗</button>
+   <button class="story" id="storyToggle"></button><button class="story" id="storyBack">Hands</button><button class="story" id="storyEnd">Full app ↗</button>
   </div>
   <details class="full"><summary>Reference &amp; limits</summary><p id="fxMatch"></p><p id="fxBasis"></p><p id="fxHitNote"></p></details>
  </div>`
@@ -36,6 +35,7 @@ const fxSound=(()=>{
   $('fxBand').value=band
   $('fxBand').onchange=()=>{band=+$('fxBand').value;plot()}
   $('fxTabs').onclick=e=>{if(e.target.dataset.pane)choose(e.target.dataset.pane)}
+  $('storyToggle').onclick=()=>$('fxShow').click()
   $('storyBack').onclick=()=>choose('camera')
   $('storyLink').onclick=()=>$('fxLink').click()
   $('storyEnd').onclick=()=>{
@@ -50,7 +50,7 @@ const fxSound=(()=>{
    send('copy',{time:actions.pinned()?focusTime:T>=r.sound.a&&T<=r.sound.b?T:r.time,scene:M.nearest(r.time).id,seconds,scheme,view,shot:M.shots.indexOf(r)+1,band})
    label($('fxLink'),'Copied')
    label($('storyLink'),'COPIED')
-   setTimeout(()=>{if($('fxLink')){label($('fxLink'),'Copy link');label($('storyLink'),'ASTRA')}},1500)
+   setTimeout(()=>{if($('fxLink')){label($('fxLink'),'Copy link');label($('storyLink'),'GPT-6.3 Astra')}},1500)
   }
   $('fxListen').onclick=()=>{
    if(range&&range===loop){release();seek(r.time,false);return}
@@ -127,8 +127,7 @@ const fxSound=(()=>{
    (f?'<polyline class="reference" points="'+series(f)+'"/>':'')+
    '<polyline points="'+series(s.live)+'"/>'+
    s.pulse.live.map(([dt])=>'<path stroke="#ffbf76" stroke-width="2" d="M'+X(r.from+dt)+' 111v14"/>').join('')
-  const row=(title,o)=>'<span>'+title+'</span><b>'+fmt(o.mid[band])+'</b><b>'+fmt(o.post[band])+'</b>'
-  $('fxNumbers').innerHTML='<span>Change · dB</span><span>During</span><span>After</span>'+row('Set',s.live)+(f?row('Reference',f)+row('Difference',s.residual):'')
+  label($('fxNumbers'),f?'Each line shows changes relative to its own starting level. Similar shapes can point to sounds already in the track.':'The line shows changes from the start of this passage. There is no consistent track reference here.')
  }
  function bind(r0){
   r=r0
@@ -145,19 +144,18 @@ const fxSound=(()=>{
   label($('fxSourceName'),caption)
   label($('storySong'),meta.artist+'  /  '+caption)
   label($('storyTitle'),r.audit.view)
-  label($('storyCaption'),r.audit.seen.split('. ')[0].replace(/\.?$/,'.'))
-  label($('fxHitCount'),count?count+' match'+(count===1?'':'es'):'')
+  label($('storyCaption'),r.audit.seen.length>116?r.audit.seen.split('. ')[0].replace(/\.?$/,'.'):r.audit.seen)
+  label($('fxHitCount'),count?'Ticks mark sound only':'')
   $('fxTickKey').hidden=!count
   $('fxRefKey').hidden=!f
+  label($('fxRefKey'),q.partial?'Partial ref.':'Reference')
   label($('plotStart'),time(q.a,1));label($('plotEnd'),time(q.b,1))
   label($('fxHeard'),q.heard)
-  label($('fxFinding'),'Inference · '+q.headline)
+  label($('fxFinding'),'What’s uncertain')
   label($('fxInterpret'),q.why)
-  label($('fxPractice').firstElementChild,q.practice?'Try · '+q.practice:'')
-  label($('fxPractice').lastElementChild,q.practiceNote||'')
-  label($('fxHitNote'),q.pulseNote||'')
-  label($('fxMatch'),f?f.version+' · '+time(f.pos,2)+' · similarity '+f.corr.toFixed(2)+(f.local||f.url?'. Playback runs at source speed. The trace follows set time.':'.'):'No continuous match. '+q.sourceLabel+'. '+(q.repeat?.corr>=.55?'A similar phrase is available within the performance.':'No reliable substitute.'))
-  label($('fxBasis'),'Each line is relative to its own four-beat lead-in. Guides are 12 dB apart. Ends may clip on the plot. Numbers use full band power. Hits mark resemblance to a repeated drum sample, never a verified button press. A similar sound can come from another player, the room or the recording.')
+  label($('fxHitNote'),count?'Amber ticks mark possible similarities to drum sounds. They can include background sounds and miss other hits. They do not identify a button press.':'A missing tick tells us little about what was played.')
+  label($('fxMatch'),f?(q.partial?'Partial alignment · ':'Comparison track · ')+f.version+(f.url?' · Opens near '+time(f.pos)+'.':''):'No continuous reference. '+(q.repeat?.corr>=.55?'Compare a similar phrase in the set.':'Listen to the set on its own.'))
+  label($('fxBasis'),'The shaded area marks the camera view. The chart compares relative energy in the selected band. Room sound, edits and other tracks can all change the shape.')
   $('fxReference').hidden=f?!f.local&&!f.url:!(q.repeat?.corr>=.55)
   status(-1,'')
   plot()
@@ -172,9 +170,7 @@ const fxSound=(()=>{
   if(!r.sound)return
   const q=r.sound,a=r.audit
   focusTime=local?a.pts[j]:T
-  label($('fxSummary'),simulate?'Est. · '+q.headline:title(q.source))
-  $('fxFinding').hidden=$('fxInterpret').hidden=!simulate
-  $('fxPractice').hidden=!simulate||!q.practice
+  label($('fxSummary'),q.headline)
   if(view==='camera')return
   const other=range&&range[0]!==q.a
   const t=other?q.a+T-range[0]:focusTime
@@ -184,18 +180,27 @@ const fxSound=(()=>{
   $('fxPlot').lastElementChild.hidden=!linked||other||refPlaying
   label($('fxListen'),range===loop&&range&&!other?'Stop loop':'Loop set')
   if(!q.ref)label($('fxReference'),other?'Stop phrase':'Other phrase')
-  if(!refPlaying)label($('fxStatus'),other?'Other phrase':!linked?'Outside window':local?'Cue frame':time(t,2))
+  if(!refPlaying)label($('fxStatus'),other?'Other phrase':!linked?'Outside window':local?'Cue frame':time(t,1))
   if(view!=='astra')return
-  if(!refPlaying)label($('fxStatus'),local?'Frame':!linked?'Still':mode==='playing'?'Live':'Paused')
-  label($('storyTime'),time(focusTime,3))
-  const crop=a.pts[j],live=local||Math.abs(crop-T)<.065
-  label($('storyClock'),live?'Cue · '+time(crop,2):'Focus · '+time(crop,2))
+  if(!refPlaying)label($('fxStatus'),local?'Frame':!linked?'Still':mode==='playing'?'Playing':'Paused')
+  label($('storyTime'),time(focusTime,1))
+  const inView=j>=a.window[0]&&j<a.window[1]&&(local||Math.abs(a.pts[j]-T)<.10)
+  const handMap=a.cues.some(c=>!c.signal&&c.hand!=='?'&&(simulate||c.region))
+  const suggested=simulate&&a.cues.some(c=>!c.region&&c.hand!=='?')
+  label($('storyClock'),!handMap?(suggested?'Suggested motion':!simulate&&a.cues.some(c=>!c.region)?'Ideas hidden':'No hand mapped'):(suggested?'Suggested motion':'Visible area')+(inView?'':' · preview'))
   window.timingChart(r,j,simulate)
   const face=$('storyFace')
   draw(face,cues)
-  const active=cues.filter(c=>!c.region)
-  label($('storyMove'),active.length?(active.every(c=>c.example)?'':'Est. · ')+active.map(describe).join(' / '):cues.some(c=>c.signal)?cues.map(describe).join(' · '):cues.length?'Grip above arc':simulate?'No mapped grip':'Estimates off')
-  label($('storyLimit'),simulate?'Audio estimate · '+q.headline:'Camera evidence only')
+  const ideas=cues.filter(c=>!c.region), lamps=cues.filter(c=>c.signal)
+  const hasIdeas=a.cues.some(c=>!c.region)
+  const names=[...new Set(ideas.map(c=>c.example?(c.control.name==='Roll'?'roll':'drum pattern'):c.hover?'hand position':c.control.type==='knob'?'knob':c.control.type==='lever'?'lever':c.control.type==='pad'?'pad':'button'))]
+  const shown=names.length?'Example · '+names.join(' + '):lamps.length?'Lights · '+lamps.map(describe).join(' / '):cues.length?'Hand above the lights':simulate&&hasIdeas?'No suggestion here':'Static layout'
+  label($('storyMove'),shown)
+  label($('storyLimit'),q.why)
+  label($('storyToggle'),simulate?'Hide ideas':'Show ideas')
+  $('storyToggle').hidden=!hasIdeas
+  $('storyToggle').setAttribute('aria-pressed',String(simulate))
+  label($('storyRig').querySelector('b'),simulate&&hasIdeas?'03　SIMULATION':'03　RMX VIEW')
   label($('storySlow'),$('fxRun').textContent)
  }
  function locks(){

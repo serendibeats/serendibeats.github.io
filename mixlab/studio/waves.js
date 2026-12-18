@@ -147,7 +147,7 @@ function drawChart(z){
  function text(str,y,color,size=10,right=false,max=left-12){
   g.textAlign=right?'right':'left';g.fillStyle=color;g.font='600 '+size+'px Menlo';g.fillText(str,right?left-7:7,y,max)
  }
- text('TRACK  /  SOURCE',slim?8*scale:13,'#a8b7ca',slim?8*scale:10)
+ text('MIX  /  MODEL',slim?8*scale:13,'#a8b7ca',slim?8*scale:10)
  text('LIVE SET',slim?21*scale:34,'#e6f0fa',slim?8*scale:11)
  if(!slim)text('MASTER',34,'#99aaba',10,true)
  text('CAM',head-3,'#74dfd2',slim?6.8*scale:10)
@@ -158,15 +158,15 @@ function drawChart(z){
   g.fillStyle='#29313b';g.fillRect(0,y,left,1);g.fillStyle=cc;g.fillRect(0,y,2,lane)
   const top=slim?lane*.45:lane<36?10:lane<54?14:18
   text((slotNames[ch]||'·')+' '+s.title,y+top,cc,slim?Math.min(11*scale,lane*.413):12.5)
-  const state=c?.rolling?live?'ON AIR':'PLAY · F0':live?'LAYER':c?.stage||'CLOSED'
+  const state=c?.rolling?live?'IN MIX':'MUTED':live?'LAYER':c?.stage||'CLOSED'
   text(state,slim?y+lane*.87:y+top+(lane<36?10:15),'#dae7f3',slim?Math.min(9.5*scale,lane*.36):10)
-  if((!slim||lane>23)&&p)text((p[1]?'':'~')+time(p[0],1),slim?y+lane*.87:y+top+15,'#e6eef6',slim?8*scale:10,true)
+  if((!slim||lane>23)&&p)text('~'+time(p[0]),slim?y+lane*.87:y+top+15,'#e6eef6',slim?8*scale:10,true)
   if(!slim&&lane>=36){
    g.fillStyle=cc+'33';g.fillRect(7,y+top+20,left-14,2)
    g.fillStyle=cc;g.fillRect(7,y+top+20,(left-14)*(c?.f||0),2)
   }
   if(!slim&&lane>=54){
-   const note=c?.rolling&&!live?'Closed · CDJ running':p?(p[1]?'Aligned':'Estimated'):live?'Layer · set time':'Timing only'
+   const note=c?.rolling&&!live?'Muted in model':p?(p[1]?'Reference fit':'Estimated'):live?'Possible layer':'Timing only'
    text(note,y+lane-6,cc,10)
   }
  })

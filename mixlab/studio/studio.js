@@ -25,7 +25,7 @@ function modal(caption,html){
  $('modal').scrollTop=0
 }
 function jumpDialog(){
- modal('Jump to set time','<form id="jumpForm" class="row"><input id="inputTime" class="grow" aria-label="Time" value="'+time(T,2)+'"><button class="accent">Go</button></form><p id="bad">Enter seconds or h:mm:ss. Range 00:00 – '+time(end)+'.</p>')
+ modal('Jump to set time','<form id="jumpForm" class="row"><input id="inputTime" class="grow" aria-label="Time" value="'+time(T,1)+'"><button class="accent">Go</button></form><p id="bad">Enter seconds or h:mm:ss. Range 00:00 – '+time(end)+'.</p>')
  $('inputTime').select()
  $('jumpForm').onsubmit=e=>{
   e.preventDefault();const t=parse($('inputTime').value)
@@ -40,16 +40,29 @@ function tabulate(n){
  if(n)detail()
  draw()
 }
+// Values here describe the playable reconstruction. Leave curve sampling untouched.
+const faderBand=v=>v<=0?'closed':v<.35?'low':v<.75?'mid':'high'
+const eqBand=v=>v==null?'—':v< -1?'cut':v>1?'lift':'flat'
+const tempoLabel=v=>v?'≈'+Math.round(v)+' BPM':'— BPM'
+function method(){
+ modal('How to read MixLab',
+  '<div id="methodBody"><b>Independent reconstruction</b><h2>What can we tell from a set?</h2>'+
+  '<p>We used GPT-6.3 Astra to compare the performance video with its sound. This is our interpretation of the recording.</p>'+
+  '<h3>Camera notes</h3><p>Watch where the hands are and which lights change. A lit button alone cannot tell us when it was pressed or what reached the audience.</p>'+
+  '<h3>Sound</h3><p>Listen to the set alongside the reference traces. A pattern may already be in the record. The room, an edit or another layer could change what you hear.</p>'+
+  '<h3>Mix ideas</h3><p>We modeled the decks, loads, levels, EQ and effects to try out one way to play the passage. We don’t have console logs. The animation cannot establish which controls the DJ used or how much of the set was mixed live.</p>'+
+  '<p>Times mark places to listen. Synced refers to the video clock. Tap the RMX panel to compare a view with the sound or hide the suggested moves.</p></div>')
+}
 function detail(){
  const cards=(heading,rows)=>'<h2>'+heading+'</h2>'+rows.map(([t,key,head,sub])=>
-  '<button class="item" data-go="'+t+'" style="--cc:'+M.color(key)+'"><span class="cover">'+esc(M.slots[M.assignment.get(key)?.channel]||'·')+'</span><span><strong>'+esc(head)+'</strong><small>'+esc(sub)+'</small></span><time>'+time(t,2)+'</time></button>').join('')
+  '<button class="item" data-go="'+t+'" style="--cc:'+M.color(key)+'"><span class="cover">'+esc(M.slots[M.assignment.get(key)?.channel]||'·')+'</span><span><strong>'+esc(head)+'</strong><small>'+esc(sub)+'</small></span><time>'+time(t)+'</time></button>').join('')
  const inner=$('detail')
  if(tab===1){
-  inner.innerHTML='<h2>Deck order · estimated</h2><div id="strips"></div>'+cards('Load / PLAY',M.decks.map(j=>[j.load,j.tracks[0],j.tracks.map(title).join(' / '),'Ready '+time(j.ready,1)+' · PLAY '+j.play.map(r=>r.map(t=>time(t,2)).join('–')).join(', ')]))
- }else if(tab===2)inner.innerHTML=cards('On camera · '+M.camera.length,M.camera.map(c=>[c.time,null,c.target+' · '+c.seen,c.limit]))
- else if(tab===3)inner.innerHTML=cards('References · '+M.tracks.length,M.tracks.map(s=>[s.start,s.id,s.title+' · '+s.artist,s.version||'']))
+  inner.innerHTML='<h2>One possible deck setup</h2><p>These EQ and fader positions are practice suggestions. The video gives us no mixer log.</p><div id="strips"></div>'+cards('Suggested load and start cues',M.decks.map(j=>[j.load,j.tracks[0],j.tracks.map(title).join(' / '),'Try playing around '+j.play.map(r=>r.map(t=>time(t)).join('–')).join(', ')]))
+ }else if(tab===2)inner.innerHTML=cards('Camera notes · '+M.camera.length,M.camera.map(c=>[c.time,null,c.target+' · '+c.seen,c.limit]))
+ else if(tab===3)inner.innerHTML=cards('Reference tracks · '+M.tracks.length,M.tracks.map(s=>[s.start,s.id,s.title+' · '+s.artist,s.version||'']))
  else if(tab===4)inner.innerHTML=cards('Structure',M.sections.map(([t,name])=>[t,null,name,'']))+cards('Transitions',M.scenes.map(s=>[s.from,s.tracks.at(-1),s.title,s.heard]))
- else if(tab===5)inner.innerHTML=cards('Events · rehearsal',M.events.map(e=>[e.from,e.key,e.device+' · '+e.label+'   '+title(e.key),e.note]))
+ else if(tab===5)inner.innerHTML=cards('Camera notes and mix ideas',M.events.map(e=>[e.from,e.observed?null:e.key,(e.observed?'Camera':'Try')+' · '+e.device+' · '+e.label+(e.observed?'':'   '+title(e.key)),e.note]))
  const rows=Array.from(inner.querySelectorAll('button'))
  if(rows.length)requestAnimationFrame(()=>{const a=rows.find(b=>+b.dataset.go>=T)||rows.at(-1);if(a.isConnected&&tab!==1)$('workspace').scrollTop=Math.max(0,a.offsetTop-inner.offsetTop-80)})
 }
@@ -57,7 +70,7 @@ function browser(){
  const query=$('find').value.trim().toLowerCase(),list=$('list')
  const rows=browse===1?M.scenes.map(p=>({t:p.from,id:p.tracks.at(-1),head:p.tracks.map(title).join(' × '),sub:p.title,scene:p.id})):
   browse===2?M.camera.map(c=>({t:c.time,head:c.target,sub:c.seen,image:c.images?.[0]})):
-  M.tracks.map(s=>({t:s.cue??s.start,id:s.id,head:s.title,sub:[s.artist,s.key,s.bpm?Number(s.bpm).toFixed(1)+' BPM':''].filter(Boolean).join(' · '),image:s.cover}))
+  M.tracks.map(s=>({t:s.cue??s.start,id:s.id,head:s.title,sub:[s.artist,s.key,s.bpm?tempoLabel(+s.bpm):''].filter(Boolean).join(' · '),image:s.cover}))
  const items=rows.map((r,i)=>{
   if(![r.head,r.sub,time(r.t),pad(i+1)].join(' ').toLowerCase().includes(query))return ''
   return '<button class="item" data-go="'+r.t+'" data-id="'+(r.id||0)+'" data-scene="'+(r.scene||0)+'" style="--cc:'+M.color(r.id)+'">'+
@@ -78,7 +91,7 @@ function syncList(z){
   const k=+b.dataset.id,c=z.channels.find(c=>c.k===k)
   const on=browse===1?+b.dataset.scene===I:browse===2?+b.dataset.go===shot?.time:z.audible.some(s=>s.id===k)
   b.classList.toggle('current',on)
-  label(b.querySelector('b'),browse===2?'CAM':browse===1?'MIX '+pad(b.dataset.scene):[c?slotNames[c.i]:'',on?'ON AIR':c?.stage].filter(Boolean).join(' · '))
+  label(b.querySelector('b'),browse===2?'CAM':browse===1?'MIX '+pad(b.dataset.scene):[c?slotNames[c.i]:'',on?'IN MIX':c?.stage].filter(Boolean).join(' · '))
   if(on||(!focus&&c?.rolling))focus=b
  }
  if(following&&focus){
@@ -94,7 +107,7 @@ function mobileStrip(z,keys){
  const idx=M.tracks.indexOf(keys.at(-1))
  const rows=[...keys]
  if(rows.length<2&&M.tracks[idx+1])rows.push(M.tracks[idx+1])
- $('strip').innerHTML=rows.map(s=>'<button data-go="'+s.start+'" style="--cc:'+M.color(s.id)+'"><time>'+time(s.start)+' · '+(z.audible.includes(s)?'LIVE':'TRACK')+'</time><strong>'+esc(s.title)+'</strong></button>').join('')+'<button id="expand">Tracks</button>'
+ $('strip').innerHTML=rows.map(s=>'<button data-go="'+s.start+'" style="--cc:'+M.color(s.id)+'"><time>'+time(s.start)+' · '+(z.audible.includes(s)?'IN MIX':'TRACK')+'</time><strong>'+esc(s.title)+'</strong></button>').join('')+'<button id="expand">Tracks</button>'
 }
 const face=i=>'<span class="face '+(i===4?'djm':'cdj')+'">'+(i===4?'':'<span class="display"><strong></strong><canvas class="scope"></canvas><span class="readouts"><time></time><b></b></span><span class="stripMini"><canvas></canvas><i></i></span></span><span class="jog"></span>')+'<canvas class="glass"></canvas></span>'
 function mount(){
@@ -112,8 +125,8 @@ function paintFace(el,i,z){
   label(screen.querySelector('strong'),title(c.k))
  }
  if(!c.k)return
- label(screen.querySelector('time'),c.s.u==null?'—':time(c.s.u,1))
- label(screen.querySelector('b'),z.bpm&&c.rolling?z.bpm.toFixed(1)+' BPM':c.stage)
+ label(screen.querySelector('time'),c.s.u==null?'—':'~'+time(c.s.u))
+ label(screen.querySelector('b'),z.bpm&&c.rolling?tempoLabel(z.bpm):c.stage)
  const row=screen.querySelector('.stripMini'),a=c.job.play[0]?.[0]||0,b=c.job.play.at(-1)?.[1]||c.job.clear
  const tag=[c.k,row.clientWidth,scheme].join(':')
  if(row.dataset.tag!==tag){mini(row.querySelector('canvas'),c.track,(a+b)/2,b-a,true);row.dataset.tag=tag}
@@ -125,37 +138,40 @@ function moveCard(z){
  if(e!==lastMove||next!==lastMoveNext||!!active!==wasLive){
   lastMove=e;lastMoveNext=next;wasLive=!!active
   const show=e||next
-  $('move').innerHTML=show?'<time style="--cc:'+M.color(show.key)+'">'+(active?'Now':e?'Previous':'Next')+' · '+time(show.from,2)+' '+esc(show.device)+'</time><strong>'+esc(show.label)+'</strong>'+esc(title(show.key)||show.note):''
+  $('move').innerHTML=show?'<time style="--cc:'+M.color(show.key)+'">'+(show.observed?'Cam':'Idea')+' · '+(active?'Now':e?'Prev':'Next')+'</time><time>'+time(show.from)+'</time><strong>'+esc(show.label)+'</strong>'+esc(show.observed?show.device:title(show.key)||show.device):''
+  $('move').title=show?(show.observed?'Camera · ':'Mix idea · ')+show.note:''
   $('action').hidden=!show
   $('move').onclick=()=>show&&seek(show.from-(e?3:2))
   $('upcoming').hidden=!e||!next
-  label($('upcoming'),next?'Next '+time(next.from,2)+' '+next.label:'')
+  label($('upcoming'),next?(next.observed?'Cam ':'Idea ')+time(next.from)+' '+next.label:'')
   $('upcoming').onclick=()=>next&&seek(next.from-2)
  }
- const moment=M.momentAt(T)
+ const moment=M.momentAt(T)||M.rmxAt(T)
  const cam=moment||nearestCamera(T)
  $('camera').classList.toggle('isMoment',!!moment)
  if(moment){
   if(cam!==lastCamera){
    lastCamera=cam
-   $('camera').innerHTML='<time>RMX · '+time(cam.time,2)+'</time><span>'+(cam.images||[]).map(picture).join('')+'</span><small>'+esc(cam.title)+'</small>'
+   $('camera').innerHTML='<time>'+(cam.possible?'RMX area · ':'RMX view · ')+time(cam.time)+'</time><span>'+(cam.images||[]).map(picture).join('')+'</span><small>'+esc(cam.title||cam.audit?.view||cam.zone)+'</small>'
    $('camera').onclick=()=>$('rmx').click()
   }
   return
  }
- if(cam!==lastCamera){
+ const relation=!cam?'':T<cam.from?'Next':T>=cam.to?'Earlier':'Now'
+ if(cam!==lastCamera||$('camera').dataset.relation!==relation){
+  $('camera').dataset.relation=relation
   lastCamera=cam
   const images=cam?.images||[],subset=images.length>3?[images[0],images[Math.floor(images.length/2)],images.at(-1)]:images
-  $('camera').innerHTML=!cam?'No camera record':'<time>CAM '+time(cam.time,2)+' · '+esc(cam.target)+'</time><span>'+subset.map(picture).join('')+'</span><small>'+esc(cam.seen)+'</small>'
-  $('camera').onclick=()=>cam&&modal('Camera · '+time(cam.time,2),'<div>'+images.map(picture).join(' ')+'</div><p class="eyebrow">ON CAMERA</p><p>'+esc(cam.seen)+'</p><p class="eyebrow">UNRESOLVED</p><p>'+esc(cam.limit)+'</p>'+jump(cam.time,'Go to time'))
+  $('camera').innerHTML=!cam?'No camera record':'<time>'+(relation==='Now'?'On camera':relation+' view')+' · '+time(cam.time)+'</time><span>'+subset.map(picture).join('')+'</span><small>'+esc(cam.seen)+'</small>'
+  $('camera').onclick=()=>cam&&modal('Camera · '+cam.target+' · '+time(cam.time),'<div>'+images.map(picture).join(' ')+'</div><p class="eyebrow">CAMERA NOTE</p><p>'+esc(cam.seen)+'</p><p class="eyebrow">CONTEXT &amp; LIMITS</p><p>'+esc(cam.limit)+'</p>'+jump(cam.time,'Go to time'))
  }
 }
 let lastMoveNext,lastClips,wasLive
 function rig(z){
  Instruments.overview($('monitor').firstElementChild,z)
  moveCard(z)
- const open=z.channels.filter(c=>c.active).length,running=z.channels.filter(c=>c.rolling).length
- label($('counts'),running+' PLAY · '+open+' CH · '+z.audible.length+' layer'+(z.audible.length===1?'':'s'))
+ const running=z.channels.filter(c=>c.rolling).length
+ label($('counts'),running+' deck'+(running===1?'':'s')+' running in model')
  const eligible=z.channels.filter(c=>c.k&&c.rolling&&local(c.k)&&c.s.u!=null)
  const keys=eligible.map(c=>c.k).join(',')
  if(keys!==lastClips){
@@ -167,12 +183,12 @@ function rig(z){
   el.style.setProperty('--cc',c?.hue||'#c7d3e0')
   el.classList.toggle('idle',i<4&&!c.k)
   label(top.querySelector('span'),c?slotNames[i]+' / '+(i+1):'DJM–A9')
-  label(top.querySelector('span+span'),c?(c.rolling?'● PLAY':c.stage):(z.bpm?.toFixed(1)||'—'))
+  label(top.querySelector('span+span'),c?(c.rolling?'● PLAY':c.stage):(z.bpm?'≈'+Math.round(z.bpm):'—'))
   label(top.querySelector('strong'),c?title(c.k)||'—':'MASTER')
   paintFace(el.querySelector('.gear'),i,z)
-  label(foot.querySelector('span'),c?c.k?(c.live?'On air':c.rolling?'Fader 0':c.stage):'—':'LIVE SET')
-  label(foot.querySelector('span+span'),c?c.s?.u!=null?time(c.s.u,1):c.rolling?'+'+time(c.age,1):'—':time(T,1))
-  label(foot.querySelector('small'),c?c.k?'F '+(c.f*10).toFixed(1)+' · '+(c.pitch==null?'—':(c.pitch>=0?'+':'')+c.pitch.toFixed(1)+'%'):'':'Recorded master')
+  label(foot.querySelector('span'),c?c.k?(c.live?'In mix':c.rolling?'Muted':c.stage):'—':'LIVE SET')
+  label(foot.querySelector('span+span'),c?c.s?.u!=null?'~'+time(c.s.u):c.rolling?'+'+time(c.age):'—':time(T,1))
+  label(foot.querySelector('small'),c?c.k?'Fader '+faderBand(c.f):'':'Recorded master')
   const miniWave=foot.querySelector('canvas')
   miniWave.style.visibility=c&&!c.k?'hidden':'visible'
   if(!c||c.k)mini(miniWave,c?.track,T,10)
@@ -180,8 +196,8 @@ function rig(z){
  if(notesID!==I){
   notesID=I
   const p=current()
-  $('notes').innerHTML='<span>MIX '+pad(I)+' · '+time(p.from)+' – '+time(p.to)+'</span><h2>'+esc(p.title)+'</h2><p>'+esc(p.heard)+'</p>'+
-   (p.marks||[]).map(([t,n])=>jump(t-2,time(t,1)+' '+n)).join(' ')+'<p><span>REHEARSAL</span> '+esc(p.reading)+'</p>'
+  $('notes').innerHTML='<span>MIX '+pad(I)+' · '+time(p.from)+' – '+time(p.to)+'</span><h2>'+esc(p.title)+'</h2><p><span>LISTEN</span> '+esc(p.heard)+'</p>'+
+   (p.marks||[]).map(([t,n])=>jump(t-2,time(t)+' '+n)).join(' ')+'<p><span>MIX IDEA</span> '+esc(p.reading)+'</p>'
  }
 }
 let manual=false,silentTimer=0
@@ -189,7 +205,7 @@ function draw(){
  if(!M)return
  label($('clock'),time(T,1))
  const z=M.state(T)
- label($('bpm'),z.bpm?z.bpm.toFixed(1)+' BPM':'— BPM')
+ label($('bpm'),tempoLabel(z.bpm))
  const playing=mode==='playing'||mode==='rebuild'||manual
  label($('connect'),({playing:'● Synced',paused:'Paused',waiting:'Ready',loading:'Loading',error:'Video error',blocked:'Press ▶',offline:'Offline',cued:'Cued',seeking:'Seeking',ended:'Ended',rebuild:'Mix preview',timeline:'Timeline'})[mode]||mode)
  $('connect').classList.toggle('synced',playing)
@@ -211,7 +227,7 @@ function draw(){
  drawChart(z)
  z.master=masterPeak(T)
  if(!tab)rig(z)
- if(tab===1)$('strips').innerHTML=z.channels.map(c=>'<p style="color:'+c.hue+'">'+slotNames[c.i]+' · '+esc(title(c.k)||'—')+' · '+c.stage+' · F '+(c.f*10).toFixed(1)+' · HI / MID / LOW '+c.bands.map(x=>x==null?'?':x.toFixed(1)).join(' / ')+'</p>').join('')
+ if(tab===1)$('strips').innerHTML=z.channels.map(c=>'<p style="color:'+c.hue+'">'+slotNames[c.i]+' · '+esc(title(c.k)||'—')+' · '+c.stage+(c.k?' · Fader '+faderBand(c.f)+' · HI / MID / LOW '+c.bands.map(eqBand).join(' / '):'')+'</p>').join('')
  if(lens!==null&&$('lens'))paintFace($('lens'),lens,z)
 }
 function update(t,state,force){
@@ -319,9 +335,12 @@ function more(){
  if($('external'))$('external').onclick=()=>send('youtube',T)
 }
 function guide(){
- modal('MixLab · Guide','<p>Select a performance above the track list. Click the clock to jump, or use ← / → for five seconds and Space to play. Drag a waveform to loop. Esc clears it.</p><p>Click a deck to inspect it. PLAY follows the transport. F is an estimated fader from 0 to 10. Layers follow the listening and alignment notes independently. A closed channel can keep running.</p><p><b>On camera</b> shows the nearest recorded view at the printed time. <b>Live set</b> shows measured audio. The source strips show reference matches, muted estimates or violet rehearsal audio. A blank strip has no usable alignment. The mixer, EQ and deck assignment show one possible performance.</p><p>Find the silent clock under More → Playback tools. Share saves a link with this performance, transition, time, waveform scale and layout.</p>')
+ modal('MixLab · Guide','<button id="readGuide">How to read this reconstruction</button><p>Click the clock to jump to set time. Use ← / → to move five seconds, Space to play and Esc to clear a loop. Drag the waveform to loop a passage.</p><p>The top waveform follows the set recording. The other rows show our proposed track layers. A blank strip means we lack a reliable alignment. The decks can run while muted.</p><p>Click a deck or the mixer to enlarge it. Open RMX to compare the camera notes with the sound. Hide ideas to see just the available observations.</p><p>Find the silent clock under More → Playback tools. Share saves a link to this view.</p>')
+ $('readGuide').onclick=method
 }
 function bind(){
+ $('method').onclick=method
+ $('connect').title='Sync follows the video clock only'
  $('show').onchange=e=>send('switchSet',e.target.value)
  $('tools').onclick=more
  $('clock').onclick=jumpDialog;$('close').onclick=()=>$('modal').close()
@@ -368,7 +387,7 @@ function bind(){
  }
  cv.onpointermove=e=>{
   if(e.offsetX<geometry.left&&anchor==null)return
-  const t=point(e);$('hover').hidden=false;label($('hover'),time(t,2))
+  const t=point(e);$('hover').hidden=false;label($('hover'),time(t,1))
   $('hover').style.left=Math.min(e.offsetX,geometry.w-74)+'px'
   if(anchor!==null){draft=[anchor,t].sort((a,b)=>a-b);drawChart(M.state(T))}
  }
@@ -388,7 +407,7 @@ function bind(){
   if(d.tab){$('modal').close();return tabulate(+d.tab)}
   if(d.unit){
    lens=+d.unit
-   modal(lens===4?'DJM-A9 · rehearsal':slotNames[lens]+' · CDJ-3000','<div id="lens">'+face(lens)+'</div>')
+   modal((lens===4?'DJM-A9':slotNames[lens]+' · CDJ-3000')+' · simulation','<div id="lens">'+face(lens)+'</div>')
    draw()
   }
   if(d.go!=null){
@@ -420,7 +439,7 @@ window.mountSet=(manifest,model,catalog,base,params)=>{
  $('show').value=meta.id
  $('review').innerHTML=(meta.reviews||[]).slice(0,3).map(([key,name])=>'<button data-review="'+esc(key)+'">'+esc(name)+'</button>').join('')
  for(const [id,text,count] of [['tracks','Tracks',M.tracks.filter(s=>!s.tag).length],['explore','Mixes',M.scenes.length],['shots','Camera',M.camera.length]])$(id).innerHTML=text+' <small>'+count+'</small>'
- $('scene').innerHTML=M.scenes.map(s=>'<option value="'+s.id+'">Mix '+pad(s.id)+' · '+esc(title(s.tracks.at(-1)))+'　·　'+time(s.from,1)+'</option>').join('')
+ $('scene').innerHTML=M.scenes.map(s=>'<option value="'+s.id+'">Mix '+pad(s.id)+' · '+esc(title(s.tracks.at(-1)))+'　·　'+time(s.from)+'</option>').join('')
  all('#scale button').forEach((b,i)=>b.classList.toggle('active',[24,32,64,80,180,0][i]===seconds))
  all('#spectrum button').forEach((b,i)=>b.classList.toggle('active',i===scheme))
  bind();mount();raisedFX.mount();browser();layout(params.portrait)

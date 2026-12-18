@@ -135,7 +135,7 @@ const Instruments=(()=>{
        rect(p,x-43,602,85,28,'#121215cc',5);
        if(lit&&ch.actions.some(e=>['in','out','rise','dip'].includes(e.type))){
          rect(p,x-39,604,77,22,'#07121c',3);
-         label(p,'F '+(ch.f*10).toFixed(1),x,615,14,c)
+         label(p,faderBand(ch.f).toUpperCase(),x,615,14,c)
        }
        const chosen=fire&&fx[1]===i;
        rect(p,x-24,644,13,8,chosen?'#56c7ff':'#0d1622',1);
@@ -158,9 +158,9 @@ const Instruments=(()=>{
       if(lit){glow(p,x,564,24,teal,.27);press(p,x,564,15,teal,v-fx[2])}
     });
     rect(p,725,263,149,126,'#06090c',3);
-    label(p,bpm?bpm.toFixed(1):'—',787,285,24,'#eff8ff');
+    label(p,bpm?'≈'+Math.round(bpm):'—',787,285,24,'#eff8ff');
     label(p,'BPM',849,286,10,silver);
-    label(p,fire?fx[4]:'MASTER',799,314,20,fire?teal:'#96adbd');
+    label(p,fire?'TRY '+fx[4]:'MASTER',799,314,20,fire?teal:'#96adbd');
     if(fire){
       label(p,'CH '+(fx[1]+1),799,344,22,amber);
       rect(p,738,365,120,6,'#10202c');rect(p,738,365,120*(v-fx[2])/(fx[3]-fx[2]),6,teal)
@@ -197,8 +197,8 @@ const Instruments=(()=>{
      if(lit&&ch.meter==null)label(p,'?',x+63,69,12,'#bbcde4');
      const fx=ch.dub||ch.filter;
      if(lit&&ch.vocal&&!(fx>.01))label(p,'VOX',x+16,151,9.5,c);
-     if(fx>.01)label(p,ch.dub?'DUB':'HPF',x+16,151,10,teal);
-     label(p,lit?(ch.f*10).toFixed(1):'—',x+45,151,11.4,c,600)
+     if(fx>.01)label(p,ch.dub?'DUB?':'HPF?',x+16,151,10,teal);
+     label(p,lit?({high:'HI',mid:'MID',low:'LO',closed:'OFF'})[faderBand(ch.f)]:'—',x+45,151,11.4,c,600)
    })
  }
  function cdj(p,z,ch){
@@ -226,7 +226,7 @@ const Instruments=(()=>{
    rect(p,638,ty-21,42,42,grad(p,0,ty-21,0,ty+21,'#636669','#0e1012','#38393b','#08090a'),3);
    rect(p,640,ty-1.2,38,2.4,ch.pitch!=null?'#f9fbff':'#686b71');
    if(ch.pitch==null)rect(p,634,685,50,250,'#0c0d115e');
-   if(active&&ch.pitch!=null)label(p,(ch.pitch>=0?'+':'')+ch.pitch.toFixed(2)+'%',658,665,12,hue,650,82);
+   if(active)label(p,'SIM',658,665,12,hue,650,82);
    const x=360,y=678,u=s?.u;
    arc(p,x,y,49.8,'#0e131b',12);arc(p,x,y,59,'#151d23',6);
    if(active){
@@ -250,7 +250,7 @@ const Instruments=(()=>{
    }
    if(loop){
      ring(p,loop===4?38:94.5,481,15,amber);
-     callout(p,280,412,loop+' BEAT',amber,178);
+     callout(p,280,412,'TRY LOOP',amber,178);
      arc(p,x,y,231,amber,5,Math.PI,Math.PI*2)
    }
    const ev=ch.actions.find(e=>e.dev==='CDJ');

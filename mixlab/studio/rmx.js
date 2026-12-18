@@ -72,7 +72,7 @@ const raisedFX=(()=>{
 // observation, a precise gesture and an inferred area never replace one another.
 const motionReview=(()=>{
  const kinds={hand:'HAND',reach:'REACH ?',light:'LED'}
- const desc={hand:'Hand on the raised unit',reach:'Contact unconfirmed',light:'Indicator change only'}
+ const desc={hand:'Hand near the raised unit',reach:'Contact unconfirmed',light:'Indicator change only'}
  function mark(el,r,estimates){
   const boxes=(estimates||r?.kind==='light')?r?.boxes:null
   const key=boxes?r.kind+r.from:'clear'
@@ -115,7 +115,7 @@ const motionReview=(()=>{
   $('body').prepend(box)
   box.innerHTML='<div class="row"><b class="grow" id="momentState">RMX · Timeline</b>'+(only?'':'<button id="toRecords">Camera views</button>')+'</div>'+
    '<div class="row"><button id="lastMoment" aria-label="Earlier moment">‹</button><select class="grow" id="momentPick" aria-label="RMX timeline">'+
-   list.map((m,j)=>'<option value="'+j+'">'+time(m.time,2)+' · '+esc(m.title)+'</option>').join('')+
+   list.map((m,j)=>'<option value="'+j+'">'+time(m.time,1)+' · '+esc(m.title)+'</option>').join('')+
    '</select><button id="nextMoment" aria-label="Later moment">›</button></div>'+
    '<div id="momentCase"><span class="face rmx"></span></div><div id="momentInfo"></div>'+
    '<div class="row"><button id="momentGo">Go to frame</button><button class="accent" id="momentPlay">Play from −1s</button></div>'
@@ -139,10 +139,10 @@ const motionReview=(()=>{
    if(!only)label($('toRecords'),r.audit?'Open study':'Camera views')
    box.dataset.kind=r.kind
    $('momentInfo').innerHTML=(r.images||[]).map(picture).join('')+
-    '<div><time>'+time(r.from,3)+' – '+time(r.to,3)+'</time><h3>'+desc[r.kind]+'</h3><p>'+esc(r.seen)+'</p>'+
+    '<div><time>'+time(r.from,1)+' – '+time(r.to,1)+'</time><h3>'+desc[r.kind]+'</h3><p>'+esc(r.seen)+'</p>'+
     (show&&r.area?'<p class="areaKey">'+(r.kind==='light'?'LED positions':'Estimated area')+' · '+esc(r.area)+'</p>':'')+
-    (r.audit&&show?'<p class="areaKey">'+esc(r.sound.headline)+' · '+esc(r.audit.why)+'</p>':'')+
-    '<small>'+(r.kind==='light'?'A blinking selector does not prove a button press.':'Button presses, direction and knob travel are unresolved.')+'</small></div>'
+    (r.audit&&show?'<p class="areaKey">'+'Listen · '+esc(r.sound.headline)+'<br>'+esc(r.audit.why)+'</p>':'')+
+    '<small>'+(r.kind==='light'?'Lights alone cannot establish a press or an audible effect.':show?'Simulated controls. The view leaves presses and settings unresolved.':'Presses and settings remain unclear.')+'</small></div>'
    if(go){loop=null;seek(r.time,false)}
    $('modal').scrollTop=0
   }
@@ -163,7 +163,7 @@ const motionReview=(()=>{
   }
   btn.onclick=()=>{
    reset()
-   label($('caption'),'RMX · Timeline / '+list.length+' notes')
+   label($('caption'),'RMX · Camera notes')
    box.hidden=false
    const r=M.momentAt(T)
    paint(r?list.indexOf(r):index,false)

@@ -168,8 +168,8 @@
  function options(){
   more()
   $('moreMain').insertAdjacentHTML('beforeend','<a href="../">Both sets</a>')
-  $('morePlayback').insertAdjacentHTML('beforeend','<button id="optionsWeb">Other players</button>'+
-   (currentSet.route==='armin'?'<button id="twoWeb">Compare 2 decks</button>':''))
+  $('morePlayback').insertAdjacentHTML('beforeend','<button id="optionsWeb">Classic · lab estimates</button>'+
+   (currentSet.route==='armin'?'<button id="twoWeb">Compare 2 decks · model</button>':''))
   $('optionsWeb').onclick=()=>navigate(classic())
   if($('twoWeb'))$('twoWeb').onclick=()=>navigate(classic('&decks=2'))
  }
