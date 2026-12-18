@@ -32,8 +32,10 @@
  function alertUser(text){
   const box=$('notice')
   box.hidden=!text
-  box.innerHTML=text?esc(text)+' <button id="fallbackGo">YouTube ↗</button> <button id="fallbackTime">Silent clock</button>':''
+  const reload=problem?' <button id="reloadHere">Reload here</button>':''
+  box.innerHTML=text?esc(text)+reload+' <button id="fallbackGo">YouTube ↗</button> <button id="fallbackTime">Silent clock</button>':''
   if(text){
+   if(problem)$('reloadHere').onclick=()=>navigate(urlFor({time:T}))
    $('fallbackGo').onclick=()=>external(ytURL(T))
    $('fallbackTime').onclick=()=>{alertUser('');run()}
   }
@@ -65,19 +67,22 @@
   }
   clearTimeout(waiting)
   if(want)waiting=setTimeout(()=>{
-   if(!manual&&!playing)alertUser('Tap the video to play from '+time(T,1)+'.')
+   if(!manual&&!blocked&&!problem&&mode==='loading')alertUser('Waiting for YouTube at '+time(T,1)+'.')
   },7500)
  }
  function tick(){
   if(!loaded||!ready||manual||blocked)return
   const s=yt.getPlayerState(),t=yt.getCurrentTime(),len=yt.getDuration()
-  if(![0,1,2,3].includes(s)||!Number.isFinite(t)||!(len>0)||Math.abs(len-currentSet.duration)>4)return
+  // During buffering the embed can expose an unrelated clock, including ad time.
+  // Keep the chosen set position until the recording resumes.
+  if(s===3){follow(-1,'loading');return}
+  if(![0,1,2].includes(s)||!Number.isFinite(t)||!(len>0)||Math.abs(len-currentSet.duration)>4)return
   if(cue!==null){
    if(Math.abs(t-cue)>.8&&(performance.now()<stale||s!==1))return
    if(s===1||Math.abs(t-cue)<.3)cue=null
   }
   if(!playing&&s===2&&mode==='cued')return
-  follow(t,({0:'ended',1:'playing',2:'paused',3:'loading'})[s])
+  follow(t,({0:'ended',1:'playing',2:'paused'})[s])
  }
  function youtube(){
   const loader=document.createElement('script')
